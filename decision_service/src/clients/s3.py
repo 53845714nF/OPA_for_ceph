@@ -1,5 +1,11 @@
 import boto3
-from botocore.exceptions import ClientError
+from botocore.exceptions import (
+    ClientError,
+    EndpointConnectionError,
+    ConnectTimeoutError,
+    ConnectionClosedError,
+    ReadTimeoutError,
+)
 from botocore.config import Config
 
 class S3Client:
@@ -50,6 +56,8 @@ class S3Client:
                 return True
             else:
                 raise
+        except (EndpointConnectionError, ConnectTimeoutError, ConnectionClosedError, ReadTimeoutError) as conn_err:
+            raise conn_err
         except Exception:
             return True
 

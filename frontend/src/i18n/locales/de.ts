@@ -125,7 +125,6 @@ export const de = {
     storageDistribution: "Speicherverteilung",
     storageDistributionDesc: "Physische Speicherorte und Multisite-Synchronisation über Ceph-Zonen.",
     status: "Status",
-    synchronized: "Vollständig synchronisiert",
     strictLocal: "Strikte Datensouveränität (lokal)",
     zoneA: "Zone A (Kairo)",
     zoneB: "Zone B (Erbil)",

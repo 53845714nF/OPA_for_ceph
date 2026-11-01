@@ -303,10 +303,6 @@ export function StorageMap({ locations }: StorageMapProps) {
               <span className="text-xs text-on-surface-variant font-mono block">
                 {loc.lat ? `${loc.lat.toFixed(2)}°N, ${loc.lon.toFixed(2)}°E` : "Standort aktiv"}
               </span>
-              <span className="inline-flex items-center gap-1 mt-1 text-[10px] text-secondary font-hankenGrotesk uppercase tracking-wider font-semibold">
-                <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                {t("artifactDetail.synchronized")}
-              </span>
             </div>
           </div>
         ))}

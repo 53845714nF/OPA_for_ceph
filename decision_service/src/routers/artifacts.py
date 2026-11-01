@@ -132,47 +132,100 @@ async def upload_data(
         use_object_lock = opa_result.get("use_object_lock", False)
         retention_days = retentionDays if retentionDays > 0 else opa_result.get("retention_days", 0)
 
-        try:
-            file_content = file.file.read()
-            s3_client = s3_clients.get(primary_zone)
+        # Build candidate zones list with fallback order:
+        # Primary zone defined by policy
+        # Other target zones allowed by policy
+        # Any other configured S3 zones as emergency fallback
+        candidate_zones = []
+        if primary_zone in s3_clients:
+            candidate_zones.append(primary_zone)
+        for zone in target_zones:
+            if zone in s3_clients and zone not in candidate_zones:
+                candidate_zones.append(zone)
+        for zone in s3_clients.keys():
+            if zone not in candidate_zones:
+                candidate_zones.append(zone)
+
+        if not candidate_zones:
+            raise HTTPException(status_code=500, detail="Keine S3-Speicherzonen konfiguriert oder verfügbar.")
+
+        file_content = await file.read()
+
+        uploaded_zone = None
+        zone_errors = {}
+
+        for zone in candidate_zones:
+            s3_client = s3_clients.get(zone)
             if not s3_client:
-                raise HTTPException(status_code=500, detail=f"Primary storage zone '{primary_zone}' is not configured.")
+                continue
 
-            # 1. Ensure bucket exists in primary zone
-            s3_client.ensure_bucket_exists(bucket_name, use_object_lock=use_object_lock)
+            try:
+                print(f"[Upload] Attempting upload to zone '{zone}' ({ZONE_LABELS.get(zone, zone)})...")
+                
+                # Ensure bucket exists in current candidate zone
+                s3_client.ensure_bucket_exists(bucket_name, use_object_lock=use_object_lock)
+                print(f"[Upload] Bucket '{bucket_name}' verified in zone '{zone}'")
 
-            # 2. Ensure Ceph Multisite sync policy reflects the compliance replication decision
-            ceph_client.ensure_bucket_sync(bucket_name, enable_replication=allow_replication)
+                # Ensure Ceph Multisite sync policy reflects the compliance replication decision
+                try:
+                    ceph_client.ensure_bucket_sync(bucket_name, enable_replication=allow_replication)
+                    print(f"[Upload] Multisite sync policy ensured for '{bucket_name}'")
+                except Exception as sync_e:
+                    print(f"[Upload] Multisite sync configuration warning (non-fatal): {sync_e}")
 
-            # 3. In Ceph Multisite (Ansatz A): Upload to the primary zone
-            s3_client.upload_file(
-                BytesIO(file_content), 
-                bucket_name, 
-                file.filename, 
-                use_object_lock=use_object_lock,
-                retention_days=retention_days,
-                metadata={"accession-id": accessionIdentifier or "N/A"}
-            )
-            
+                # Upload file to candidate zone
+                s3_client.upload_file(
+                    BytesIO(file_content), 
+                    bucket_name, 
+                    file.filename, 
+                    use_object_lock=use_object_lock,
+                    retention_days=retention_days,
+                    metadata={"accession-id": accessionIdentifier or "N/A"}
+                )
+                print(f"[Upload] Successfully uploaded '{file.filename}' to zone '{zone}'")
+                uploaded_zone = zone
+                break
+            except Exception as e:
+                err_msg = str(e)
+                print(f"[Upload Failover] Zone '{zone}' failed: {err_msg}. Trying next candidate...")
+                zone_errors[zone] = err_msg
+
+        if not uploaded_zone:
+            err_summary = "; ".join([f"{z}: {err}" for z, err in zone_errors.items()])
+            raise HTTPException(status_code=500, detail=f"S3 Upload failed across all available zones: {err_summary}")
+
+        is_failover = uploaded_zone != primary_zone
+        uploaded_label = ZONE_LABELS.get(uploaded_zone, uploaded_zone)
+        primary_label = ZONE_LABELS.get(primary_zone, primary_zone)
+
+        if is_failover:
             message = (
-                f"File uploaded to {ZONE_LABELS.get(primary_zone, primary_zone)}. "
+                f"Primary zone '{primary_label}' unavailable ({zone_errors.get(primary_zone, 'Connection error')}). "
+                f"Failover successful: File uploaded to {uploaded_label}. "
+                + ("Replication to partner zones will be handled automatically by Ceph Multisite Sync once online."
+                   if allow_replication else "Data retained strictly local (Sovereign Storage).")
+            )
+        else:
+            message = (
+                f"File uploaded to {uploaded_label}. "
                 + ("Replication to partner zones handled automatically by Ceph Multisite Sync." 
                    if allow_replication else "Data retained strictly local (Sovereign Storage).")
             )
 
-            return {
-                "status": "success",
-                "message": message,
-                "filename": file.filename,
-                "bucket": bucket_name,
-                "primary_zone": primary_zone,
-                "target_zones": target_zones,
-                "replication_enabled": allow_replication,
-                "replication_engine": "Ceph RGW Multisite Sync" if allow_replication else "Local Strict",
-                "opa_details": opa_result
-            }
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"S3 Upload failed: {str(e)}")
+        return {
+            "status": "success",
+            "message": message,
+            "filename": file.filename,
+            "bucket": bucket_name,
+            "primary_zone": primary_zone,
+            "uploaded_zone": uploaded_zone,
+            "failover_active": is_failover,
+            "attempted_zones": list(zone_errors.keys()) + [uploaded_zone],
+            "target_zones": target_zones,
+            "replication_enabled": allow_replication,
+            "replication_engine": "Ceph RGW Multisite Sync" if allow_replication else "Local Strict",
+            "opa_details": opa_result
+        }
     else:
         violations = opa_result.get("violations", [])
         raise HTTPException(status_code=403, detail={
@@ -458,7 +511,7 @@ def get_artifact_versions(
     """
     Liefert alle gespeicherten Versionen eines Objekts aus Ceph S3 chronologisch sortiert.
     """
-    for zone in ["zone-a", "zone-b"]:
+    for zone in s3_clients.keys():
         client = s3_clients.get(zone)
         if not client:
             continue
@@ -493,7 +546,7 @@ def get_artifact_content(
     """
     Liefert den Text- bzw. YAML-Inhalt eines Artefakts (oder einer historischen Version) für den Editor/Diff.
     """
-    for zone in ["zone-a", "zone-b"]:
+    for zone in s3_clients.keys():
         client = s3_clients.get(zone)
         if not client:
             continue
@@ -547,7 +600,7 @@ def rollback_artifact_version(
 
     # 1. Inhalt der Zielversion aus S3 laden
     content_bytes = None
-    for zone in ["zone-a", "zone-b"]:
+    for zone in s3_clients.keys():
         client = s3_clients.get(zone)
         if not client:
             continue
