@@ -1,6 +1,7 @@
 import re
 from io import BytesIO
 from fastapi import APIRouter, HTTPException, Depends, status, File, UploadFile, Form, Query
+from fastapi.concurrency import run_in_threadpool
 
 from schemas.artifacts import DataManagementRequest, DeleteArtifactRequest, EditArtifactRequest
 from auth import get_current_user
@@ -99,10 +100,15 @@ async def upload_data(
 
     print(f"category: {opa_category}")
     print(f"Author: {author}")
-    result = opa_client.validate_data_management(opa_category, author, role=current_user.get("role", "user"))
+    # Alle blockierenden Aufrufe laufen im Threadpool,
+    # damit der Event Loop frei bleibt und parallele Uploads nicht aufeinander warten.
+    result = await run_in_threadpool(
+        opa_client.validate_data_management, opa_category, author, role=current_user.get("role", "user")
+    )
     opa_result = result.get("result", {})
 
-    record_decision(
+    await run_in_threadpool(
+        record_decision,
         decision_id=None,
         timestamp=None,
         path="data_management",
@@ -163,19 +169,22 @@ async def upload_data(
                 print(f"[Upload] Attempting upload to zone '{zone}' ({ZONE_LABELS.get(zone, zone)})...")
                 
                 # Ensure bucket exists in current candidate zone
-                s3_client.ensure_bucket_exists(bucket_name, use_object_lock=use_object_lock)
+                await run_in_threadpool(s3_client.ensure_bucket_exists, bucket_name, use_object_lock=use_object_lock)
                 print(f"[Upload] Bucket '{bucket_name}' verified in zone '{zone}'")
 
                 # Ensure Ceph Multisite sync policy reflects the compliance replication decision
                 try:
-                    ceph_client.ensure_bucket_sync(bucket_name, enable_replication=allow_replication)
+                    await run_in_threadpool(
+                        ceph_client.ensure_bucket_sync, bucket_name, enable_replication=allow_replication
+                    )
                     print(f"[Upload] Multisite sync policy ensured for '{bucket_name}'")
                 except Exception as sync_e:
                     print(f"[Upload] Multisite sync configuration warning (non-fatal): {sync_e}")
 
                 # Upload file to candidate zone
-                s3_client.upload_file(
-                    BytesIO(file_content), 
+                await run_in_threadpool(
+                    s3_client.upload_file,
+                    BytesIO(file_content),
                     bucket_name, 
                     file.filename, 
                     use_object_lock=use_object_lock,
@@ -659,7 +668,9 @@ async def edit_data_form(
     if file and file.filename:
         file_bytes = await file.read()
 
-    return _handle_artifact_edit(
+    # _handle_artifact_edit blockiert (OPA, boto3, SSH) -> im Threadpool ausführen
+    return await run_in_threadpool(
+        _handle_artifact_edit,
         bucket=bucket,
         old_key=old_key,
         new_key=new_key,

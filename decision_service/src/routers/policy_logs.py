@@ -1,10 +1,27 @@
 import gzip
 import json
 from fastapi import APIRouter, Request, Depends, Query
+from fastapi.concurrency import run_in_threadpool
 from auth import get_current_user
 from policy_logger import record_decision, get_policy_decisions, get_db
 
 router = APIRouter(tags=["Policy Logs"])
+
+
+def _record_events(events: list) -> None:
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        record_decision(
+            decision_id=event.get("decision_id"),
+            timestamp=event.get("timestamp"),
+            path=event.get("path"),
+            input_data=event.get("input", {}) or {},
+            result_data=event.get("result", {}) or {},
+            metrics=event.get("metrics", {}) or {},
+            source="opa_native"
+        )
+
 
 @router.post("/logs")
 async def receive_opa_logs(request: Request):
@@ -30,18 +47,9 @@ async def receive_opa_logs(request: Request):
         # OPA can send a list of decision events or a dict
         events = data if isinstance(data, list) else data.get("events", [data])
 
-        for event in events:
-            if not isinstance(event, dict):
-                continue
-            record_decision(
-                decision_id=event.get("decision_id"),
-                timestamp=event.get("timestamp"),
-                path=event.get("path"),
-                input_data=event.get("input", {}) or {},
-                result_data=event.get("result", {}) or {},
-                metrics=event.get("metrics", {}) or {},
-                source="opa_native"
-            )
+        # SQLite-Schreibzugriffe blockieren -> im Threadpool, damit OPA-Logs (bei jeder
+        # Entscheidung) die Uploads nicht ausbremsen
+        await run_in_threadpool(_record_events, events)
 
         return {}
     except Exception as e:
