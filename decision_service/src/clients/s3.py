@@ -7,12 +7,22 @@ from botocore.exceptions import (
     ReadTimeoutError,
 )
 from botocore.config import Config
+from boto3.s3.transfer import TransferConfig
+
+# Große Uploads nur mit wenigen parallelen Multipart-Teilen senden, damit ein einzelner
+# Upload den RGW einer kleinen Zone nicht auslastet und andere Anfragen ausbremst.
+UPLOAD_TRANSFER_CONFIG = TransferConfig(max_concurrency=2)
 
 class S3Client:
     def __init__(self, endpoint_url: str, access_key: str, secret_key: str, region_name: str = "default"):
         config = Config(
+            # Kurzer Connect-Timeout: eine ausgefallene Zone wird schnell erkannt (Failover).
             connect_timeout=5,
-            read_timeout=5,
+            # Großzügiger Read-Timeout: eine nur langsame Zone (z. B. unter Last) soll nicht
+            # als ausgefallen gelten; sonst kommt es zu unnötigem Failover.
+            read_timeout=30,
+            # Keine Wiederholungen: botocore würde auch Connect-Timeouts wiederholen und so
+            # den Failover bei einem echten Ausfall vervielfachen.
             retries={'max_attempts': 1}
         )
         self.client = boto3.client(
@@ -79,7 +89,8 @@ class S3Client:
             if metadata:
                 upload_args['ExtraArgs']['Metadata'] = metadata
 
-            self.client.upload_fileobj(file_obj, bucket_name, object_name, **upload_args)
+            self.client.upload_fileobj(file_obj, bucket_name, object_name, Config=UPLOAD_TRANSFER_CONFIG,
+                                       **upload_args)
             return True
         except Exception as e:
             print(f"S3 Upload Error: {e}")
