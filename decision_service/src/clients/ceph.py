@@ -6,17 +6,16 @@ from config import CEPH_SSH_USER, CEPH_SSH_PASSWORD, CEPH_MASTER_SSH_HOST, CEPH_
 disable_warnings()
 
 class CephClient:
-    def __init__(self, api_url, username, password):
+    def __init__(self, api_url, username, password, rgw_admin=None):
         self.api_url = api_url
         self.username = username
         self.password = password
         self.jwt_token = None
+        self.rgw_admin = rgw_admin
         self.headers = {
             "Content-Type": "application/json",
             "Accept": "application/vnd.ceph.api.v1.0+json",
         }
-        self._synced_buckets = set()
-        self._unreplicated_buckets = set()
 
     def login(self):
         try:
@@ -186,6 +185,23 @@ class CephClient:
         finally:
             client.close()
 
+    def _is_bucket_sync_enabled(self, bucket_name: str) -> bool:
+        """
+        Reads the bucket sync status via the RGW Admin Ops API (fast, no container start).
+        Falls back to radosgw-admin over SSH if the API is unavailable.
+        """
+        if self.rgw_admin:
+            try:
+                return self.rgw_admin.is_bucket_sync_enabled(bucket_name)
+            except Exception as e:
+                print(f"[CephClient] RGW Admin API sync status failed for '{bucket_name}', falling back to SSH: {e}")
+
+        code, out, err = self._run_ssh_cmd(
+            CEPH_MASTER_SSH_HOST,
+            f"cephadm shell -- radosgw-admin sync group get --bucket={bucket_name}"
+        )
+        return ('"status": "enabled"' in out) or ('"status":"enabled"' in out)
+
     def ensure_bucket_sync(self, bucket_name: str, enable_replication: bool = True) -> bool:
         """
         Ensures Ceph Multisite sync group and pipes are configured for this bucket.
@@ -193,19 +209,8 @@ class CephClient:
           with symmetrical replication across all zones.
         - If enable_replication is False: ensures sync group is not enabled (sovereignty preserved).
         """
-        if enable_replication and bucket_name in self._synced_buckets:
-            return True
-        if not enable_replication and bucket_name in self._unreplicated_buckets:
-            return True
-
         try:
-            # Check current bucket sync status on master node
-            code, out, err = self._run_ssh_cmd(
-                CEPH_MASTER_SSH_HOST,
-                f"cephadm shell -- radosgw-admin sync group get --bucket={bucket_name}"
-            )
-
-            is_enabled = ('"status": "enabled"' in out) or ('"status":"enabled"' in out)
+            is_enabled = self._is_bucket_sync_enabled(bucket_name)
 
             if enable_replication:
                 if not is_enabled:
@@ -233,8 +238,6 @@ class CephClient:
                     except Exception as sec_e:
                         print(f"[CephClient] Secondary node catch-up warning: {sec_e}")
 
-                self._synced_buckets.add(bucket_name)
-                self._unreplicated_buckets.discard(bucket_name)
                 return True
             else:
                 # Replication is prohibited (e.g. sensitive_restricted / local sovereign data)
@@ -244,8 +247,6 @@ class CephClient:
                         CEPH_MASTER_SSH_HOST,
                         f"cephadm shell -- radosgw-admin sync group modify --bucket={bucket_name} --group-id=sovereignty --status=forbidden"
                     )
-                self._unreplicated_buckets.add(bucket_name)
-                self._synced_buckets.discard(bucket_name)
                 return True
         except Exception as e:
             print(f"[CephClient] ensure_bucket_sync error for '{bucket_name}': {e}")

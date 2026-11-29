@@ -113,6 +113,23 @@ services:
       - "/policies"
       - "--addr=0.0.0.0:8181"
 
+  decision-postgresql:
+    image: docker.io/postgres:16-alpine
+    container_name: ceph-decision-postgresql
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DECISION_PG_USER:-decision}
+      POSTGRES_PASSWORD: ${DECISION_PG_PASS:-decision_secret_pass}
+      POSTGRES_DB: ${DECISION_PG_DB:-policy_logs}
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - decision_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   decision_service:
     build:
       context: ./decision_service
@@ -128,6 +145,10 @@ services:
       LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD:-admin}
       AUTHENTIK_URL: ${AUTHENTIK_URL:-http://localhost:9000}
       OPA_URL: http://opa:8181
+      # Muss bei mehreren Replicas identisch sein. Für den Betrieb einen langen Zufallswert setzen,
+      # z. B. per: python -c "import secrets; print(secrets.token_urlsafe(48))"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-to-a-long-random-secret}
+      DATABASE_URL: postgresql://${DECISION_PG_USER:-decision}:${DECISION_PG_PASS:-decision_secret_pass}@decision-postgresql:5432/${DECISION_PG_DB:-policy_logs}
       CEPH_API_URL: ${CEPH_API_URL:-https://192.168.178.166:8443/api}
       CEPH_USERNAME: ${CEPH_USERNAME:-admin}
       CEPH_PASSWORD: ${CEPH_PASSWORD:-admin}
@@ -145,6 +166,8 @@ services:
         condition: service_started
       opa:
         condition: service_started
+      decision-postgresql:
+        condition: service_healthy
 
   frontend:
     build:
@@ -158,6 +181,7 @@ services:
       - decision_service
 
 volumes:
+  decision_postgres_data:
   authentik_postgres_data:
   authentik_redis_data:
   authentik_media:

@@ -1,21 +1,41 @@
-import sqlite3
-import json
-import os
+import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
-DB_PATH = os.getenv("POLICY_LOGS_DB", str(Path(__file__).parent / "policy_logs.db"))
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+from psycopg_pool import ConnectionPool
 
-def get_db():
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
-    conn.row_factory = sqlite3.Row
-    return conn
+from config import DATABASE_URL
+
+# Gemeinsame Postgres-DB: Der Service hält so keinen
+# eigenen Zustand und kann mit mehreren Replicas betrieben werden.
+pool = ConnectionPool(
+    DATABASE_URL,
+    min_size=1,
+    max_size=10,
+    open=False,
+    kwargs={"row_factory": dict_row},
+)
+
+
+def open_db(timeout: float = 60.0):
+    """Opens the connection pool and makes sure the schema exists."""
+    pool.open(wait=True, timeout=timeout)
+    init_db()
+
+
+def close_db():
+    pool.close()
+
 
 def init_db():
-    with get_db() as conn:
+    with pool.connection() as conn:
+        # Mehrere Replicas starten ggf. gleichzeitig: parallele CREATE ... IF NOT EXISTS
+        # können in Postgres trotzdem kollidieren. Die Advisory-Lock (bis Commit) serialisiert das.
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('policy_decisions_schema'))")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS policy_decisions (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id BIGSERIAL PRIMARY KEY,
                 decision_id TEXT UNIQUE,
                 timestamp TEXT NOT NULL,
                 path TEXT,
@@ -25,24 +45,22 @@ def init_db():
                 category TEXT,
                 bucket TEXT,
                 key TEXT,
-                allowed INTEGER NOT NULL,
-                allow_replication INTEGER DEFAULT 0,
-                target_zones TEXT DEFAULT '[]',
-                violations TEXT DEFAULT '[]',
-                eval_duration_us REAL DEFAULT 0,
-                raw_input TEXT,
-                raw_result TEXT,
+                allowed BOOLEAN NOT NULL,
+                allow_replication BOOLEAN NOT NULL DEFAULT FALSE,
+                target_zones JSONB NOT NULL DEFAULT '[]',
+                violations JSONB NOT NULL DEFAULT '[]',
+                eval_duration_us DOUBLE PRECISION NOT NULL DEFAULT 0,
+                raw_input JSONB,
+                raw_result JSONB,
                 source TEXT DEFAULT 'opa_native',
-                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                created_at TIMESTAMPTZ NOT NULL DEFAULT now()
             )
         """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_decisions_timestamp ON policy_decisions(timestamp DESC)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_decisions_action ON policy_decisions(action)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_decisions_role ON policy_decisions(role)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_decisions_allowed ON policy_decisions(allowed)")
-        conn.commit()
 
-init_db()
 
 def record_decision(
     decision_id: str | None,
@@ -54,7 +72,6 @@ def record_decision(
     source: str = "opa_native"
 ):
     if not decision_id:
-        import uuid
         decision_id = str(uuid.uuid4())
 
     if not timestamp:
@@ -95,17 +112,17 @@ def record_decision(
     target_zones = result_data.get("target_zones", [])
 
     try:
-        with get_db() as conn:
+        with pool.connection() as conn:
             conn.execute("""
                 INSERT INTO policy_decisions (
                     decision_id, timestamp, path, action, username, role, category,
                     bucket, key, allowed, allow_replication, target_zones, violations,
                     eval_duration_us, raw_input, raw_result, source
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(decision_id) DO UPDATE SET
-                    raw_result=excluded.raw_result,
-                    allowed=excluded.allowed,
-                    violations=excluded.violations
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (decision_id) DO UPDATE SET
+                    raw_result = excluded.raw_result,
+                    allowed = excluded.allowed,
+                    violations = excluded.violations
             """, (
                 decision_id,
                 timestamp,
@@ -116,18 +133,18 @@ def record_decision(
                 category,
                 bucket,
                 key,
-                1 if allowed else 0,
-                1 if allow_replication else 0,
-                json.dumps(target_zones),
-                json.dumps(violations),
+                allowed,
+                allow_replication,
+                Jsonb(target_zones),
+                Jsonb(violations),
                 eval_duration_us,
-                json.dumps(input_data),
-                json.dumps(result_data),
+                Jsonb(input_data),
+                Jsonb(result_data),
                 source
             ))
-            conn.commit()
     except Exception as e:
         print(f"[PolicyLogger] Error recording decision: {e}")
+
 
 def get_policy_decisions(
     limit: int = 50,
@@ -136,31 +153,29 @@ def get_policy_decisions(
     status: str = "",
     action: str = ""
 ):
-    query = "SELECT * FROM policy_decisions WHERE 1=1"
+    where = "WHERE TRUE"
     params = []
 
     if status.lower() == "allowed":
-        query += " AND allowed = 1"
+        where += " AND allowed"
     elif status.lower() == "denied":
-        query += " AND allowed = 0"
+        where += " AND NOT allowed"
 
     if action:
-        query += " AND LOWER(action) = LOWER(?)"
+        where += " AND LOWER(action) = LOWER(%s)"
         params.append(action)
 
     if search:
-        search_pattern = f"%{search.lower()}%"
-        query += " AND (LOWER(username) LIKE ? OR LOWER(bucket) LIKE ? OR LOWER(key) LIKE ? OR LOWER(category) LIKE ? OR LOWER(decision_id) LIKE ?)"
-        params.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
+        search_pattern = f"%{search}%"
+        where += " AND (username ILIKE %s OR bucket ILIKE %s OR key ILIKE %s OR category ILIKE %s OR decision_id ILIKE %s)"
+        params.extend([search_pattern] * 5)
 
-    count_query = query.replace("SELECT *", "SELECT COUNT(*)", 1)
-    
-    query += " ORDER BY id DESC LIMIT ? OFFSET ?"
-    params.extend([limit, offset])
-
-    with get_db() as conn:
-        total = conn.execute(count_query, params[:-2]).fetchone()[0]
-        rows = conn.execute(query, params).fetchall()
+    with pool.connection() as conn:
+        total = conn.execute(f"SELECT COUNT(*) AS n FROM policy_decisions {where}", params).fetchone()["n"]
+        rows = conn.execute(
+            f"SELECT * FROM policy_decisions {where} ORDER BY id DESC LIMIT %s OFFSET %s",
+            [*params, limit, offset],
+        ).fetchall()
 
     items = []
     for r in rows:
@@ -175,15 +190,15 @@ def get_policy_decisions(
             "category": r["category"],
             "bucket": r["bucket"],
             "key": r["key"],
-            "allowed": bool(r["allowed"]),
-            "allow_replication": bool(r["allow_replication"]),
-            "target_zones": json.loads(r["target_zones"] or "[]"),
-            "violations": json.loads(r["violations"] or "[]"),
+            "allowed": r["allowed"],
+            "allow_replication": r["allow_replication"],
+            "target_zones": r["target_zones"] or [],
+            "violations": r["violations"] or [],
             "eval_duration_us": r["eval_duration_us"],
-            "raw_input": json.loads(r["raw_input"] or "{}"),
-            "raw_result": json.loads(r["raw_result"] or "{}"),
+            "raw_input": r["raw_input"] or {},
+            "raw_result": r["raw_result"] or {},
             "source": r["source"],
-            "created_at": r["created_at"],
+            "created_at": r["created_at"].isoformat() if r["created_at"] else None,
         })
 
     return {
@@ -191,4 +206,23 @@ def get_policy_decisions(
         "total": total,
         "limit": limit,
         "offset": offset
+    }
+
+
+def get_policy_stats():
+    with pool.connection() as conn:
+        row = conn.execute("""
+            SELECT
+                COUNT(*) AS total,
+                COUNT(*) FILTER (WHERE allowed) AS allowed,
+                COUNT(*) FILTER (WHERE NOT allowed) AS denied,
+                COUNT(*) FILTER (WHERE allow_replication) AS replications
+            FROM policy_decisions
+        """).fetchone()
+
+    return {
+        "total_evaluations": row["total"],
+        "allowed_count": row["allowed"],
+        "denied_count": row["denied"],
+        "replications_count": row["replications"]
     }

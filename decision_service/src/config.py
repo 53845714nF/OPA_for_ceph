@@ -10,6 +10,9 @@ CEPH_SSH_PASSWORD = getenv("CEPH_SSH_PASSWORD", "packer")
 CEPH_MASTER_SSH_HOST = getenv("CEPH_MASTER_SSH_HOST", "192.168.178.166")
 CEPH_SECONDARY_SSH_HOST = getenv("CEPH_SECONDARY_SSH_HOST", "192.168.178.170")
 
+# Policy-Log-Datenbank (Postgres)
+DATABASE_URL = getenv("DATABASE_URL", "postgresql://decision:decision@localhost:5432/policy_logs")
+
 # Authentik & LDAP Configuration
 AUTHENTIK_URL = getenv("AUTHENTIK_URL", "http://localhost:9000")
 LDAP_SERVER_URL = getenv("LDAP_SERVER_URL", "ldap://authentik-ldap:3389")
@@ -29,6 +32,9 @@ S3_ZONES_CONFIG = {
     "zone-a": getenv("S3_ENDPOINT_ZONE_A", "http://192.168.178.166:80"),
     "zone-b": getenv("S3_ENDPOINT_ZONE_B", "http://192.168.178.170:80"),
 }
+
+# RGW Admin Ops API der Master-Zone (Abfrage des Bucket-Sync-Status)
+RGW_ADMIN_ENDPOINT = getenv("RGW_ADMIN_ENDPOINT", S3_ZONES_CONFIG["zone-a"])
 
 # Human-readable labels for the UI/Dashboard
 ZONE_LABELS = {

@@ -3,7 +3,7 @@ import json
 from fastapi import APIRouter, Request, Depends, Query
 from fastapi.concurrency import run_in_threadpool
 from auth import get_current_user
-from policy_logger import record_decision, get_policy_decisions, get_db
+from policy_logger import record_decision, get_policy_decisions, get_policy_stats as query_policy_stats
 
 router = APIRouter(tags=["Policy Logs"])
 
@@ -47,7 +47,7 @@ async def receive_opa_logs(request: Request):
         # OPA can send a list of decision events or a dict
         events = data if isinstance(data, list) else data.get("events", [data])
 
-        # SQLite-Schreibzugriffe blockieren -> im Threadpool, damit OPA-Logs (bei jeder
+        # DB-Schreibzugriffe blockieren -> im Threadpool, damit OPA-Logs (bei jeder
         # Entscheidung) die Uploads nicht ausbremsen
         await run_in_threadpool(_record_events, events)
 
@@ -89,15 +89,4 @@ def get_policy_stats(current_user: dict = Depends(get_current_user)):
     """
     Returns summary statistics for the Policy Log header.
     """
-    with get_db() as conn:
-        total = conn.execute("SELECT COUNT(*) FROM policy_decisions").fetchone()[0]
-        allowed = conn.execute("SELECT COUNT(*) FROM policy_decisions WHERE allowed = 1").fetchone()[0]
-        denied = conn.execute("SELECT COUNT(*) FROM policy_decisions WHERE allowed = 0").fetchone()[0]
-        replications = conn.execute("SELECT COUNT(*) FROM policy_decisions WHERE allow_replication = 1").fetchone()[0]
-
-    return {
-        "total_evaluations": total,
-        "allowed_count": allowed,
-        "denied_count": denied,
-        "replications_count": replications
-    }
+    return query_policy_stats()
