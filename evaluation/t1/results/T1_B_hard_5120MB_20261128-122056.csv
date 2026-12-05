@@ -1,0 +1,27 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-B-hard,1,2026-11-28,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.1 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,1,2026-11-28,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,1,2026-11-28,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,bulk_fehler,0,objekte,ja,von 40; 
+T1-B-hard,1,2026-11-28,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.103 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,1,2026-11-28,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-B-hard,1,2026-11-28,lan,5120,5,fehlerrate_ausfall,0.0,%,ja,n=617
+T1-B-hard,1,2026-11-28,lan,5120,5,lese_fehlerrate_ausfall,0.0,%,ja,n=122
+T1-B-hard,1,2026-11-28,lan,5120,5,failover_anteil,0.0,%,ja,n=617
+T1-B-hard,1,2026-11-28,lan,5120,5,upload_dauer_median_grundlast,0.056,s,ja,n=301
+T1-B-hard,1,2026-11-28,lan,5120,5,upload_dauer_median_ausfall,0.057,s,ja,n=617
+T1-B-hard,1,2026-11-28,lan,5120,5,upload_dauer_p95_ausfall,0.156,s,ja,n=617
+T1-B-hard,1,2026-11-28,lan,5120,5,erste_schreibung_nach_ausfall,0.226,s,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,schreib_unterbrechung,0.874,s,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,ausfall_dauer,120.001,s,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,daten_ausfall_mb,5175.5,MB,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,boot_dauer,45.073,s,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,rto_objekte,27.389,s,ja,867 Objekte
+T1-B-hard,1,2026-11-28,lan,5120,5,rto_sync,47.849,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,1,2026-11-28,lan,5120,5,rto_gesamt,92.922,s,ja,VM-Start bis Abgleich
+T1-B-hard,1,2026-11-28,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,1,2026-11-28,lan,5120,5,hash_fehler,0,objekte,ja,867 geprüft
+T1-B-hard,1,2026-11-28,lan,5120,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-B-hard,1,2026-11-28,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 91 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,1,2026-11-28,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,1,2026-11-28,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

@@ -1,0 +1,29 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T4,1,2026-11-29,krise,,0.02,rueckstand_bei_ende_objekte,49,objekte,ja,von 196 bestätigten
+T4,1,2026-11-29,krise,,0.02,rueckstand_bei_ende_mb,42.7,MB,ja,
+T4,1,2026-11-29,krise,,0.02,zyklen,60,anzahl,ja,getrennte Phasen à ca. 120 s
+T4,1,2026-11-29,krise,,0.02,zyklen_wirksam,31,anzahl,ja,Trennung per TCP-Probe nachgewiesen
+T4,1,2026-11-29,krise,,0.02,unterbrechung_gesamt,6958.2,s,ja,
+T4,1,2026-11-29,krise,,0.02,phasen_verbunden,60,anzahl,ja,davon mit Rückstand zu Beginn: 59
+T4,1,2026-11-29,krise,,0.02,rueckstand_max_objekte,50,objekte,ja,größter Rückstand am Ende einer verbundenen Phase
+T4,1,2026-11-29,krise,,0.02,rueckstand_max_mb,42.8,MB,ja,
+T4,1,2026-11-29,krise,,0.02,sync_anlauf_median,32.785,s,ja,n=20 von 59; Abfrage alle 2 s
+T4,1,2026-11-29,krise,,0.02,sync_anlauf_max,64.623,s,ja,n=20
+T4,1,2026-11-29,krise,,0.02,phasen_abgebaut,0,anzahl,ja,von 59: Rückstand vom Phasenbeginn vor der nächsten Trennung vollständig in B
+T4,1,2026-11-29,krise,,0.02,abbau_dauer_median,,s,nein,n=0
+T4,1,2026-11-29,krise,,0.02,uploads_bestaetigt,196,objekte,ja,replizierte Klasse; gesamt 217
+T4,1,2026-11-29,krise,,0.02,daten_mb,59.2,MB,ja,
+T4,1,2026-11-29,krise,,0.02,fehlerrate_upload,0.0,%,ja,n=217
+T4,1,2026-11-29,krise,,0.02,upload_dauer_median,0.067,s,ja,n=217
+T4,1,2026-11-29,krise,,0.02,upload_dauer_p95,0.108,s,ja,n=217
+T4,1,2026-11-29,krise,,0.02,konvergenz_objekte,,s,nein,Timeout 14400 s
+T4,1,2026-11-29,krise,,0.02,konvergenz_sync,,s,nein,Abfrage alle 10 s + cephadm shell
+T4,1,2026-11-29,krise,,0.02,objekte_nicht_repliziert,37,objekte,ja,t4_20261129-125536_01_load_00004.bin; t4_20261129-125536_01_load_00012.bin; t4_20261129-125536_01_load_00024.bin; t4_20261129-125536_01_load_00032.bin; t4_20261129-125536_01_load_00036.bin; t4_2026112
+T4,1,2026-11-29,krise,,0.02,objekte_verloren,0,objekte,ja,
+T4,1,2026-11-29,krise,,0.02,hash_fehler,0,objekte,ja,196 geprüft
+T4,1,2026-11-29,krise,,0.02,hash_lesefehler,11,objekte,ja,nach 3 Versuchen nicht lesbar; 5 erst bei Wiederholung gelesen: B:t4_20261129-125536_01_load_00004.bin (NoSuchKey: An error occurred (NoSuchKey) when calling the GetObject operation: N); B:t4_20261129-125536_01_load_00024.bin (NoSuchKey: An error occurred (NoSuchKey) when calling the GetObject opera
+T4,1,2026-11-29,krise,,0.02,multipart_offen_a,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-29,krise,,0.02,multipart_offen_b,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-29,krise,,0.02,souveraenitaet_verstoesse,0,objekte,ja,"von 21 (metadata_manifests), außerhalb der Zielzone"
+T4,1,2026-11-29,krise,,0.02,sync_fehler_a,0,eintraege,ja,Liste gesamt +17; 
+T4,1,2026-11-29,krise,,0.02,sync_fehler_b,192,eintraege,ja,Liste gesamt +163; failed to sync object(11) Resource temporarily unavailable; failed to sync object(5) Input/output error

@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "uploads_ok": {
+      "values": {
+        "count": 48
+      }
+    }
+  },
+  "stages": {
+    "large_iters1": {
+      "ok": 16,
+      "requests": 16,
+      "dropped": 0
+    },
+    "large_iters4": {
+      "ok": 16,
+      "requests": 16,
+      "dropped": 0
+    },
+    "large_iters8": {
+      "ok": 16,
+      "requests": 16,
+      "dropped": 0
+    }
+  }
+}

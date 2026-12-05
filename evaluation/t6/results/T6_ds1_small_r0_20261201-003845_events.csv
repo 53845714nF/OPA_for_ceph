@@ -1,0 +1,7 @@
+zeit_ms,ereignis,detail
+1796081925217,cleanup,vorher
+1796081963895,start,ds1 small lauf 0
+1796082144387,ende,last exit 0
+1796082144388,check,start
+1796082178222,check,ende
+1796082178223,cleanup,nachher

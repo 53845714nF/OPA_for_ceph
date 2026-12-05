@@ -1,0 +1,12 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T6,3,2026-12-01,lan,100,,nachlauf_replikation,40.6,s,ja,R bis alle Objekte in allen Zonen
+T6,3,2026-12-01,lan,100,,objekte_erwartet,48,anzahl,ja,R erfolgreiche Uploads laut Lastgenerator
+T6,3,2026-12-01,lan,100,,objekte_a,48,anzahl,ja,R
+T6,3,2026-12-01,lan,100,,objekte_fehlend_a,0,anzahl,ja,R in anderer Zone vorhanden
+T6,3,2026-12-01,lan,100,,objekte_b,48,anzahl,ja,R
+T6,3,2026-12-01,lan,100,,objekte_fehlend_b,0,anzahl,ja,R in anderer Zone vorhanden
+T6,3,2026-12-01,lan,100,,objekte_zusaetzlich,0,anzahl,ja,"R mehr als bestätigt (z. B. Timeout beim Client, Upload trotzdem erfolgt)"
+T6,3,2026-12-01,lan,100,,groesse_falsch,0,objekte,ja,R
+T6,3,2026-12-01,lan,100,,hash_geprueft,40,objekte,ja,R Stichprobe 20 je Zone
+T6,3,2026-12-01,lan,100,,hash_fehler,0,objekte,ja,R
+T6,3,2026-12-01,lan,100,,hash_lesefehler,0,objekte,ja,R

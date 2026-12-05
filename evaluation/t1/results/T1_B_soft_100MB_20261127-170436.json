@@ -1,0 +1,139 @@
+{
+  "test_id": "T1",
+  "seed": 3702994810,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "ds_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "pve_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "iface": "ens18",
+        "master": true,
+        "ssh": "root@ceph1",
+        "ceph_cmd": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "iface": "ens18",
+        "master": false,
+        "ssh": "root@ceph2",
+        "ceph_cmd": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "args": {
+    "summarize": null,
+    "runs": 1,
+    "profile": "lan",
+    "seed": null,
+    "yes": false,
+    "testbed": null,
+    "out_dir": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results",
+    "log_dir": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "fail_zone": "B",
+    "mode": "soft",
+    "volume_mb": 100,
+    "rate": 5,
+    "load_mb": 1,
+    "load_workers": 32,
+    "neg_every": 10,
+    "read_interval": 1.0,
+    "baseline_s": 60,
+    "outage_s": 120,
+    "bulk_object_mb": 128,
+    "bulk_parallel": 2,
+    "upload_timeout": 900,
+    "connect_timeout": 120,
+    "category": "raw_primary",
+    "negative_category": "metadata_manifests",
+    "author": "T1-Messskript",
+    "shutdown_timeout": 300,
+    "boot_timeout": 900,
+    "converge_timeout": 7200,
+    "converge_interval": 5,
+    "verify": "all"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261127-170436_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-27T17:30:14",
+          "raw_used_pct": 2.12,
+          "raw_used_gib": 0.68,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-27T17:30:17",
+          "raw_used_pct": 0.58,
+          "raw_used_gib": 0.19,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_s": {},
+      "error": "AttributeError: 'Outage' object has no attribute 't_start'",
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-27T17:31:41",
+          "raw_used_pct": 3.17,
+          "raw_used_gib": 1.01,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-27T17:31:55",
+          "error": "RuntimeError: Zone B: 'ceph df -f json' fehlgeschlagen: ssh: connect to host 192.168.178.170 port 22: No route to host"
+        }
+      ]
+    }
+  ]
+}

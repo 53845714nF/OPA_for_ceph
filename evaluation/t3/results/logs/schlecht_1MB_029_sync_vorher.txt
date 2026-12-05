@@ -1,0 +1,15 @@
+          realm 463bc5e8-a805-42e2-85a8-06a0fa121ff1 (test-realm)
+      zonegroup d281316a-a165-4ef3-8002-b5dabc4f1153 (test-zonegroup)
+           zone ffc4c603-0120-4936-875e-cc1337d3ff27 (zone-b)
+   current time 2026-11-26T14:30:18Z
+zonegroup features enabled: resharding
+                   disabled: compress-encrypted
+  metadata sync syncing
+                full sync: 0/64 shards
+                incremental sync: 64/64 shards
+                metadata is caught up with master
+      data sync source: bca1fb1f-2b39-4969-aed4-f50c228fe0aa (zone-a)
+                        syncing
+                        full sync: 0/128 shards
+                        incremental sync: 128/128 shards
+                        data is caught up with source

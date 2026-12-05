@@ -1,0 +1,359 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/.venv, got /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/../t1/.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/.venv, got /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/../t1/.venv
+[15:21:20] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[15:21:20] T1: 5 Lauf/Läufe, Seed 2744921569; Ergebnisse: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/T1_A_soft_1024MB_20261130-152120.csv
+[15:21:20] ===== Lauf 1/5 =====
+[15:21:20] Räume Testobjekte auf (Präfix t1_) ...
+[15:25:48]   |     t1_20261130-133546_01_negative_00860.bin
+[15:25:48]   |     t1_20261130-133546_01_negative_00910.bin
+[15:25:48]   |     ... und 56 weitere
+[15:25:48]   |   GC-Warteschlange: 1 Einträge
+[15:25:48]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[15:25:48]   |   GC-Warteschlange danach: 0 Einträge
+[15:25:48]   |   Rohbelegung nachher: 2.4 % (0.8 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[15:25:48]   | ERGEBNIS objekte=61 multipart=0 fehler=0
+[15:25:48]   | 
+[15:25:48]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[15:25:48]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:25:48]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:25:48] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[15:26:14] Zone A (before): 1.6 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:26:18] Zone B (before): 2.1 % belegt (0.7/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:26:26] Aufwärm-Upload metadata_manifests: HTTP 200
+[15:26:27] Aufwärm-Upload raw_primary: HTTP 200
+[15:26:27] Grundlast 5/s für 60 s ...
+[15:27:27] AUSFALL Zone A (soft) ...
+[15:27:37]   Zone A nicht mehr erreichbar nach 10.4 s
+[15:27:38] Schreibe 1024 MB als 8 Objekt(e) während des Ausfalls ...
+[15:28:34]   warte noch 64 s (Mindestdauer des Ausfalls) ...
+[15:29:44] Starte Zone A wieder ...
+[15:30:21]   RGW Zone A antwortet nach 37.4 s, warte auf Abgleich ...
+[15:30:29]   fehlend A/B: 457/0, Sync (ok/behind): 11/1
+[15:30:34]   alle 782 Objekte in allen Zonen nach 13.2 s
+[15:30:36]   fehlend A/B: 0/0, Sync (ok/behind): 8/1
+[15:30:43]   fehlend A/B: 0/0, Sync (ok/behind): ok/11
+[15:30:50]   fehlend A/B: 0/0, Sync (ok/behind): 1/11
+[15:30:58]   fehlend A/B: 0/0, Sync (ok/behind): 1/11
+[15:31:05] Prüfe SHA-256 von 782 Objekten in allen Zonen ...
+[15:31:33] Zone A (after): 4.6 % belegt (1.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:31:37] Zone B (after): 5.5 % belegt (1.8/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:31:37]   bucket_anlegen_grundlast         1 bool  Zone B, 0.154 s angelegt trotz Antwort 500: Internal Server Error
+[15:31:37]   rpo_fenster_objekte              11 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[15:31:37]   rpo_fenster_mb                   1.1 MB  
+[15:31:37]   bulk_fehler                      0 objekte  von 8; 
+[15:31:37]   bucket_anlegen_ausfall           0 bool  Zone B, 34.469 s UnknownError: None
+[15:31:37]   uploads_nicht_gesendet           95 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[15:31:37]   fehlerrate_grundlast             0.0 %  n=302
+[15:31:37]   fehlerrate_ausfall               0.0 %  n=557
+[15:31:37]   lese_fehlerrate_ausfall          0.0 %  n=22
+[15:31:37]   failover_anteil                  98.2 %  n=557
+[15:31:37]   upload_dauer_median_grundlast    0.058 s  n=302
+[15:31:37]   upload_dauer_median_ausfall      6.309 s  n=557
+[15:31:37]   upload_dauer_p95_ausfall         10.905 s  n=557
+[15:31:37]   upload_wartezeit_p95_ausfall     21.657 s  n=557
+[15:31:37]   upload_wartezeit_max_ausfall     23.34 s  n=557
+[15:31:37]   erste_schreibung_nach_ausfall    0.125 s  
+[15:31:37]   schreib_unterbrechung            5.335 s  
+[15:31:37]   ausfall_dauer                    126.178 s  
+[15:31:37]   daten_ausfall_mb                 1074.2 MB  
+[15:31:37]   boot_dauer                       37.391 s  
+[15:31:37]   rto_objekte                      13.235 s  782 Objekte
+[15:31:37]   rto_sync                         43.677 s  Abfrage alle 5 s + cephadm shell
+[15:31:37]   rto_gesamt                       81.068 s  VM-Start bis Abgleich
+[15:31:37]   rpo_verloren                     0 objekte  
+[15:31:37]   hash_fehler                      0 objekte  782 geprüft
+[15:31:37]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[15:31:37]   souveraenitaet_verstoesse        54 objekte  von 85 (metadata_manifests); davon per Failover geschrieben: 54
+[15:31:37]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[15:31:37]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[15:31:37]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[15:31:37] ===== Lauf 2/5 =====
+[15:31:37] Räume Testobjekte auf (Präfix t1_) ...
+[15:35:53]   |     t1_20261130-152120_01_negative_00780.bin
+[15:35:53]   |     t1_20261130-152120_01_negative_00470.bin
+[15:35:53]   |     ... und 49 weitere
+[15:35:53]   |   GC-Warteschlange: 8 Einträge
+[15:35:53]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[15:35:53]   |   GC-Warteschlange danach: 0 Einträge
+[15:35:53]   |   Rohbelegung nachher: 5.3 % (1.7 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[15:35:53]   | ERGEBNIS objekte=54 multipart=0 fehler=0
+[15:35:53]   | 
+[15:35:53]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[15:35:53]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:35:53]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:35:53] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[15:36:06] Zone A (before): 1.5 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:36:09] Zone B (before): 2.2 % belegt (0.7/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:36:15] Aufwärm-Upload metadata_manifests: HTTP 200
+[15:36:16] Aufwärm-Upload raw_primary: HTTP 200
+[15:36:16] Grundlast 5/s für 60 s ...
+[15:37:16] AUSFALL Zone A (soft) ...
+[15:37:26]   Zone A nicht mehr erreichbar nach 9.4 s
+[15:37:26] Schreibe 1024 MB als 8 Objekt(e) während des Ausfalls ...
+[15:38:18]   warte noch 68 s (Mindestdauer des Ausfalls) ...
+[15:39:30] Starte Zone A wieder ...
+[15:40:08]   RGW Zone A antwortet nach 37.4 s, warte auf Abgleich ...
+[15:40:15]   fehlend A/B: 481/0, Sync (ok/behind): 11/3
+[15:40:21]   alle 803 Objekte in allen Zonen nach 13.1 s
+[15:40:23]   fehlend A/B: 0/0, Sync (ok/behind): 11/3
+[15:40:30] Prüfe SHA-256 von 803 Objekten in allen Zonen ...
+[15:40:59] Zone A (after): 4.6 % belegt (1.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:41:02] Zone B (after): 5.7 % belegt (1.8/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:41:02]   bucket_anlegen_grundlast         1 bool  Zone B, 0.152 s angelegt trotz Antwort 500: Internal Server Error
+[15:41:02]   rpo_fenster_objekte              66 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[15:41:02]   rpo_fenster_mb                   6.6 MB  
+[15:41:02]   bulk_fehler                      0 objekte  von 8; 
+[15:41:02]   bucket_anlegen_ausfall           0 bool  Zone B, 52.739 s UnknownError: None
+[15:41:02]   uploads_nicht_gesendet           66 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[15:41:02]   fehlerrate_grundlast             0.0 %  n=302
+[15:41:02]   fehlerrate_ausfall               0.0 %  n=581
+[15:41:02]   lese_fehlerrate_ausfall          27.27 %  n=22
+[15:41:02]   failover_anteil                  98.45 %  n=581
+[15:41:02]   upload_dauer_median_grundlast    0.058 s  n=302
+[15:41:02]   upload_dauer_median_ausfall      6.264 s  n=581
+[15:41:02]   upload_dauer_p95_ausfall         10.826 s  n=581
+[15:41:02]   upload_wartezeit_p95_ausfall     16.449 s  n=581
+[15:41:02]   upload_wartezeit_max_ausfall     18.453 s  n=581
+[15:41:02]   erste_schreibung_nach_ausfall    0.18 s  
+[15:41:02]   schreib_unterbrechung            5.323 s  
+[15:41:02]   ausfall_dauer                    124.672 s  
+[15:41:02]   daten_ausfall_mb                 1076.3 MB  
+[15:41:02]   boot_dauer                       37.381 s  
+[15:41:02]   rto_objekte                      13.143 s  803 Objekte
+[15:41:02]   rto_sync                         22.167 s  Abfrage alle 5 s + cephadm shell
+[15:41:02]   rto_gesamt                       59.548 s  VM-Start bis Abgleich
+[15:41:02]   rpo_verloren                     0 objekte  
+[15:41:02]   hash_fehler                      0 objekte  803 geprüft
+[15:41:02]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[15:41:02]   souveraenitaet_verstoesse        57 objekte  von 88 (metadata_manifests); davon per Failover geschrieben: 57
+[15:41:02]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[15:41:02]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[15:41:02]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[15:41:02] ===== Lauf 3/5 =====
+[15:41:02] Räume Testobjekte auf (Präfix t1_) ...
+[15:45:23]   |     t1_20261130-152120_02_negative_00710.bin
+[15:45:23]   |     t1_20261130-152120_02_negative_00720.bin
+[15:45:23]   |     ... und 52 weitere
+[15:45:23]   |   GC-Warteschlange: 8 Einträge
+[15:45:23]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[15:45:23]   |   GC-Warteschlange danach: 0 Einträge
+[15:45:23]   |   Rohbelegung nachher: 5.4 % (1.7 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[15:45:23]   | ERGEBNIS objekte=57 multipart=0 fehler=0
+[15:45:23]   | 
+[15:45:23]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[15:45:23]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:45:23]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:45:23] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[15:45:36] Zone A (before): 1.4 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:45:39] Zone B (before): 2.3 % belegt (0.7/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:45:45] Aufwärm-Upload metadata_manifests: HTTP 200
+[15:45:45] Aufwärm-Upload raw_primary: HTTP 200
+[15:45:45] Grundlast 5/s für 60 s ...
+[15:46:20]   Token läuft bald ab, melde neu an ...
+[15:46:23] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[15:46:46] AUSFALL Zone A (soft) ...
+[15:46:56]   Zone A nicht mehr erreichbar nach 10.0 s
+[15:46:56] Schreibe 1024 MB als 8 Objekt(e) während des Ausfalls ...
+[15:47:39]   warte noch 77 s (Mindestdauer des Ausfalls) ...
+[15:49:03] Starte Zone A wieder ...
+[15:49:51]   RGW Zone A antwortet nach 47.3 s, warte auf Abgleich ...
+[15:49:56]   fehlend A/B: 143/0, Sync (ok/behind): 11/1
+[15:50:01]   alle 854 Objekte in allen Zonen nach 10.1 s
+[15:50:03]   fehlend A/B: 0/0, Sync (ok/behind): 11/1
+[15:50:10]   fehlend A/B: 0/0, Sync (ok/behind): ok/12
+[15:50:17]   fehlend A/B: 0/0, Sync (ok/behind): 11/ok
+[15:50:24]   fehlend A/B: 0/0, Sync (ok/behind): 11/ok
+[15:50:31] Prüfe SHA-256 von 854 Objekten in allen Zonen ...
+[15:51:00] Zone A (after): 4.6 % belegt (1.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:51:03] Zone B (after): 5.9 % belegt (1.9/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:51:03]   bucket_anlegen_grundlast         1 bool  Zone B, 0.153 s angelegt trotz Antwort 500: Internal Server Error
+[15:51:03]   rpo_fenster_objekte              76 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[15:51:03]   rpo_fenster_mb                   7.6 MB  
+[15:51:03]   bulk_fehler                      0 objekte  von 8; 
+[15:51:03]   bucket_anlegen_ausfall           0 bool  Zone B, 44.362 s UnknownError: None
+[15:51:03]   uploads_nicht_gesendet           13 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[15:51:03]   fehlerrate_grundlast             0.0 %  n=302
+[15:51:03]   fehlerrate_ausfall               0.0 %  n=637
+[15:51:03]   lese_fehlerrate_ausfall          44.0 %  n=25
+[15:51:03]   failover_anteil                  98.59 %  n=637
+[15:51:03]   upload_dauer_median_grundlast    0.045 s  n=302
+[15:51:03]   upload_dauer_median_ausfall      6.249 s  n=637
+[15:51:03]   upload_dauer_p95_ausfall         10.298 s  n=637
+[15:51:03]   upload_wartezeit_p95_ausfall     7.203 s  n=637
+[15:51:03]   upload_wartezeit_max_ausfall     8.551 s  n=637
+[15:51:03]   erste_schreibung_nach_ausfall    0.085 s  
+[15:51:03]   schreib_unterbrechung            5.371 s  
+[15:51:03]   ausfall_dauer                    127.645 s  
+[15:51:03]   daten_ausfall_mb                 1081.4 MB  
+[15:51:03]   boot_dauer                       47.35 s  
+[15:51:03]   rto_objekte                      10.089 s  854 Objekte
+[15:51:03]   rto_sync                         40.307 s  Abfrage alle 5 s + cephadm shell
+[15:51:03]   rto_gesamt                       87.657 s  VM-Start bis Abgleich
+[15:51:03]   rpo_verloren                     0 objekte  
+[15:51:03]   hash_fehler                      0 objekte  854 geprüft
+[15:51:03]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[15:51:03]   souveraenitaet_verstoesse        62 objekte  von 93 (metadata_manifests); davon per Failover geschrieben: 62
+[15:51:03]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[15:51:03]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[15:51:03]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[15:51:03] ===== Lauf 4/5 =====
+[15:51:03] Räume Testobjekte auf (Präfix t1_) ...
+[15:55:46]   |     t1_20261130-152120_03_negative_00850.bin
+[15:55:46]   |     t1_20261130-152120_03_negative_00350.bin
+[15:55:46]   |     ... und 57 weitere
+[15:55:46]   |   GC-Warteschlange: 8 Einträge
+[15:55:46]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[15:55:46]   |   GC-Warteschlange danach: 0 Einträge
+[15:55:46]   |   Rohbelegung nachher: 2.5 % (0.8 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[15:55:46]   | ERGEBNIS objekte=62 multipart=0 fehler=0
+[15:55:46]   | 
+[15:55:46]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[15:55:46]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:55:46]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[15:55:46] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[15:55:52] Zone A (before): 1.5 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:55:55] Zone B (before): 2.5 % belegt (0.8/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[15:56:01] Aufwärm-Upload metadata_manifests: HTTP 200
+[15:56:02] Aufwärm-Upload raw_primary: HTTP 200
+[15:56:02] Grundlast 5/s für 60 s ...
+[15:57:02] AUSFALL Zone A (soft) ...
+[15:57:12]   Zone A nicht mehr erreichbar nach 9.9 s
+[15:57:12] Schreibe 1024 MB als 8 Objekt(e) während des Ausfalls ...
+[15:58:10]   warte noch 62 s (Mindestdauer des Ausfalls) ...
+[15:59:16] Starte Zone A wieder ...
+[16:00:42]   RGW Zone A antwortet nach 86.0 s, warte auf Abgleich ...
+[16:00:49]   fehlend A/B: 497/0, Sync (ok/behind): 11/ok
+[16:00:55]   alle 820 Objekte in allen Zonen nach 12.9 s
+[16:00:57]   fehlend A/B: 0/0, Sync (ok/behind): 11/ok
+[16:01:04] Prüfe SHA-256 von 820 Objekten in allen Zonen ...
+[16:01:32] Zone A (after): 4.6 % belegt (1.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:01:36] Zone B (after): 6.0 % belegt (1.9/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:01:36]   bucket_anlegen_grundlast         1 bool  Zone B, 0.173 s angelegt trotz Antwort 500: Internal Server Error
+[16:01:36]   rpo_fenster_objekte              49 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[16:01:36]   rpo_fenster_mb                   4.9 MB  
+[16:01:36]   bulk_fehler                      0 objekte  von 8; 
+[16:01:36]   bucket_anlegen_ausfall           0 bool  Zone B, 52.686 s UnknownError: None
+[16:01:36]   uploads_nicht_gesendet           50 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[16:01:36]   fehlerrate_grundlast             0.0 %  n=302
+[16:01:36]   fehlerrate_ausfall               0.0 %  n=600
+[16:01:36]   lese_fehlerrate_ausfall          18.18 %  n=22
+[16:01:36]   failover_anteil                  98.67 %  n=600
+[16:01:36]   upload_dauer_median_grundlast    0.056 s  n=302
+[16:01:36]   upload_dauer_median_ausfall      6.235 s  n=600
+[16:01:36]   upload_dauer_p95_ausfall         10.734 s  n=600
+[16:01:36]   upload_wartezeit_p95_ausfall     12.874 s  n=600
+[16:01:36]   upload_wartezeit_max_ausfall     14.61 s  n=600
+[16:01:36]   erste_schreibung_nach_ausfall    0.184 s  
+[16:01:36]   schreib_unterbrechung            10.534 s  
+[16:01:36]   ausfall_dauer                    123.765 s  
+[16:01:36]   daten_ausfall_mb                 1078.0 MB  
+[16:01:36]   boot_dauer                       86.023 s  
+[16:01:36]   rto_objekte                      12.917 s  820 Objekte
+[16:01:36]   rto_sync                         22.005 s  Abfrage alle 5 s + cephadm shell
+[16:01:36]   rto_gesamt                       108.028 s  VM-Start bis Abgleich
+[16:01:36]   rpo_verloren                     0 objekte  
+[16:01:36]   hash_fehler                      0 objekte  820 geprüft
+[16:01:36]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[16:01:36]   souveraenitaet_verstoesse        59 objekte  von 90 (metadata_manifests); davon per Failover geschrieben: 59
+[16:01:36]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[16:01:36]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[16:01:36]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[16:01:36] ===== Lauf 5/5 =====
+[16:01:36] Räume Testobjekte auf (Präfix t1_) ...
+[16:06:03]   |     t1_20261130-152120_04_negative_00740.bin
+[16:06:03]   |     t1_20261130-152120_04_negative_00420.bin
+[16:06:03]   |     ... und 54 weitere
+[16:06:03]   |   GC-Warteschlange: 8 Einträge
+[16:06:03]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[16:06:03]   |   GC-Warteschlange danach: 0 Einträge
+[16:06:03]   |   Rohbelegung nachher: 5.8 % (1.9 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[16:06:03]   | ERGEBNIS objekte=59 multipart=0 fehler=0
+[16:06:03]   | 
+[16:06:03]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[16:06:03]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[16:06:03]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[16:06:03] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[16:06:08] Zone A (before): 1.5 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:06:12] Zone B (before): 2.7 % belegt (0.8/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:06:17] Aufwärm-Upload metadata_manifests: HTTP 200
+[16:06:18] Aufwärm-Upload raw_primary: HTTP 200
+[16:06:18] Grundlast 5/s für 60 s ...
+[16:07:18] AUSFALL Zone A (soft) ...
+[16:07:28]   Zone A nicht mehr erreichbar nach 10.0 s
+[16:07:29] Schreibe 1024 MB als 8 Objekt(e) während des Ausfalls ...
+[16:08:28]   warte noch 61 s (Mindestdauer des Ausfalls) ...
+[16:09:38] Starte Zone A wieder ...
+[16:10:21]   RGW Zone A antwortet nach 42.6 s, warte auf Abgleich ...
+[16:10:29]   fehlend A/B: 473/6, Sync (ok/behind): 11/9
+[16:10:37]   fehlend A/B: 0/6, Sync (ok/behind): 10/9
+[16:10:44]   fehlend A/B: 0/6, Sync (ok/behind): 1/11
+[16:10:49]   alle 800 Objekte in allen Zonen nach 28.0 s
+[16:10:51]   fehlend A/B: 0/0, Sync (ok/behind): 1/10
+[16:10:58]   fehlend A/B: 0/0, Sync (ok/behind): 1/10
+[16:11:05] Prüfe SHA-256 von 800 Objekten in allen Zonen ...
+[16:11:34] Zone A (after): 4.6 % belegt (1.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:11:37] Zone B (after): 6.1 % belegt (2.0/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[16:11:37]   bucket_anlegen_grundlast         1 bool  Zone B, 0.21 s angelegt trotz Antwort 500: Internal Server Error
+[16:11:37]   rpo_fenster_objekte              73 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[16:11:37]   rpo_fenster_mb                   7.3 MB  
+[16:11:37]   bulk_fehler                      0 objekte  von 8; 
+[16:11:37]   bucket_anlegen_ausfall           0 bool  Zone B, 51.227 s UnknownError: None
+[16:11:37]   uploads_nicht_gesendet           73 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[16:11:37]   fehlerrate_grundlast             0.0 %  n=302
+[16:11:37]   fehlerrate_ausfall               0.0 %  n=577
+[16:11:37]   lese_fehlerrate_ausfall          13.04 %  n=23
+[16:11:37]   failover_anteil                  98.61 %  n=577
+[16:11:37]   upload_dauer_median_grundlast    0.057 s  n=302
+[16:11:37]   upload_dauer_median_ausfall      6.265 s  n=577
+[16:11:37]   upload_dauer_p95_ausfall         10.847 s  n=577
+[16:11:37]   upload_wartezeit_p95_ausfall     18.494 s  n=577
+[16:11:37]   upload_wartezeit_max_ausfall     20.489 s  n=577
+[16:11:37]   erste_schreibung_nach_ausfall    0.142 s  
+[16:11:37]   schreib_unterbrechung            5.219 s  
+[16:11:37]   ausfall_dauer                    129.59 s  
+[16:11:37]   daten_ausfall_mb                 1076.0 MB  
+[16:11:37]   boot_dauer                       42.553 s  
+[16:11:37]   rto_objekte                      28.002 s  800 Objekte
+[16:11:37]   rto_sync                         44.154 s  Abfrage alle 5 s + cephadm shell
+[16:11:37]   rto_gesamt                       86.706 s  VM-Start bis Abgleich
+[16:11:37]   rpo_verloren                     0 objekte  
+[16:11:37]   hash_fehler                      0 objekte  800 geprüft
+[16:11:37]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[16:11:37]   souveraenitaet_verstoesse        56 objekte  von 87 (metadata_manifests); davon per Failover geschrieben: 56
+[16:11:37]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[16:11:37]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[16:11:37]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[16:11:37] Fertig: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/T1_A_soft_1024MB_20261130-152120.csv
+Szenario           MB  Messgröße                          n    Median       p95       Min       Max
+T1-A-soft        1024  ausfall_dauer                      5    126.18         -    123.77    129.59
+T1-A-soft        1024  boot_dauer                         5     42.55         -     37.38     86.02
+T1-A-soft        1024  bucket_anlegen_ausfall             5      0.00         -      0.00      0.00
+T1-A-soft        1024  bucket_anlegen_grundlast           5      1.00         -      1.00      1.00
+T1-A-soft        1024  bucket_nach_rueckkehr              5      0.00         -      0.00      0.00
+T1-A-soft        1024  bulk_fehler                        5      0.00         -      0.00      0.00
+T1-A-soft        1024  daten_ausfall_mb                   5   1076.30         -   1074.20   1081.40
+T1-A-soft        1024  erste_schreibung_nach_ausfall      5      0.14         -      0.09      0.18
+T1-A-soft        1024  failover_anteil                    5     98.59         -     98.20     98.67
+T1-A-soft        1024  fehlerrate_ausfall                 5      0.00         -      0.00      0.00
+T1-A-soft        1024  fehlerrate_grundlast               5      0.00         -      0.00      0.00
+T1-A-soft        1024  hash_fehler                        5      0.00         -      0.00      0.00
+T1-A-soft        1024  hash_lesefehler                    5      0.00         -      0.00      0.00
+T1-A-soft        1024  lese_fehlerrate_ausfall            5     18.18         -      0.00     44.00
+T1-A-soft        1024  rpo_fenster_mb                     5      6.60         -      1.10      7.60
+T1-A-soft        1024  rpo_fenster_objekte                5     66.00         -     11.00     76.00
+T1-A-soft        1024  rpo_verloren                       5      0.00         -      0.00      0.00
+T1-A-soft        1024  rto_gesamt                         5     86.71         -     59.55    108.03
+T1-A-soft        1024  rto_objekte                        5     13.14         -     10.09     28.00
+T1-A-soft        1024  rto_sync                           5     40.31         -     22.00     44.15
+T1-A-soft        1024  schreib_unterbrechung              5      5.33         -      5.22     10.53
+T1-A-soft        1024  souveraenitaet_verstoesse          5     57.00         -     54.00     62.00
+T1-A-soft        1024  sync_fehler_a                      5      0.00         -      0.00      0.00
+T1-A-soft        1024  sync_fehler_b                      5      0.00         -      0.00      0.00
+T1-A-soft        1024  upload_dauer_median_ausfall        5      6.26         -      6.24      6.31
+T1-A-soft        1024  upload_dauer_median_grundlast      5      0.06         -      0.04      0.06
+T1-A-soft        1024  upload_dauer_p95_ausfall           5     10.83         -     10.30     10.90
+T1-A-soft        1024  upload_wartezeit_max_ausfall       5     18.45         -      8.55     23.34
+T1-A-soft        1024  upload_wartezeit_p95_ausfall       5     16.45         -      7.20     21.66
+T1-A-soft        1024  uploads_nicht_gesendet             5     66.00         -     13.00     95.00
+
+Hinweis: p95 erst ab 20 Werten, darunter ist er praktisch das Maximum.

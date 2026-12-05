@@ -1,0 +1,21 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T6,0,2026-11-30,lan,0,1,latenz_median,0.003,s,ja,ds1 VUs validate_vus1
+T6,0,2026-11-30,lan,0,1,latenz_p95,0.004,s,ja,ds1 VUs validate_vus1
+T6,0,2026-11-30,lan,0,1,latenz_p99,0.005,s,ja,ds1 VUs validate_vus1
+T6,0,2026-11-30,lan,0,1,fehlerrate,0,anteil,ja,ds1 VUs validate_vus1
+T6,0,2026-11-30,lan,0,1,verworfene_iterationen,0,anzahl,ja,ds1 VUs validate_vus1
+T6,0,2026-11-30,lan,0,4,latenz_median,0.009,s,ja,ds1 VUs validate_vus4
+T6,0,2026-11-30,lan,0,4,latenz_p95,0.012,s,ja,ds1 VUs validate_vus4
+T6,0,2026-11-30,lan,0,4,latenz_p99,0.014,s,ja,ds1 VUs validate_vus4
+T6,0,2026-11-30,lan,0,4,fehlerrate,0,anteil,ja,ds1 VUs validate_vus4
+T6,0,2026-11-30,lan,0,4,verworfene_iterationen,0,anzahl,ja,ds1 VUs validate_vus4
+T6,0,2026-11-30,lan,0,16,latenz_median,0.029,s,ja,ds1 VUs validate_vus16
+T6,0,2026-11-30,lan,0,16,latenz_p95,0.04,s,ja,ds1 VUs validate_vus16
+T6,0,2026-11-30,lan,0,16,latenz_p99,0.05,s,ja,ds1 VUs validate_vus16
+T6,0,2026-11-30,lan,0,16,fehlerrate,0,anteil,ja,ds1 VUs validate_vus16
+T6,0,2026-11-30,lan,0,16,verworfene_iterationen,0,anzahl,ja,ds1 VUs validate_vus16
+T6,0,2026-11-30,lan,0,64,latenz_median,0.125,s,ja,ds1 VUs validate_vus64
+T6,0,2026-11-30,lan,0,64,latenz_p95,0.154,s,ja,ds1 VUs validate_vus64
+T6,0,2026-11-30,lan,0,64,latenz_p99,0.173,s,ja,ds1 VUs validate_vus64
+T6,0,2026-11-30,lan,0,64,fehlerrate,0,anteil,ja,ds1 VUs validate_vus64
+T6,0,2026-11-30,lan,0,64,verworfene_iterationen,0,anzahl,ja,ds1 VUs validate_vus64

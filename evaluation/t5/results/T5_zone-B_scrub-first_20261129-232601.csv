@@ -1,0 +1,16 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T5,1,2026-11-29,lan,1,1,verfaelschung_wirksam,1,bool,ja,"Byte 524288, SHA vorher 3cbd7145923e = Upload: True"
+T5,1,2026-11-29,lan,1,1,erkannt,0,bool,ja,Scrub ohne Befund
+T5,1,2026-11-29,lan,1,1,erkennung_dauer,8.139,s,ja,deep-scrub angestoßen -> Scrub abgeschlossen
+T5,1,2026-11-29,lan,1,1,health_meldung,0,bool,ja,POOL_NO_REDUNDANCY
+T5,1,2026-11-29,lan,1,1,unfound_nach_scrub,0,bool,ja,nicht unfound
+T5,1,2026-11-29,lan,1,1,repariert,1,bool,ja,nicht mehr inkonsistent
+T5,1,2026-11-29,lan,1,1,reparatur_dauer,8.127,s,ja,
+T5,1,2026-11-29,lan,1,1,unfound_nach_reparatur,0,bool,ja,nicht unfound
+T5,1,2026-11-29,lan,1,1,lesen_nach_reparatur,0,code,ja,"Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/raw-primary/t5_20261129-232601_01_fixity_0000"
+T5,1,2026-11-29,lan,1,1,unfound_nach_lesen,1,bool,ja,"PG 7.10: Objekt unfound, Zugriffe blockieren"
+T5,1,2026-11-29,lan,1,1,falsche_daten_ausgeliefert,0,lesevorgaenge,ja,von 1 Lesevorgängen in Zone B
+T5,1,2026-11-29,lan,1,1,hash_fehler,0,objekte,ja,1 geprüft
+T5,1,2026-11-29,lan,1,1,hash_lesefehler,1,objekte,ja,"nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261129-232601_01_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/raw-p)"
+T5,1,2026-11-29,lan,1,1,unfound_aufgeloest,1,bool,ja,mark_unfound_lost delete für 1 Testobjekt(e)
+T5,1,2026-11-29,lan,1,1,health_bereinigt,1,bool,ja,keine Scrub-Fehler mehr

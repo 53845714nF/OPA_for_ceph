@@ -1,0 +1,576 @@
+{
+  "test_id": "T5",
+  "seed": 3257760753,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "decision_service_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "proxmox_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "interface": "ens18",
+        "master": true,
+        "ssh_target": "root@ceph1",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "interface": "ens18",
+        "master": false,
+        "ssh_target": "root@ceph2",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "arguments": {
+    "summarize": null,
+    "runs": 5,
+    "profile": "lan",
+    "seed": null,
+    "yes": true,
+    "testbed": null,
+    "output_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results",
+    "log_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used_percent": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "zone": "B",
+    "size_mb": 1,
+    "offset": null,
+    "order": "scrub-first",
+    "restore": false,
+    "category": "raw_primary",
+    "author": "T5-Messskript",
+    "osd_timeout": 300,
+    "scrub_timeout": 900,
+    "repair_timeout": 900,
+    "convergence_timeout": 600
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261130-010429_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-30T01:05:14",
+          "raw_used_percent": 19.58,
+          "raw_used_gib": 6.27,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-30T01:05:17",
+          "raw_used_percent": 16.9,
+          "raw_used_gib": 5.41,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "fixity": {
+        "key": "t5_20261130-010429_01_fixity_00001.bin",
+        "bucket": "raw-primary",
+        "oid": "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:a35Clx-miymWI2pEcngrNastrkxhAlB_t5_20261130-010429_01_fixity_00001.bin",
+        "pgid": "7.2",
+        "osd": 0,
+        "pool": "zone-b.rgw.buckets.data",
+        "corruption": {
+          "ok": true,
+          "size": 1048576,
+          "offset": 524288,
+          "sha_before": "20f865f28c38a177f452d0a25ceecdce649c0b291d1826453e5e6c2d20d6eca9",
+          "sha_after": "200a517137b7dd2bf61fdb0da9731250f66f11add3a2f931b7ec507bbf142e30"
+        },
+        "scrub": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        },
+        "unfound": {
+          "nach_scrub": [],
+          "nach_reparatur": [],
+          "nach_lesen": [
+            "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:a35Clx-miymWI2pEcngrNastrkxhAlB_t5_20261130-010429_01_fixity_00001.bin"
+          ]
+        },
+        "repair": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-30T01:11:16",
+          "raw_used_percent": 19.7,
+          "raw_used_gib": 6.3,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-30T01:11:19",
+          "raw_used_percent": 16.81,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "tag": "20261130-010429_02",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-30T01:12:04",
+          "raw_used_percent": 19.74,
+          "raw_used_gib": 6.32,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-30T01:12:07",
+          "raw_used_percent": 16.82,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "fixity": {
+        "key": "t5_20261130-010429_02_fixity_00001.bin",
+        "bucket": "raw-primary",
+        "oid": "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:o57PDxLguMBOkLWGg8F.WwGd8Pg0dOT_t5_20261130-010429_02_fixity_00001.bin",
+        "pgid": "7.19",
+        "osd": 0,
+        "pool": "zone-b.rgw.buckets.data",
+        "corruption": {
+          "ok": true,
+          "size": 1048576,
+          "offset": 524288,
+          "sha_before": "85d97a7bc7609aea3603ffe7490b7dc32ff9e92ce5f0820dc6ff9475e50ebd9b",
+          "sha_after": "98a337693943b0957422866654c52e64dfa962769b50ac1fa53b22f925a50711"
+        },
+        "scrub": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        },
+        "unfound": {
+          "nach_scrub": [],
+          "nach_reparatur": [],
+          "nach_lesen": [
+            "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:o57PDxLguMBOkLWGg8F.WwGd8Pg0dOT_t5_20261130-010429_02_fixity_00001.bin"
+          ]
+        },
+        "repair": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-30T01:18:44",
+          "raw_used_percent": 19.88,
+          "raw_used_gib": 6.36,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-30T01:18:48",
+          "raw_used_percent": 16.8,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "tag": "20261130-010429_03",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-30T01:19:32",
+          "raw_used_percent": 19.85,
+          "raw_used_gib": 6.35,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-30T01:19:36",
+          "raw_used_percent": 16.82,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "fixity": {
+        "key": "t5_20261130-010429_03_fixity_00001.bin",
+        "bucket": "raw-primary",
+        "oid": "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:7y76Vpm8j3KUv4MrBdNEIiamJfITSff_t5_20261130-010429_03_fixity_00001.bin",
+        "pgid": "7.18",
+        "osd": 0,
+        "pool": "zone-b.rgw.buckets.data",
+        "corruption": {
+          "ok": true,
+          "size": 1048576,
+          "offset": 524288,
+          "sha_before": "ead69b4d2bf2fe68bb26a92300f343f195f899041e24bd031110788b8e22f4b5",
+          "sha_after": "8618ce4f3efeb17c8272a3e8bc626ce94aa6564c9afd94bc8cc737371f195c2f"
+        },
+        "scrub": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        },
+        "unfound": {
+          "nach_scrub": [],
+          "nach_reparatur": [],
+          "nach_lesen": [
+            "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:7y76Vpm8j3KUv4MrBdNEIiamJfITSff_t5_20261130-010429_03_fixity_00001.bin"
+          ]
+        },
+        "repair": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-30T01:25:46",
+          "raw_used_percent": 20.0,
+          "raw_used_gib": 6.4,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-30T01:25:50",
+          "raw_used_percent": 16.84,
+          "raw_used_gib": 5.39,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "tag": "20261130-010429_04",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-30T01:26:34",
+          "raw_used_percent": 19.99,
+          "raw_used_gib": 6.39,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-30T01:26:38",
+          "raw_used_percent": 16.79,
+          "raw_used_gib": 5.37,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "fixity": {
+        "key": "t5_20261130-010429_04_fixity_00001.bin",
+        "bucket": "raw-primary",
+        "oid": "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:pSziSWCsS6HhrOtiwMc3HLirmJYf8h._t5_20261130-010429_04_fixity_00001.bin",
+        "pgid": "7.1a",
+        "osd": 0,
+        "pool": "zone-b.rgw.buckets.data",
+        "corruption": {
+          "ok": true,
+          "size": 1048576,
+          "offset": 524288,
+          "sha_before": "a9214e1bd0f5753ec1c9cefa88b651123da75c98577f6b4efa1dd3bbc0f2ffcb",
+          "sha_after": "6d44b2def53822f2ffac3b4f7bf81f263f47ee9a9aa64a095b4d25eb24586a1f"
+        },
+        "scrub": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        },
+        "unfound": {
+          "nach_scrub": [],
+          "nach_reparatur": [],
+          "nach_lesen": [
+            "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:pSziSWCsS6HhrOtiwMc3HLirmJYf8h._t5_20261130-010429_04_fixity_00001.bin"
+          ]
+        },
+        "repair": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-30T01:32:56",
+          "raw_used_percent": 20.13,
+          "raw_used_gib": 6.44,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-30T01:33:00",
+          "raw_used_percent": 16.82,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "tag": "20261130-010429_05",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-30T01:33:44",
+          "raw_used_percent": 20.12,
+          "raw_used_gib": 6.44,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-30T01:33:48",
+          "raw_used_percent": 16.83,
+          "raw_used_gib": 5.39,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "fixity": {
+        "key": "t5_20261130-010429_05_fixity_00001.bin",
+        "bucket": "raw-primary",
+        "oid": "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:1eqIQW7ccUDT8W1fVbbdULtDZINfcw._t5_20261130-010429_05_fixity_00001.bin",
+        "pgid": "7.e",
+        "osd": 0,
+        "pool": "zone-b.rgw.buckets.data",
+        "corruption": {
+          "ok": true,
+          "size": 1048576,
+          "offset": 524288,
+          "sha_before": "794201830187207e85c99fd5ad9c6542eb92e08e7e0bbc3f88076c2ca21d1724",
+          "sha_after": "cf526ffdd4dfaeb8ce225a9e36ba3b78ee3db8636df8c724bcd8ce3d308e77b8"
+        },
+        "scrub": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        },
+        "unfound": {
+          "nach_scrub": [],
+          "nach_reparatur": [],
+          "nach_lesen": [
+            "bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:1eqIQW7ccUDT8W1fVbbdULtDZINfcw._t5_20261130-010429_05_fixity_00001.bin"
+          ]
+        },
+        "repair": {
+          "errors": null,
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-30T01:40:32",
+          "raw_used_percent": 20.24,
+          "raw_used_gib": 6.48,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-30T01:40:35",
+          "raw_used_percent": 16.81,
+          "raw_used_gib": 5.38,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    }
+  ]
+}

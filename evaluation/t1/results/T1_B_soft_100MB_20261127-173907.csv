@@ -1,0 +1,26 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-B-soft,1,2026-11-27,lan,100,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.13 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-soft,1,2026-11-27,lan,100,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-soft,1,2026-11-27,lan,100,5,rpo_fenster_mb,0,MB,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,bulk_fehler,0,objekte,ja,von 1; 
+T1-B-soft,1,2026-11-27,lan,100,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.147 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-soft,1,2026-11-27,lan,100,5,fehlerrate_grundlast,0.0,%,ja,n=298
+T1-B-soft,1,2026-11-27,lan,100,5,fehlerrate_ausfall,0.0,%,ja,n=657
+T1-B-soft,1,2026-11-27,lan,100,5,lese_fehlerrate_ausfall,0.0,%,ja,n=72
+T1-B-soft,1,2026-11-27,lan,100,5,failover_anteil,0.0,%,ja,n=657
+T1-B-soft,1,2026-11-27,lan,100,5,upload_dauer_median_grundlast,0.481,s,ja,n=298
+T1-B-soft,1,2026-11-27,lan,100,5,upload_dauer_median_ausfall,0.784,s,ja,n=657
+T1-B-soft,1,2026-11-27,lan,100,5,upload_dauer_p95_ausfall,8.079,s,ja,n=657
+T1-B-soft,1,2026-11-27,lan,100,5,erste_schreibung_nach_ausfall,0.859,s,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,schreib_unterbrechung,12.782,s,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,ausfall_dauer,132.234,s,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,daten_ausfall_mb,688.0,MB,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,boot_dauer,47.033,s,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,rto_objekte,13.337,s,ja,861 Objekte
+T1-B-soft,1,2026-11-27,lan,100,5,rto_sync,22.39,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-soft,1,2026-11-27,lan,100,5,rto_gesamt,69.423,s,ja,VM-Start bis Abgleich
+T1-B-soft,1,2026-11-27,lan,100,5,rpo_verloren,0,objekte,ja,
+T1-B-soft,1,2026-11-27,lan,100,5,hash_fehler,0,objekte,ja,861 geprüft
+T1-B-soft,1,2026-11-27,lan,100,5,souveraenitaet_verstoesse,0,objekte,ja,von 95 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-soft,1,2026-11-27,lan,100,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-soft,1,2026-11-27,lan,100,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

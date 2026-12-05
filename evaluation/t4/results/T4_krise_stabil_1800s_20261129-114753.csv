@@ -1,0 +1,29 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T4,1,2026-11-29,krise,,0.2,rueckstand_bei_ende_objekte,4,objekte,ja,von 325 bestätigten
+T4,1,2026-11-29,krise,,0.2,rueckstand_bei_ende_mb,0.4,MB,ja,
+T4,1,2026-11-29,krise,,0.2,zyklen,0,anzahl,ja,getrennte Phasen à ca. 0 s
+T4,1,2026-11-29,krise,,0.2,zyklen_wirksam,0,anzahl,ja,Trennung per TCP-Probe nachgewiesen
+T4,1,2026-11-29,krise,,0.2,unterbrechung_gesamt,0,s,ja,
+T4,1,2026-11-29,krise,,0.2,phasen_verbunden,31,anzahl,ja,davon mit Rückstand zu Beginn: 30
+T4,1,2026-11-29,krise,,0.2,rueckstand_max_objekte,7,objekte,ja,größter Rückstand am Ende einer verbundenen Phase
+T4,1,2026-11-29,krise,,0.2,rueckstand_max_mb,0.7,MB,ja,
+T4,1,2026-11-29,krise,,0.2,sync_anlauf_median,4.082,s,ja,n=30 von 30; Abfrage alle 2 s
+T4,1,2026-11-29,krise,,0.2,sync_anlauf_max,14.21,s,ja,n=30
+T4,1,2026-11-29,krise,,0.2,phasen_abgebaut,27,anzahl,ja,von 30: Rückstand vom Phasenbeginn vor der nächsten Trennung vollständig in B
+T4,1,2026-11-29,krise,,0.2,abbau_dauer_median,32.201,s,ja,n=27
+T4,1,2026-11-29,krise,,0.2,uploads_bestaetigt,325,objekte,ja,replizierte Klasse; gesamt 361
+T4,1,2026-11-29,krise,,0.2,daten_mb,32.5,MB,ja,
+T4,1,2026-11-29,krise,,0.2,fehlerrate_upload,0.0,%,ja,n=361
+T4,1,2026-11-29,krise,,0.2,upload_dauer_median,0.065,s,ja,n=361
+T4,1,2026-11-29,krise,,0.2,upload_dauer_p95,0.075,s,ja,n=361
+T4,1,2026-11-29,krise,,0.2,konvergenz_objekte,90.022,s,ja,325 Objekte
+T4,1,2026-11-29,krise,,0.2,konvergenz_sync,165.443,s,ja,Abfrage alle 10 s + cephadm shell
+T4,1,2026-11-29,krise,,0.2,objekte_nicht_repliziert,0,objekte,ja,
+T4,1,2026-11-29,krise,,0.2,objekte_verloren,0,objekte,ja,
+T4,1,2026-11-29,krise,,0.2,hash_fehler,0,objekte,ja,325 geprüft
+T4,1,2026-11-29,krise,,0.2,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T4,1,2026-11-29,krise,,0.2,multipart_offen_a,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-29,krise,,0.2,multipart_offen_b,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-29,krise,,0.2,souveraenitaet_verstoesse,0,objekte,ja,"von 36 (metadata_manifests), außerhalb der Zielzone"
+T4,1,2026-11-29,krise,,0.2,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T4,1,2026-11-29,krise,,0.2,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

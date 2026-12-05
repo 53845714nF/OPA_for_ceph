@@ -1,0 +1,25 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T2,1,2026-11-28,lan,0.1,2,partition_wirksam,1,bool,ja,"Gegenzone vorher erreichbar, danach nicht"
+T2,1,2026-11-28,lan,0.1,2,bucket_anlegen_partition_a,1,bool,ja,0.095 s angelegt trotz Antwort 500: Internal Server Error
+T2,1,2026-11-28,lan,0.1,2,bucket_anlegen_partition_b,0,bool,ja,"60.102 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t2-meta-20261128-131349-01-b"""
+T2,1,2026-11-28,lan,0.1,2,uploads_partition_a,240,anzahl,ja,
+T2,1,2026-11-28,lan,0.1,2,fehlerrate_partition_a,0.0,%,ja,n=240
+T2,1,2026-11-28,lan,0.1,2,upload_dauer_median_partition_a,0.07,s,ja,n=240
+T2,1,2026-11-28,lan,0.1,2,uploads_partition_b,240,anzahl,ja,
+T2,1,2026-11-28,lan,0.1,2,fehlerrate_partition_b,0.0,%,ja,n=240
+T2,1,2026-11-28,lan,0.1,2,upload_dauer_median_partition_b,0.067,s,ja,n=240
+T2,1,2026-11-28,lan,0.1,2,failover_anteil_partition,0.0,%,ja,n=480
+T2,1,2026-11-28,lan,0.1,2,konvergenz_objekte,88.845,s,ja,544 Objekte
+T2,1,2026-11-28,lan,0.1,2,konvergenz_sync,112.138,s,ja,Abfrage alle 5 s + cephadm shell
+T2,1,2026-11-28,lan,0.1,2,objekte_verloren,0,objekte,ja,
+T2,1,2026-11-28,lan,0.1,2,konflikte,4,anzahl,ja,Abstand 2.0 s
+T2,1,2026-11-28,lan,0.1,2,konvergenz_konflikte,112.292,s,ja,beide Zonen kennen dieselben Versionen
+T2,1,2026-11-28,lan,0.1,2,konflikte_beide_erhalten,4,anzahl,ja,beide Inhalte als Version in beiden Zonen
+T2,1,2026-11-28,lan,0.1,2,konflikte_konsistent,4,anzahl,ja,gleiche latest-Version in beiden Zonen
+T2,1,2026-11-28,lan,0.1,2,konflikte_neuere_gewinnt,2,anzahl,ja,latest = später geschriebener Inhalt
+T2,1,2026-11-28,lan,0.1,2,konflikte_verloren,0,versionen,ja,geschriebener Inhalt in keiner Zone mehr
+T2,1,2026-11-28,lan,0.1,2,hash_fehler,0,objekte,ja,544 geprüft
+T2,1,2026-11-28,lan,0.1,2,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T2,1,2026-11-28,lan,0.1,2,souveraenitaet_verstoesse,0,objekte,ja,"von 60 (metadata_manifests), außerhalb der Zielzone"
+T2,1,2026-11-28,lan,0.1,2,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T2,1,2026-11-28,lan,0.1,2,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

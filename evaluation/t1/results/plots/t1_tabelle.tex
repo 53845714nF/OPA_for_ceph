@@ -1,0 +1,17 @@
+% erzeugt von t1_plot.py aus: T1_B_hard_100MB_20261127-212349.csv, T1_B_hard_1024MB_20261127-220900.csv, T1_B_hard_5120MB_20261127-230703.csv, T1_B_hard_5120MB_20261128-122056.csv
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Datenmenge & $n$ & Daten im Ausfall & Boot & \texttt{rto\_objekte} & \texttt{rto\_sync} & \texttt{rto\_gesamt} \\
+ & & [MB] & [s] & [s] & [s] & [s] \\
+\midrule
+100 MB & 5 & 156 & 44{,}5 \footnotesize(39{,}6--44{,}9) & 11{,}7 \footnotesize(11{,}4--12{,}1) & 42{,}5 \footnotesize(42{,}1--56{,}8) & 87{,}0 \footnotesize(82{,}1--101{,}3) \\
+1 GB & 5 & 1090 & 44{,}0 \footnotesize(38{,}1--94{,}3) & 14{,}5 \footnotesize(14{,}1--14{,}7) & 62{,}0 \footnotesize(46{,}8--110{,}7) & 112{,}4 \footnotesize(84{,}8--156{,}2) \\
+5 GB & 5 & 5437 & 44{,}5 \footnotesize(38{,}6--48{,}7) & 46{,}0 \footnotesize(27{,}4--58{,}1) & 66{,}8 \footnotesize(47{,}8--71{,}3) & 111{,}4 \footnotesize(92{,}9--116{,}0) \\
+\bottomrule
+\end{tabular}
+\caption{T1 -- Wiederherstellung nach hartem Ausfall von Zone~B, Median (Min--Max). Boot: VM-Start bis RGW antwortet; \texttt{rto\_objekte}/\texttt{rto\_sync}: ab Rückkehr des RGW bis alle Objekte in beiden Zonen liegen bzw. der Sync-Status „caught up“ meldet; \texttt{rto\_gesamt}: VM-Start bis beides erfüllt.}
+\label{tab:t1-wiederherstellung}
+\end{table}

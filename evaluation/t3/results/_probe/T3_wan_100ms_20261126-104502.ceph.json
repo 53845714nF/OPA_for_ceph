@@ -1,0 +1,39 @@
+{
+  "csv": "T3_wan_100ms_20261126-104502.csv",
+  "seed": 42,
+  "vorher": [
+    {
+      "zone": "A",
+      "phase": "vorher",
+      "zeit": "2026-11-26T10:45:05",
+      "raw_used_pct": 1.44,
+      "raw_used_gib": 0.46,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY",
+        "TOO_MANY_PGS"
+      ],
+      "probleme": []
+    },
+    {
+      "zone": "B",
+      "phase": "vorher",
+      "zeit": "2026-11-26T10:45:09",
+      "raw_used_pct": 1.05,
+      "raw_used_gib": 0.34,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY"
+      ],
+      "probleme": []
+    }
+  ],
+  "nachher": [],
+  "check_bestanden": true
+}

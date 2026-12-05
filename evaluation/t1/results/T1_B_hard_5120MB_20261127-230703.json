@@ -1,0 +1,477 @@
+{
+  "test_id": "T1",
+  "seed": 1542255067,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "decision_service_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "proxmox_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "interface": "ens18",
+        "master": true,
+        "ssh_target": "root@ceph1",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "interface": "ens18",
+        "master": false,
+        "ssh_target": "root@ceph2",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "arguments": {
+    "summarize": null,
+    "runs": 5,
+    "profile": "lan",
+    "seed": null,
+    "yes": true,
+    "testbed": null,
+    "output_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results",
+    "log_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used_percent": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "fail_zone": "B",
+    "mode": "hard",
+    "volume_mb": 5120,
+    "rate": 5,
+    "load_mb": 0.1,
+    "load_workers": 32,
+    "negative_every": 10,
+    "read_interval": 1.0,
+    "baseline_seconds": 60,
+    "outage_seconds": 120,
+    "bulk_object_mb": 128,
+    "bulk_parallel": 2,
+    "upload_timeout": 900,
+    "connect_timeout": 120,
+    "category": "raw_primary",
+    "negative_category": "metadata_manifests",
+    "author": "T1-Messskript",
+    "shutdown_timeout": 300,
+    "boot_timeout": 900,
+    "convergence_timeout": 7200,
+    "convergence_interval": 5,
+    "verify": "all"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261127-230703_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-27T23:12:31",
+          "raw_used_percent": 3.61,
+          "raw_used_gib": 1.16,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-27T23:12:35",
+          "raw_used_percent": 0.4,
+          "raw_used_gib": 0.13,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "failed_at": 65.211,
+        "power_off_returned_at": 67.644,
+        "down_at": 68.647,
+        "bulk_started_at": 68.651,
+        "bulk_ended_at": 778.884,
+        "restarted_at": 778.886,
+        "up_at": 827.597,
+        "objects_at": 885.67,
+        "synced_at": 894.865
+      },
+      "rpo_window_keys": [],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-27T23:30:08",
+          "raw_used_percent": 20.45,
+          "raw_used_gib": 6.54,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-27T23:30:11",
+          "raw_used_percent": 17.26,
+          "raw_used_gib": 5.52,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "tag": "20261127-230703_02",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-27T23:47:55",
+          "raw_used_percent": 2.76,
+          "raw_used_gib": 0.88,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-27T23:47:58",
+          "raw_used_percent": 0.66,
+          "raw_used_gib": 0.21,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "failed_at": 68.416,
+        "power_off_returned_at": 70.82,
+        "down_at": 71.822,
+        "bulk_started_at": 71.826,
+        "bulk_ended_at": 748.895,
+        "restarted_at": 748.897,
+        "up_at": 793.42,
+        "objects_at": 851.205,
+        "synced_at": 860.263
+      },
+      "rpo_window_keys": [],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-28T00:04:40",
+          "raw_used_percent": 20.16,
+          "raw_used_gib": 6.45,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-28T00:04:44",
+          "raw_used_percent": 17.13,
+          "raw_used_gib": 5.48,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "tag": "20261127-230703_03",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-28T00:21:55",
+          "raw_used_percent": 3.21,
+          "raw_used_gib": 1.03,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-28T00:21:59",
+          "raw_used_percent": 0.66,
+          "raw_used_gib": 0.21,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "failed_at": 67.829,
+        "power_off_returned_at": 70.374,
+        "down_at": 71.378,
+        "bulk_started_at": 71.382,
+        "bulk_ended_at": 771.257,
+        "restarted_at": 771.362,
+        "up_at": 815.798,
+        "objects_at": 860.143,
+        "synced_at": 887.144
+      },
+      "rpo_window_keys": [],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-28T00:39:37",
+          "raw_used_percent": 20.09,
+          "raw_used_gib": 6.43,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-28T00:39:40",
+          "raw_used_percent": 17.24,
+          "raw_used_gib": 5.52,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "tag": "20261127-230703_04",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-28T00:57:15",
+          "raw_used_percent": 3.6,
+          "raw_used_gib": 1.15,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-28T00:57:18",
+          "raw_used_percent": 0.71,
+          "raw_used_gib": 0.23,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "failed_at": 68.369,
+        "power_off_returned_at": 70.854,
+        "down_at": 71.857,
+        "bulk_started_at": 71.861,
+        "bulk_ended_at": 609.802,
+        "restarted_at": 623.603,
+        "up_at": 667.901,
+        "objects_at": 690.406,
+        "synced_at": 713.473
+      },
+      "rpo_window_keys": [],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-28T01:10:11",
+          "raw_used_percent": 8.34,
+          "raw_used_gib": 2.67,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-28T01:10:15",
+          "raw_used_percent": 5.05,
+          "raw_used_gib": 1.62,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "tag": "20261127-230703_05",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-28T01:21:48",
+          "raw_used_percent": 3.72,
+          "raw_used_gib": 1.19,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-28T01:21:51",
+          "raw_used_percent": 0.6,
+          "raw_used_gib": 0.19,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "failed_at": 65.031,
+        "power_off_returned_at": 67.425,
+        "down_at": 68.427,
+        "bulk_started_at": 68.431,
+        "bulk_ended_at": 794.748,
+        "restarted_at": 794.768,
+        "up_at": 833.323,
+        "objects_at": 879.315,
+        "synced_at": 897.561
+      },
+      "rpo_window_keys": [],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-28T01:39:36",
+          "raw_used_percent": 20.57,
+          "raw_used_gib": 6.58,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-28T01:39:40",
+          "raw_used_percent": 17.33,
+          "raw_used_gib": 5.54,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    }
+  ]
+}

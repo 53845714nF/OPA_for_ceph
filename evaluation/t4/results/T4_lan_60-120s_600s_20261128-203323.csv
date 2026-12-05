@@ -1,0 +1,29 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T4,1,2026-11-28,lan,,0.5,rueckstand_bei_ende_objekte,13,objekte,ja,von 271 bestätigten
+T4,1,2026-11-28,lan,,0.5,rueckstand_bei_ende_mb,14.8,MB,ja,
+T4,1,2026-11-28,lan,,0.5,zyklen,4,anzahl,ja,getrennte Phasen à ca. 120 s
+T4,1,2026-11-28,lan,,0.5,zyklen_wirksam,4,anzahl,ja,Trennung per TCP-Probe nachgewiesen
+T4,1,2026-11-28,lan,,0.5,unterbrechung_gesamt,342.2,s,ja,
+T4,1,2026-11-28,lan,,0.5,phasen_verbunden,4,anzahl,ja,davon mit Rückstand zu Beginn: 3
+T4,1,2026-11-28,lan,,0.5,rueckstand_max_objekte,10,objekte,ja,größter Rückstand am Ende einer verbundenen Phase
+T4,1,2026-11-28,lan,,0.5,rueckstand_max_mb,13.6,MB,ja,
+T4,1,2026-11-28,lan,,0.5,sync_anlauf_median,14.642,s,ja,n=3 von 3; Abfrage alle 2 s
+T4,1,2026-11-28,lan,,0.5,sync_anlauf_max,23.23,s,ja,n=3
+T4,1,2026-11-28,lan,,0.5,phasen_abgebaut,1,anzahl,ja,von 3: Rückstand vom Phasenbeginn vor der nächsten Trennung vollständig in B
+T4,1,2026-11-28,lan,,0.5,abbau_dauer_median,65.601,s,ja,n=1
+T4,1,2026-11-28,lan,,0.5,uploads_bestaetigt,271,objekte,ja,replizierte Klasse; gesamt 301
+T4,1,2026-11-28,lan,,0.5,daten_mb,378.1,MB,ja,
+T4,1,2026-11-28,lan,,0.5,fehlerrate_upload,0.0,%,ja,n=301
+T4,1,2026-11-28,lan,,0.5,upload_dauer_median,0.067,s,ja,n=301
+T4,1,2026-11-28,lan,,0.5,upload_dauer_p95,0.411,s,ja,n=301
+T4,1,2026-11-28,lan,,0.5,konvergenz_objekte,85.775,s,ja,271 Objekte
+T4,1,2026-11-28,lan,,0.5,konvergenz_sync,101.022,s,ja,Abfrage alle 10 s + cephadm shell
+T4,1,2026-11-28,lan,,0.5,objekte_nicht_repliziert,0,objekte,ja,
+T4,1,2026-11-28,lan,,0.5,objekte_verloren,0,objekte,ja,
+T4,1,2026-11-28,lan,,0.5,hash_fehler,0,objekte,ja,271 geprüft
+T4,1,2026-11-28,lan,,0.5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T4,1,2026-11-28,lan,,0.5,multipart_offen_a,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-28,lan,,0.5,multipart_offen_b,0,uploads,ja,"Buckets: metadata-manifests, raw-primary"
+T4,1,2026-11-28,lan,,0.5,souveraenitaet_verstoesse,0,objekte,ja,"von 30 (metadata_manifests), außerhalb der Zielzone"
+T4,1,2026-11-28,lan,,0.5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T4,1,2026-11-28,lan,,0.5,sync_fehler_b,2,eintraege,ja,Liste gesamt +2; failed to sync object(5) Input/output error

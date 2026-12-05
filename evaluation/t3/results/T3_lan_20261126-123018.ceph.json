@@ -1,0 +1,69 @@
+{
+  "csv": "T3_lan_20261126-123018.csv",
+  "seed": 42,
+  "vorher": [
+    {
+      "zone": "A",
+      "phase": "vorher",
+      "zeit": "2026-11-26T12:30:21",
+      "raw_used_pct": 1.7,
+      "raw_used_gib": 0.54,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY",
+        "TOO_MANY_PGS"
+      ],
+      "probleme": []
+    },
+    {
+      "zone": "B",
+      "phase": "vorher",
+      "zeit": "2026-11-26T12:30:25",
+      "raw_used_pct": 1.29,
+      "raw_used_gib": 0.41,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY"
+      ],
+      "probleme": []
+    }
+  ],
+  "nachher": [
+    {
+      "zone": "A",
+      "phase": "nachher",
+      "zeit": "2026-11-26T13:11:00",
+      "raw_used_pct": 21.5,
+      "raw_used_gib": 6.88,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY",
+        "TOO_MANY_PGS"
+      ]
+    },
+    {
+      "zone": "B",
+      "phase": "nachher",
+      "zeit": "2026-11-26T13:11:03",
+      "raw_used_pct": 21.07,
+      "raw_used_gib": 6.74,
+      "raw_total_gib": 32.0,
+      "gc_eintraege": 0,
+      "gc_objekte": 0,
+      "health": "HEALTH_WARN",
+      "health_checks": [
+        "POOL_NO_REDUNDANCY"
+      ]
+    }
+  ],
+  "check_bestanden": true
+}

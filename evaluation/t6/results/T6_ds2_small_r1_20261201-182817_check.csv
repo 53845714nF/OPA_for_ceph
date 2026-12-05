@@ -1,0 +1,16 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T6,1,2026-12-01,lan,1,,nachlauf_replikation,14.0,s,ja,ds2 bis alle Objekte in allen Zonen
+T6,1,2026-12-01,lan,1,,objekte_erwartet,8255,anzahl,ja,ds2 erfolgreiche Uploads laut Lastgenerator
+T6,1,2026-12-01,lan,1,,objekte_a,8255,anzahl,ja,ds2
+T6,1,2026-12-01,lan,1,,objekte_fehlend_a,0,anzahl,ja,ds2 in anderer Zone vorhanden
+T6,1,2026-12-01,lan,1,,objekte_b,8255,anzahl,ja,ds2
+T6,1,2026-12-01,lan,1,,objekte_fehlend_b,0,anzahl,ja,ds2 in anderer Zone vorhanden
+T6,1,2026-12-01,lan,1,,objekte_zusaetzlich,0,anzahl,ja,"ds2 mehr als bestätigt (z. B. Timeout beim Client, Upload trotzdem erfolgt)"
+T6,1,2026-12-01,lan,1,,groesse_falsch,0,objekte,ja,ds2
+T6,1,2026-12-01,lan,1,,hash_geprueft,40,objekte,ja,ds2 Stichprobe 20 je Zone
+T6,1,2026-12-01,lan,1,,hash_fehler,0,objekte,ja,ds2
+T6,1,2026-12-01,lan,1,,hash_lesefehler,0,objekte,ja,ds2
+T6,1,2026-12-01,lan,1,,policy_log_eintraege,8255,anzahl,ja,ds2 8255 Schlüssel
+T6,1,2026-12-01,lan,1,,policy_log_doppelt,0,schluessel,ja,ds2
+T6,1,2026-12-01,lan,1,,policy_log_fehlend,0,objekte,ja,"ds2 Objekt gespeichert, aber kein Eintrag"
+T6,1,2026-12-01,lan,1,,policy_log_ohne_objekt,0,schluessel,ja,"ds2 Entscheidung protokolliert, Upload danach gescheitert"

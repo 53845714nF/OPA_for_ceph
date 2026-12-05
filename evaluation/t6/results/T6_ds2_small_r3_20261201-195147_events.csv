@@ -1,0 +1,7 @@
+zeit_ms,ereignis,detail
+1796151107699,cleanup,vorher
+1796151146780,start,ds2 small lauf 3
+1796151708245,ende,last exit 0
+1796151708246,check,start
+1796151731084,check,ende
+1796151731084,cleanup,nachher

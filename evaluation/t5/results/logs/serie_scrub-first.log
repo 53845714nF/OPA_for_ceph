@@ -1,0 +1,263 @@
+[01:04:29] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[01:04:29] T5: 5 Lauf/Läufe, Seed 3257760753; Ergebnisse: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results/T5_zone-B_scrub-first_20261130-010429.csv
+[01:04:29] ===== Lauf 1/5 =====
+[01:04:29] Räume Testobjekte auf (Präfix t5_) ...
+[01:05:08]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[01:05:08]   |   Rohbelegung vorher: 16.9 % (5.4 GiB belegt)
+[01:05:08]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[01:05:08]   |   GC-Warteschlange: 0 Einträge
+[01:05:08]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[01:05:08]   |   GC-Warteschlange danach: 0 Einträge
+[01:05:08]   |   Rohbelegung nachher: 16.9 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[01:05:08]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[01:05:08]   | 
+[01:05:08]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[01:05:08]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:05:08]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:05:08] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[01:05:14] Zone A (before): 19.6 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:05:17] Zone B (before): 16.9 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:05:20]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:05:22]   alle 1 Objekte in allen Zonen nach 4.1 s
+[01:05:28] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:a35Clx-miymWI2pEcngrNastrkxhAlB_t5_20261130-010429_01_fixity_00001.bin liegt in PG 7.2 auf osd.0 (Zone B)
+[01:05:28] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[01:05:48] Deep Scrub von PG 7.2 angestoßen ...
+[01:06:01] Repair von PG 7.2 angestoßen ...
+[01:08:13]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_01_fixity_0000
+[01:08:14] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[01:10:19] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[01:10:22]   PG 7.2: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[01:11:16] Zone A (after): 19.7 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:11:19] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:11:19]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher 20f865f28c38 = Upload: True
+[01:11:19]   erkannt                          0 bool  Scrub ohne Befund
+[01:11:19]   erkennung_dauer                  8.131 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[01:11:19]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[01:11:19]   unfound_nach_scrub               0 bool  nicht unfound
+[01:11:19]   repariert                        1 bool  nicht mehr inkonsistent
+[01:11:19]   reparatur_dauer                  8.175 s  
+[01:11:19]   unfound_nach_reparatur           0 bool  nicht unfound
+[01:11:19]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_01_fixity_0000
+[01:11:19]   unfound_nach_lesen               1 bool  PG 7.2: Objekt unfound, Zugriffe blockieren
+[01:11:19]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[01:11:19]   hash_fehler                      0 objekte  1 geprüft
+[01:11:19]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261130-010429_01_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[01:11:19]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[01:11:19]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[01:11:19] ===== Lauf 2/5 =====
+[01:11:19] Räume Testobjekte auf (Präfix t5_) ...
+[01:11:58]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[01:11:58]   |   Rohbelegung vorher: 16.8 % (5.4 GiB belegt)
+[01:11:58]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[01:11:58]   |   GC-Warteschlange: 0 Einträge
+[01:11:58]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[01:11:58]   |   GC-Warteschlange danach: 0 Einträge
+[01:11:58]   |   Rohbelegung nachher: 16.8 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[01:11:58]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[01:11:58]   | 
+[01:11:58]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[01:11:58]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:11:58]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:11:58] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[01:12:04] Zone A (before): 19.7 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:12:07] Zone B (before): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:12:10]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:12:14]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:12:18]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:12:22]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:12:26]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:12:28]   alle 1 Objekte in allen Zonen nach 20.6 s
+[01:12:30]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:12:34]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:12:42] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:o57PDxLguMBOkLWGg8F.WwGd8Pg0dOT_t5_20261130-010429_02_fixity_00001.bin liegt in PG 7.19 auf osd.0 (Zone B)
+[01:12:42] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[01:13:07] Deep Scrub von PG 7.19 angestoßen ...
+[01:13:19] Repair von PG 7.19 angestoßen ...
+[01:15:32]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_02_fixity_0000
+[01:15:33] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[01:17:38] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[01:17:45]   PG 7.19: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[01:18:44] Zone A (after): 19.9 % belegt (6.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:18:48] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:18:48]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher 85d97a7bc760 = Upload: True
+[01:18:48]   erkannt                          0 bool  Scrub ohne Befund
+[01:18:48]   erkennung_dauer                  8.265 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[01:18:48]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[01:18:48]   unfound_nach_scrub               0 bool  nicht unfound
+[01:18:48]   repariert                        1 bool  nicht mehr inkonsistent
+[01:18:48]   reparatur_dauer                  8.321 s  
+[01:18:48]   unfound_nach_reparatur           0 bool  nicht unfound
+[01:18:48]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_02_fixity_0000
+[01:18:48]   unfound_nach_lesen               1 bool  PG 7.19: Objekt unfound, Zugriffe blockieren
+[01:18:48]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[01:18:48]   hash_fehler                      0 objekte  1 geprüft
+[01:18:48]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261130-010429_02_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[01:18:48]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[01:18:48]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[01:18:48] ===== Lauf 3/5 =====
+[01:18:48] Räume Testobjekte auf (Präfix t5_) ...
+[01:19:27]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[01:19:27]   |   Rohbelegung vorher: 16.8 % (5.4 GiB belegt)
+[01:19:27]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[01:19:27]   |   GC-Warteschlange: 0 Einträge
+[01:19:27]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[01:19:27]   |   GC-Warteschlange danach: 0 Einträge
+[01:19:27]   |   Rohbelegung nachher: 16.8 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[01:19:27]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[01:19:27]   | 
+[01:19:27]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[01:19:27]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:19:27]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:19:27] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[01:19:32] Zone A (before): 19.9 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:19:36] Zone B (before): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:19:38]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:19:40]   alle 1 Objekte in allen Zonen nach 4.2 s
+[01:19:42]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:19:46]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:19:54] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:7y76Vpm8j3KUv4MrBdNEIiamJfITSff_t5_20261130-010429_03_fixity_00001.bin liegt in PG 7.18 auf osd.0 (Zone B)
+[01:19:54] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[01:20:19] Deep Scrub von PG 7.18 angestoßen ...
+[01:20:31] Repair von PG 7.18 angestoßen ...
+[01:22:44]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_03_fixity_0000
+[01:22:45] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[01:24:50] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[01:24:53]   PG 7.18: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[01:25:46] Zone A (after): 20.0 % belegt (6.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:25:50] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:25:50]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher ead69b4d2bf2 = Upload: True
+[01:25:50]   erkannt                          0 bool  Scrub ohne Befund
+[01:25:50]   erkennung_dauer                  8.185 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[01:25:50]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[01:25:50]   unfound_nach_scrub               0 bool  nicht unfound
+[01:25:50]   repariert                        1 bool  nicht mehr inkonsistent
+[01:25:50]   reparatur_dauer                  8.411 s  
+[01:25:50]   unfound_nach_reparatur           0 bool  nicht unfound
+[01:25:50]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_03_fixity_0000
+[01:25:50]   unfound_nach_lesen               1 bool  PG 7.18: Objekt unfound, Zugriffe blockieren
+[01:25:50]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[01:25:50]   hash_fehler                      0 objekte  1 geprüft
+[01:25:50]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261130-010429_03_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[01:25:50]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[01:25:50]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[01:25:50] ===== Lauf 4/5 =====
+[01:25:50] Räume Testobjekte auf (Präfix t5_) ...
+[01:26:29]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[01:26:29]   |   Rohbelegung vorher: 16.8 % (5.4 GiB belegt)
+[01:26:29]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[01:26:29]   |   GC-Warteschlange: 0 Einträge
+[01:26:29]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[01:26:29]   |   GC-Warteschlange danach: 0 Einträge
+[01:26:29]   |   Rohbelegung nachher: 16.8 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[01:26:29]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[01:26:29]   | 
+[01:26:29]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[01:26:29]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:26:29]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:26:29] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[01:26:34] Zone A (before): 20.0 % belegt (6.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:26:38] Zone B (before): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:26:40]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:26:44]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:26:48]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:26:50]   alle 1 Objekte in allen Zonen nach 12.3 s
+[01:26:52]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:26:56]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[01:27:05] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:pSziSWCsS6HhrOtiwMc3HLirmJYf8h._t5_20261130-010429_04_fixity_00001.bin liegt in PG 7.1a auf osd.0 (Zone B)
+[01:27:05] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[01:27:29] Deep Scrub von PG 7.1a angestoßen ...
+[01:27:41] Repair von PG 7.1a angestoßen ...
+[01:29:54]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_04_fixity_0000
+[01:29:55] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[01:32:00] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[01:32:03]   PG 7.1a: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[01:32:56] Zone A (after): 20.1 % belegt (6.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:33:00] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:33:00]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher a9214e1bd0f5 = Upload: True
+[01:33:00]   erkannt                          0 bool  Scrub ohne Befund
+[01:33:00]   erkennung_dauer                  8.453 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[01:33:00]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[01:33:00]   unfound_nach_scrub               0 bool  nicht unfound
+[01:33:00]   repariert                        1 bool  nicht mehr inkonsistent
+[01:33:00]   reparatur_dauer                  8.176 s  
+[01:33:00]   unfound_nach_reparatur           0 bool  nicht unfound
+[01:33:00]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_04_fixity_0000
+[01:33:00]   unfound_nach_lesen               1 bool  PG 7.1a: Objekt unfound, Zugriffe blockieren
+[01:33:00]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[01:33:00]   hash_fehler                      0 objekte  1 geprüft
+[01:33:00]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261130-010429_04_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[01:33:00]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[01:33:00]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[01:33:00] ===== Lauf 5/5 =====
+[01:33:00] Räume Testobjekte auf (Präfix t5_) ...
+[01:33:39]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[01:33:39]   |   Rohbelegung vorher: 16.8 % (5.4 GiB belegt)
+[01:33:39]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[01:33:39]   |   GC-Warteschlange: 0 Einträge
+[01:33:39]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[01:33:39]   |   GC-Warteschlange danach: 0 Einträge
+[01:33:39]   |   Rohbelegung nachher: 16.8 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[01:33:39]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[01:33:39]   | 
+[01:33:39]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[01:33:39]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:33:39]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[01:33:39] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[01:33:44] Zone A (before): 20.1 % belegt (6.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:33:48] Zone B (before): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:33:48]   Token läuft bald ab, melde neu an ...
+[01:33:50] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[01:33:53]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:33:57]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:34:01]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:34:05]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[01:34:07]   alle 1 Objekte in allen Zonen nach 16.4 s
+[01:34:09]   fehlend A/B: 0/0, Sync (ok/behind): 1/1
+[01:34:13]   fehlend A/B: 0/0, Sync (ok/behind): 1/1
+[01:34:17]   fehlend A/B: 0/0, Sync (ok/behind): 1/1
+[01:34:21]   fehlend A/B: 0/0, Sync (ok/behind): 1/1
+[01:34:25]   fehlend A/B: 0/0, Sync (ok/behind): ok/1
+[01:34:34] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:1eqIQW7ccUDT8W1fVbbdULtDZINfcw._t5_20261130-010429_05_fixity_00001.bin liegt in PG 7.e auf osd.0 (Zone B)
+[01:34:34] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[01:34:59] Deep Scrub von PG 7.e angestoßen ...
+[01:35:11] Repair von PG 7.e angestoßen ...
+[01:37:23]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_05_fixity_0000
+[01:37:25] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[01:39:30] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[01:39:33]   PG 7.e: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[01:40:32] Zone A (after): 20.2 % belegt (6.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:40:35] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[01:40:35]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher 794201830187 = Upload: True
+[01:40:35]   erkannt                          0 bool  Scrub ohne Befund
+[01:40:35]   erkennung_dauer                  8.134 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[01:40:35]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[01:40:35]   unfound_nach_scrub               0 bool  nicht unfound
+[01:40:35]   repariert                        1 bool  nicht mehr inkonsistent
+[01:40:35]   reparatur_dauer                  8.225 s  
+[01:40:35]   unfound_nach_reparatur           0 bool  nicht unfound
+[01:40:35]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261130-010429_05_fixity_0000
+[01:40:35]   unfound_nach_lesen               1 bool  PG 7.e: Objekt unfound, Zugriffe blockieren
+[01:40:35]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[01:40:35]   hash_fehler                      0 objekte  1 geprüft
+[01:40:35]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261130-010429_05_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[01:40:35]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[01:40:35]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[01:40:35] Fertig: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results/T5_zone-B_scrub-first_20261130-010429.csv
+Szenario           MB  Messgröße                          n    Median       p95       Min       Max
+T5                  1  erkannt                            5      0.00         -      0.00      0.00
+T5                  1  erkennung_dauer                    5      8.19         -      8.13      8.45
+T5                  1  falsche_daten_ausgeliefert         5      0.00         -      0.00      0.00
+T5                  1  hash_fehler                        5      0.00         -      0.00      0.00
+T5                  1  hash_lesefehler                    5      1.00         -      1.00      1.00
+T5                  1  health_bereinigt                   5      1.00         -      1.00      1.00
+T5                  1  health_meldung                     5      0.00         -      0.00      0.00
+T5                  1  lesen_nach_reparatur               5      0.00         -      0.00      0.00
+T5                  1  reparatur_dauer                    5      8.22         -      8.18      8.41
+T5                  1  repariert                          5      1.00         -      1.00      1.00
+T5                  1  unfound_aufgeloest                 5      1.00         -      1.00      1.00
+T5                  1  unfound_nach_lesen                 5      1.00         -      1.00      1.00
+T5                  1  unfound_nach_reparatur             5      0.00         -      0.00      0.00
+T5                  1  unfound_nach_scrub                 5      0.00         -      0.00      0.00
+T5                  1  verfaelschung_wirksam              5      1.00         -      1.00      1.00
+
+Hinweis: p95 erst ab 20 Werten, darunter ist er praktisch das Maximum.

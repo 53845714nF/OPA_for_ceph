@@ -1,0 +1,1319 @@
+{
+  "test_id": "T4",
+  "seed": 42,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "decision_service_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "proxmox_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "interface": "ens18",
+        "master": true,
+        "ssh_target": "root@ceph1",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "interface": "ens18",
+        "master": false,
+        "ssh_target": "root@ceph2",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "arguments": {
+    "summarize": null,
+    "runs": 1,
+    "profile": "lan",
+    "seed": 42,
+    "yes": true,
+    "testbed": null,
+    "output_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t4/results",
+    "log_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t4/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used_percent": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "duration_seconds": 10800.0,
+    "on_seconds": 60.0,
+    "off_seconds": 120.0,
+    "jitter": 0.25,
+    "rate": 0.5,
+    "sizes": "0.1,0.1,0.1,1,10",
+    "load_workers": 16,
+    "negative_every": 10,
+    "category": "raw_primary",
+    "negative_category": "metadata_manifests",
+    "author": "T4-Messskript",
+    "upload_timeout": 900,
+    "connect_timeout": 120,
+    "convergence_timeout": 14400,
+    "convergence_interval": 10,
+    "phase_interval": 2,
+    "verify": "all"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261129-002359_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-29T00:26:04",
+          "raw_used_percent": 17.64,
+          "raw_used_gib": 5.64,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-29T00:26:07",
+          "raw_used_percent": 18.2,
+          "raw_used_gib": 5.82,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "flapping_started_at": 10.94,
+        "flapping_ended_at": 10811.949,
+        "stable_at": 10811.949,
+        "objects_at": 10837.755,
+        "synced_at": 10863.767
+      },
+      "cycles": [
+        {
+          "number": 1,
+          "verified": true,
+          "off_at": 75.755,
+          "on_at": 167.677,
+          "seconds": 91.922
+        },
+        {
+          "number": 2,
+          "verified": true,
+          "off_at": 221.607,
+          "on_at": 325.401,
+          "seconds": 103.794
+        },
+        {
+          "number": 3,
+          "verified": true,
+          "off_at": 393.195,
+          "on_at": 524.233,
+          "seconds": 131.038
+        },
+        {
+          "number": 4,
+          "verified": true,
+          "off_at": 596.659,
+          "on_at": 692.277,
+          "seconds": 95.618
+        },
+        {
+          "number": 5,
+          "verified": true,
+          "off_at": 750.613,
+          "on_at": 842.777,
+          "seconds": 92.164
+        },
+        {
+          "number": 6,
+          "verified": true,
+          "off_at": 895.019,
+          "on_at": 1015.737,
+          "seconds": 120.718
+        },
+        {
+          "number": 7,
+          "verified": true,
+          "off_at": 1062.208,
+          "on_at": 1164.545,
+          "seconds": 102.337
+        },
+        {
+          "number": 8,
+          "verified": true,
+          "off_at": 1229.676,
+          "on_at": 1352.777,
+          "seconds": 123.101
+        },
+        {
+          "number": 9,
+          "verified": true,
+          "off_at": 1405.135,
+          "on_at": 1530.857,
+          "seconds": 125.722
+        },
+        {
+          "number": 10,
+          "verified": true,
+          "off_at": 1600.747,
+          "on_at": 1691.568,
+          "seconds": 90.822
+        },
+        {
+          "number": 11,
+          "verified": true,
+          "off_at": 1761.313,
+          "on_at": 1893.576,
+          "seconds": 132.263
+        },
+        {
+          "number": 12,
+          "verified": true,
+          "off_at": 1949.392,
+          "on_at": 2049.052,
+          "seconds": 99.66
+        },
+        {
+          "number": 13,
+          "verified": true,
+          "off_at": 2123.359,
+          "on_at": 2233.956,
+          "seconds": 110.596
+        },
+        {
+          "number": 14,
+          "verified": true,
+          "off_at": 2282.331,
+          "on_at": 2378.556,
+          "seconds": 96.226
+        },
+        {
+          "number": 15,
+          "verified": true,
+          "off_at": 2449.582,
+          "on_at": 2576.212,
+          "seconds": 126.631
+        },
+        {
+          "number": 16,
+          "verified": true,
+          "off_at": 2646.06,
+          "on_at": 2780.211,
+          "seconds": 134.152
+        },
+        {
+          "number": 17,
+          "verified": true,
+          "off_at": 2841.951,
+          "on_at": 2990.743,
+          "seconds": 148.792
+        },
+        {
+          "number": 18,
+          "verified": true,
+          "off_at": 3047.735,
+          "on_at": 3171.224,
+          "seconds": 123.489
+        },
+        {
+          "number": 19,
+          "verified": true,
+          "off_at": 3241.718,
+          "on_at": 3369.215,
+          "seconds": 127.497
+        },
+        {
+          "number": 20,
+          "verified": true,
+          "off_at": 3440.702,
+          "on_at": 3565.788,
+          "seconds": 125.085
+        },
+        {
+          "number": 21,
+          "verified": true,
+          "off_at": 3632.614,
+          "on_at": 3725.792,
+          "seconds": 93.178
+        },
+        {
+          "number": 22,
+          "verified": true,
+          "off_at": 3778.255,
+          "on_at": 3886.011,
+          "seconds": 107.757
+        },
+        {
+          "number": 23,
+          "verified": true,
+          "off_at": 3934.073,
+          "on_at": 4038.431,
+          "seconds": 104.358
+        },
+        {
+          "number": 24,
+          "verified": true,
+          "off_at": 4087.115,
+          "on_at": 4194.205,
+          "seconds": 107.09
+        },
+        {
+          "number": 25,
+          "verified": true,
+          "off_at": 4258.975,
+          "on_at": 4371.292,
+          "seconds": 112.317
+        },
+        {
+          "number": 26,
+          "verified": true,
+          "off_at": 4428.019,
+          "on_at": 4530.976,
+          "seconds": 102.957
+        },
+        {
+          "number": 27,
+          "verified": true,
+          "off_at": 4584.603,
+          "on_at": 4731.189,
+          "seconds": 146.586
+        },
+        {
+          "number": 28,
+          "verified": true,
+          "off_at": 4796.278,
+          "on_at": 4923.239,
+          "seconds": 126.961
+        },
+        {
+          "number": 29,
+          "verified": true,
+          "off_at": 4974.021,
+          "on_at": 5108.18,
+          "seconds": 134.159
+        },
+        {
+          "number": 30,
+          "verified": true,
+          "off_at": 5158.726,
+          "on_at": 5271.899,
+          "seconds": 113.173
+        },
+        {
+          "number": 31,
+          "verified": true,
+          "off_at": 5347.238,
+          "on_at": 5475.982,
+          "seconds": 128.745
+        },
+        {
+          "number": 32,
+          "verified": true,
+          "off_at": 5538.27,
+          "on_at": 5669.714,
+          "seconds": 131.443
+        },
+        {
+          "number": 33,
+          "verified": true,
+          "off_at": 5740.576,
+          "on_at": 5877.522,
+          "seconds": 136.946
+        },
+        {
+          "number": 34,
+          "verified": true,
+          "off_at": 5930.028,
+          "on_at": 6022.358,
+          "seconds": 92.329
+        },
+        {
+          "number": 35,
+          "verified": true,
+          "off_at": 6077.52,
+          "on_at": 6184.01,
+          "seconds": 106.489
+        },
+        {
+          "number": 36,
+          "verified": true,
+          "off_at": 6236.025,
+          "on_at": 6382.998,
+          "seconds": 146.973
+        },
+        {
+          "number": 37,
+          "verified": true,
+          "off_at": 6454.981,
+          "on_at": 6564.253,
+          "seconds": 109.272
+        },
+        {
+          "number": 38,
+          "verified": true,
+          "off_at": 6629.604,
+          "on_at": 6743.77,
+          "seconds": 114.166
+        },
+        {
+          "number": 39,
+          "verified": true,
+          "off_at": 6816.875,
+          "on_at": 6934.837,
+          "seconds": 117.962
+        },
+        {
+          "number": 40,
+          "verified": true,
+          "off_at": 6988.423,
+          "on_at": 7093.604,
+          "seconds": 105.181
+        },
+        {
+          "number": 41,
+          "verified": true,
+          "off_at": 7156.084,
+          "on_at": 7262.244,
+          "seconds": 106.16
+        },
+        {
+          "number": 42,
+          "verified": true,
+          "off_at": 7325.478,
+          "on_at": 7469.759,
+          "seconds": 144.281
+        },
+        {
+          "number": 43,
+          "verified": true,
+          "off_at": 7527.386,
+          "on_at": 7630.962,
+          "seconds": 103.577
+        },
+        {
+          "number": 44,
+          "verified": true,
+          "off_at": 7706.502,
+          "on_at": 7827.47,
+          "seconds": 120.968
+        },
+        {
+          "number": 45,
+          "verified": true,
+          "off_at": 7875.889,
+          "on_at": 7969.138,
+          "seconds": 93.249
+        },
+        {
+          "number": 46,
+          "verified": true,
+          "off_at": 8018.132,
+          "on_at": 8146.17,
+          "seconds": 128.038
+        },
+        {
+          "number": 47,
+          "verified": true,
+          "off_at": 8215.594,
+          "on_at": 8331.321,
+          "seconds": 115.727
+        },
+        {
+          "number": 48,
+          "verified": true,
+          "off_at": 8378.947,
+          "on_at": 8492.226,
+          "seconds": 113.279
+        },
+        {
+          "number": 49,
+          "verified": true,
+          "off_at": 8567.703,
+          "on_at": 8689.81,
+          "seconds": 122.107
+        },
+        {
+          "number": 50,
+          "verified": true,
+          "off_at": 8764.572,
+          "on_at": 8906.596,
+          "seconds": 142.024
+        },
+        {
+          "number": 51,
+          "verified": true,
+          "off_at": 8952.625,
+          "on_at": 9086.259,
+          "seconds": 133.635
+        },
+        {
+          "number": 52,
+          "verified": true,
+          "off_at": 9152.399,
+          "on_at": 9275.029,
+          "seconds": 122.63
+        },
+        {
+          "number": 53,
+          "verified": true,
+          "off_at": 9328.656,
+          "on_at": 9457.51,
+          "seconds": 128.854
+        },
+        {
+          "number": 54,
+          "verified": true,
+          "off_at": 9506.548,
+          "on_at": 9623.034,
+          "seconds": 116.486
+        },
+        {
+          "number": 55,
+          "verified": true,
+          "off_at": 9682.33,
+          "on_at": 9829.948,
+          "seconds": 147.617
+        },
+        {
+          "number": 56,
+          "verified": true,
+          "off_at": 9901.909,
+          "on_at": 10008.108,
+          "seconds": 106.199
+        },
+        {
+          "number": 57,
+          "verified": true,
+          "off_at": 10068.798,
+          "on_at": 10169.939,
+          "seconds": 101.142
+        },
+        {
+          "number": 58,
+          "verified": true,
+          "off_at": 10243.019,
+          "on_at": 10385.693,
+          "seconds": 142.674
+        },
+        {
+          "number": 59,
+          "verified": true,
+          "off_at": 10440.28,
+          "on_at": 10569.031,
+          "seconds": 128.752
+        },
+        {
+          "number": 60,
+          "verified": true,
+          "off_at": 10633.009,
+          "on_at": 10732.584,
+          "seconds": 99.575
+        },
+        {
+          "number": 61,
+          "verified": true,
+          "off_at": 10801.168,
+          "on_at": 10811.948,
+          "seconds": 10.781
+        }
+      ],
+      "connected_phases": [
+        {
+          "number": 1,
+          "start_at": 10.94,
+          "after_disconnect": false,
+          "backlog_start_objects": 0,
+          "backlog_start_mb": 0,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 64.219,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 2,
+          "start_at": 167.677,
+          "after_disconnect": true,
+          "backlog_start_objects": 47,
+          "backlog_start_mb": 63.2,
+          "sync_start_s": 52.253,
+          "cleared_s": null,
+          "seconds": 53.331,
+          "backlog_end_objects": 33,
+          "backlog_end_mb": 38.4
+        },
+        {
+          "number": 3,
+          "start_at": 325.401,
+          "after_disconnect": true,
+          "backlog_start_objects": 81,
+          "backlog_start_mb": 101.7,
+          "sync_start_s": 6.401,
+          "cleared_s": 49.589,
+          "seconds": 67.201,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 1.3
+        },
+        {
+          "number": 4,
+          "start_at": 524.233,
+          "after_disconnect": true,
+          "backlog_start_objects": 64,
+          "backlog_start_mb": 88.3,
+          "sync_start_s": 12.683,
+          "cleared_s": null,
+          "seconds": 71.834,
+          "backlog_end_objects": 24,
+          "backlog_end_mb": 17.7
+        },
+        {
+          "number": 5,
+          "start_at": 692.277,
+          "after_disconnect": true,
+          "backlog_start_objects": 64,
+          "backlog_start_mb": 69.4,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 57.769,
+          "backlog_end_objects": 36,
+          "backlog_end_mb": 12.6
+        },
+        {
+          "number": 6,
+          "start_at": 842.777,
+          "after_disconnect": true,
+          "backlog_start_objects": 78,
+          "backlog_start_mb": 74.4,
+          "sync_start_s": 50.302,
+          "cleared_s": 50.325,
+          "seconds": 51.641,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 11.3
+        },
+        {
+          "number": 7,
+          "start_at": 1015.737,
+          "after_disconnect": true,
+          "backlog_start_objects": 60,
+          "backlog_start_mb": 87.0,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 45.901,
+          "backlog_end_objects": 81,
+          "backlog_end_mb": 123.3
+        },
+        {
+          "number": 8,
+          "start_at": 1164.545,
+          "after_disconnect": true,
+          "backlog_start_objects": 127,
+          "backlog_start_mb": 186.4,
+          "sync_start_s": 2.337,
+          "cleared_s": null,
+          "seconds": 64.546,
+          "backlog_end_objects": 1,
+          "backlog_end_mb": 1.0
+        },
+        {
+          "number": 9,
+          "start_at": 1352.777,
+          "after_disconnect": true,
+          "backlog_start_objects": 56,
+          "backlog_start_mb": 76.7,
+          "sync_start_s": 29.646,
+          "cleared_s": null,
+          "seconds": 51.731,
+          "backlog_end_objects": 29,
+          "backlog_end_mb": 47.9
+        },
+        {
+          "number": 10,
+          "start_at": 1530.857,
+          "after_disconnect": true,
+          "backlog_start_objects": 85,
+          "backlog_start_mb": 124.6,
+          "sync_start_s": 2.203,
+          "cleared_s": 28.717,
+          "seconds": 69.352,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 11.1
+        },
+        {
+          "number": 11,
+          "start_at": 1691.568,
+          "after_disconnect": true,
+          "backlog_start_objects": 44,
+          "backlog_start_mb": 62.9,
+          "sync_start_s": 2.119,
+          "cleared_s": 58.716,
+          "seconds": 69.208,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 12.4
+        },
+        {
+          "number": 12,
+          "start_at": 1893.576,
+          "after_disconnect": true,
+          "backlog_start_objects": 67,
+          "backlog_start_mb": 89.5,
+          "sync_start_s": 12.572,
+          "cleared_s": null,
+          "seconds": 55.268,
+          "backlog_end_objects": 55,
+          "backlog_end_mb": 78.4
+        },
+        {
+          "number": 13,
+          "start_at": 2049.052,
+          "after_disconnect": true,
+          "backlog_start_objects": 100,
+          "backlog_start_mb": 141.4,
+          "sync_start_s": 48.526,
+          "cleared_s": 50.664,
+          "seconds": 73.754,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 11.1
+        },
+        {
+          "number": 14,
+          "start_at": 2233.956,
+          "after_disconnect": true,
+          "backlog_start_objects": 53,
+          "backlog_start_mb": 75.5,
+          "sync_start_s": 39.497,
+          "cleared_s": 41.567,
+          "seconds": 47.815,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 11.2
+        },
+        {
+          "number": 15,
+          "start_at": 2378.556,
+          "after_disconnect": true,
+          "backlog_start_objects": 47,
+          "backlog_start_mb": 64.1,
+          "sync_start_s": 51.546,
+          "cleared_s": 53.6,
+          "seconds": 70.464,
+          "backlog_end_objects": 1,
+          "backlog_end_mb": 0.1
+        },
+        {
+          "number": 16,
+          "start_at": 2576.212,
+          "after_disconnect": true,
+          "backlog_start_objects": 58,
+          "backlog_start_mb": 76.0,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 69.312,
+          "backlog_end_objects": 90,
+          "backlog_end_mb": 125.1
+        },
+        {
+          "number": 17,
+          "start_at": 2780.212,
+          "after_disconnect": true,
+          "backlog_start_objects": 150,
+          "backlog_start_mb": 213.0,
+          "sync_start_s": 2.289,
+          "cleared_s": null,
+          "seconds": 61.162,
+          "backlog_end_objects": 30,
+          "backlog_end_mb": 19.2
+        },
+        {
+          "number": 18,
+          "start_at": 2990.743,
+          "after_disconnect": true,
+          "backlog_start_objects": 96,
+          "backlog_start_mb": 108.6,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 56.429,
+          "backlog_end_objects": 82,
+          "backlog_end_mb": 105.4
+        },
+        {
+          "number": 19,
+          "start_at": 3171.224,
+          "after_disconnect": true,
+          "backlog_start_objects": 137,
+          "backlog_start_mb": 181.1,
+          "sync_start_s": 16.987,
+          "cleared_s": null,
+          "seconds": 69.945,
+          "backlog_end_objects": 26,
+          "backlog_end_mb": 25.1
+        },
+        {
+          "number": 20,
+          "start_at": 3369.215,
+          "after_disconnect": true,
+          "backlog_start_objects": 83,
+          "backlog_start_mb": 101.9,
+          "sync_start_s": 48.299,
+          "cleared_s": null,
+          "seconds": 70.927,
+          "backlog_end_objects": 31,
+          "backlog_end_mb": 48.1
+        },
+        {
+          "number": 21,
+          "start_at": 3565.788,
+          "after_disconnect": true,
+          "backlog_start_objects": 88,
+          "backlog_start_mb": 124.0,
+          "sync_start_s": 2.215,
+          "cleared_s": null,
+          "seconds": 66.228,
+          "backlog_end_objects": 70,
+          "backlog_end_mb": 101.5
+        },
+        {
+          "number": 22,
+          "start_at": 3725.793,
+          "after_disconnect": true,
+          "backlog_start_objects": 113,
+          "backlog_start_mb": 163.4,
+          "sync_start_s": 21.439,
+          "cleared_s": null,
+          "seconds": 51.868,
+          "backlog_end_objects": 8,
+          "backlog_end_mb": 4.4
+        },
+        {
+          "number": 23,
+          "start_at": 3886.012,
+          "after_disconnect": true,
+          "backlog_start_objects": 57,
+          "backlog_start_mb": 77.7,
+          "sync_start_s": 33.438,
+          "cleared_s": null,
+          "seconds": 47.482,
+          "backlog_end_objects": 38,
+          "backlog_end_mb": 59.6
+        },
+        {
+          "number": 24,
+          "start_at": 4038.431,
+          "after_disconnect": true,
+          "backlog_start_objects": 85,
+          "backlog_start_mb": 123.7,
+          "sync_start_s": 6.484,
+          "cleared_s": 43.017,
+          "seconds": 48.109,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 10.2
+        },
+        {
+          "number": 25,
+          "start_at": 4194.205,
+          "after_disconnect": true,
+          "backlog_start_objects": 51,
+          "backlog_start_mb": 74.4,
+          "sync_start_s": 2.163,
+          "cleared_s": null,
+          "seconds": 64.186,
+          "backlog_end_objects": 1,
+          "backlog_end_mb": 1.0
+        },
+        {
+          "number": 26,
+          "start_at": 4371.292,
+          "after_disconnect": true,
+          "backlog_start_objects": 52,
+          "backlog_start_mb": 75.4,
+          "sync_start_s": 42.143,
+          "cleared_s": null,
+          "seconds": 56.144,
+          "backlog_end_objects": 10,
+          "backlog_end_mb": 12.7
+        },
+        {
+          "number": 27,
+          "start_at": 4530.976,
+          "after_disconnect": true,
+          "backlog_start_objects": 55,
+          "backlog_start_mb": 75.7,
+          "sync_start_s": 2.144,
+          "cleared_s": 37.441,
+          "seconds": 53.053,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 11.5
+        },
+        {
+          "number": 28,
+          "start_at": 4731.189,
+          "after_disconnect": true,
+          "backlog_start_objects": 73,
+          "backlog_start_mb": 100.9,
+          "sync_start_s": 52.585,
+          "cleared_s": 52.706,
+          "seconds": 64.499,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 1.4
+        },
+        {
+          "number": 29,
+          "start_at": 4923.239,
+          "after_disconnect": true,
+          "backlog_start_objects": 63,
+          "backlog_start_mb": 88.2,
+          "sync_start_s": 14.718,
+          "cleared_s": null,
+          "seconds": 50.188,
+          "backlog_end_objects": 17,
+          "backlog_end_mb": 34.1
+        },
+        {
+          "number": 30,
+          "start_at": 5108.18,
+          "after_disconnect": true,
+          "backlog_start_objects": 78,
+          "backlog_start_mb": 122.1,
+          "sync_start_s": 6.451,
+          "cleared_s": null,
+          "seconds": 49.976,
+          "backlog_end_objects": 82,
+          "backlog_end_mb": 123.4
+        },
+        {
+          "number": 31,
+          "start_at": 5271.899,
+          "after_disconnect": true,
+          "backlog_start_objects": 133,
+          "backlog_start_mb": 197.8,
+          "sync_start_s": 8.747,
+          "cleared_s": 37.465,
+          "seconds": 74.74,
+          "backlog_end_objects": 8,
+          "backlog_end_mb": 11.6
+        },
+        {
+          "number": 32,
+          "start_at": 5475.982,
+          "after_disconnect": true,
+          "backlog_start_objects": 66,
+          "backlog_start_mb": 88.5,
+          "sync_start_s": 8.352,
+          "cleared_s": null,
+          "seconds": 61.766,
+          "backlog_end_objects": 36,
+          "backlog_end_mb": 45.0
+        },
+        {
+          "number": 33,
+          "start_at": 5669.714,
+          "after_disconnect": true,
+          "backlog_start_objects": 95,
+          "backlog_start_mb": 131.9,
+          "sync_start_s": 10.541,
+          "cleared_s": null,
+          "seconds": 70.339,
+          "backlog_end_objects": 51,
+          "backlog_end_mb": 88.8
+        },
+        {
+          "number": 34,
+          "start_at": 5877.522,
+          "after_disconnect": true,
+          "backlog_start_objects": 113,
+          "backlog_start_mb": 167.0,
+          "sync_start_s": 29.729,
+          "cleared_s": 29.807,
+          "seconds": 51.937,
+          "backlog_end_objects": 8,
+          "backlog_end_mb": 13.4
+        },
+        {
+          "number": 35,
+          "start_at": 6022.358,
+          "after_disconnect": true,
+          "backlog_start_objects": 50,
+          "backlog_start_mb": 75.2,
+          "sync_start_s": 4.258,
+          "cleared_s": null,
+          "seconds": 54.558,
+          "backlog_end_objects": 41,
+          "backlog_end_mb": 39.2
+        },
+        {
+          "number": 36,
+          "start_at": 6184.01,
+          "after_disconnect": true,
+          "backlog_start_objects": 90,
+          "backlog_start_mb": 113.4,
+          "sync_start_s": 4.325,
+          "cleared_s": 39.442,
+          "seconds": 51.411,
+          "backlog_end_objects": 6,
+          "backlog_end_mb": 1.5
+        },
+        {
+          "number": 37,
+          "start_at": 6382.998,
+          "after_disconnect": true,
+          "backlog_start_objects": 72,
+          "backlog_start_mb": 100.8,
+          "sync_start_s": 2.193,
+          "cleared_s": 53.547,
+          "seconds": 71.397,
+          "backlog_end_objects": 8,
+          "backlog_end_mb": 12.5
+        },
+        {
+          "number": 38,
+          "start_at": 6564.253,
+          "after_disconnect": true,
+          "backlog_start_objects": 58,
+          "backlog_start_mb": 86.8,
+          "sync_start_s": 10.592,
+          "cleared_s": null,
+          "seconds": 64.745,
+          "backlog_end_objects": 31,
+          "backlog_end_mb": 58.9
+        },
+        {
+          "number": 39,
+          "start_at": 6743.77,
+          "after_disconnect": true,
+          "backlog_start_objects": 83,
+          "backlog_start_mb": 133.4,
+          "sync_start_s": 14.85,
+          "cleared_s": 31.367,
+          "seconds": 72.496,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 1.3
+        },
+        {
+          "number": 40,
+          "start_at": 6934.837,
+          "after_disconnect": true,
+          "backlog_start_objects": 57,
+          "backlog_start_mb": 76.8,
+          "sync_start_s": 2.137,
+          "cleared_s": null,
+          "seconds": 53.016,
+          "backlog_end_objects": 34,
+          "backlog_end_mb": 40.3
+        },
+        {
+          "number": 41,
+          "start_at": 7093.604,
+          "after_disconnect": true,
+          "backlog_start_objects": 81,
+          "backlog_start_mb": 103.5,
+          "sync_start_s": 25.135,
+          "cleared_s": 37.353,
+          "seconds": 61.92,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 1.6
+        },
+        {
+          "number": 42,
+          "start_at": 7262.245,
+          "after_disconnect": true,
+          "backlog_start_objects": 55,
+          "backlog_start_mb": 75.7,
+          "sync_start_s": 31.229,
+          "cleared_s": 33.33,
+          "seconds": 62.629,
+          "backlog_end_objects": 10,
+          "backlog_end_mb": 12.7
+        },
+        {
+          "number": 43,
+          "start_at": 7469.76,
+          "after_disconnect": true,
+          "backlog_start_objects": 75,
+          "backlog_start_mb": 102.0,
+          "sync_start_s": 2.163,
+          "cleared_s": null,
+          "seconds": 57.053,
+          "backlog_end_objects": 47,
+          "backlog_end_mb": 64.1
+        },
+        {
+          "number": 44,
+          "start_at": 7630.962,
+          "after_disconnect": true,
+          "backlog_start_objects": 93,
+          "backlog_start_mb": 128.1,
+          "sync_start_s": 4.307,
+          "cleared_s": 62.03,
+          "seconds": 74.972,
+          "backlog_end_objects": 2,
+          "backlog_end_mb": 10.1
+        },
+        {
+          "number": 45,
+          "start_at": 7827.47,
+          "after_disconnect": true,
+          "backlog_start_objects": 57,
+          "backlog_start_mb": 86.7,
+          "sync_start_s": 20.859,
+          "cleared_s": null,
+          "seconds": 47.833,
+          "backlog_end_objects": 50,
+          "backlog_end_mb": 62.6
+        },
+        {
+          "number": 46,
+          "start_at": 7969.138,
+          "after_disconnect": true,
+          "backlog_start_objects": 92,
+          "backlog_start_mb": 125.3,
+          "sync_start_s": 2.217,
+          "cleared_s": null,
+          "seconds": 48.419,
+          "backlog_end_objects": 94,
+          "backlog_end_mb": 125.5
+        },
+        {
+          "number": 47,
+          "start_at": 8146.17,
+          "after_disconnect": true,
+          "backlog_start_objects": 152,
+          "backlog_start_mb": 211.4,
+          "sync_start_s": 15.28,
+          "cleared_s": null,
+          "seconds": 68.812,
+          "backlog_end_objects": 43,
+          "backlog_end_mb": 73.6
+        },
+        {
+          "number": 48,
+          "start_at": 8331.321,
+          "after_disconnect": true,
+          "backlog_start_objects": 96,
+          "backlog_start_mb": 149.1,
+          "sync_start_s": 23.356,
+          "cleared_s": null,
+          "seconds": 47.001,
+          "backlog_end_objects": 30,
+          "backlog_end_mb": 49.8
+        },
+        {
+          "number": 49,
+          "start_at": 8492.226,
+          "after_disconnect": true,
+          "backlog_start_objects": 81,
+          "backlog_start_mb": 124.2,
+          "sync_start_s": 29.472,
+          "cleared_s": 64.336,
+          "seconds": 74.924,
+          "backlog_end_objects": 8,
+          "backlog_end_mb": 12.5
+        },
+        {
+          "number": 50,
+          "start_at": 8689.81,
+          "after_disconnect": true,
+          "backlog_start_objects": 62,
+          "backlog_start_mb": 88.1,
+          "sync_start_s": 18.767,
+          "cleared_s": null,
+          "seconds": 74.203,
+          "backlog_end_objects": 38,
+          "backlog_end_mb": 39.8
+        },
+        {
+          "number": 51,
+          "start_at": 8906.596,
+          "after_disconnect": true,
+          "backlog_start_objects": 102,
+          "backlog_start_mb": 128.1,
+          "sync_start_s": 2.22,
+          "cleared_s": null,
+          "seconds": 45.439,
+          "backlog_end_objects": 12,
+          "backlog_end_mb": 12.9
+        },
+        {
+          "number": 52,
+          "start_at": 9086.259,
+          "after_disconnect": true,
+          "backlog_start_objects": 73,
+          "backlog_start_mb": 100.0,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 65.532,
+          "backlog_end_objects": 102,
+          "backlog_end_mb": 138.9
+        },
+        {
+          "number": 53,
+          "start_at": 9275.029,
+          "after_disconnect": true,
+          "backlog_start_objects": 158,
+          "backlog_start_mb": 214.7,
+          "sync_start_s": 2.326,
+          "cleared_s": 6.74,
+          "seconds": 53.062,
+          "backlog_end_objects": 2,
+          "backlog_end_mb": 1.1
+        },
+        {
+          "number": 54,
+          "start_at": 9457.51,
+          "after_disconnect": true,
+          "backlog_start_objects": 60,
+          "backlog_start_mb": 78.0,
+          "sync_start_s": 23.052,
+          "cleared_s": null,
+          "seconds": 48.459,
+          "backlog_end_objects": 69,
+          "backlog_end_mb": 89.7
+        },
+        {
+          "number": 55,
+          "start_at": 9623.035,
+          "after_disconnect": true,
+          "backlog_start_objects": 122,
+          "backlog_start_mb": 165.2,
+          "sync_start_s": 2.26,
+          "cleared_s": 33.589,
+          "seconds": 58.689,
+          "backlog_end_objects": 9,
+          "backlog_end_mb": 12.6
+        },
+        {
+          "number": 56,
+          "start_at": 9829.948,
+          "after_disconnect": true,
+          "backlog_start_objects": 67,
+          "backlog_start_mb": 89.5,
+          "sync_start_s": 2.212,
+          "cleared_s": 67.831,
+          "seconds": 71.373,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 10.2
+        },
+        {
+          "number": 57,
+          "start_at": 10008.108,
+          "after_disconnect": true,
+          "backlog_start_objects": 51,
+          "backlog_start_mb": 74.4,
+          "sync_start_s": 12.588,
+          "cleared_s": null,
+          "seconds": 60.098,
+          "backlog_end_objects": 31,
+          "backlog_end_mb": 40.0
+        },
+        {
+          "number": 58,
+          "start_at": 10169.94,
+          "after_disconnect": true,
+          "backlog_start_objects": 76,
+          "backlog_start_mb": 103.0,
+          "sync_start_s": 8.53,
+          "cleared_s": 41.609,
+          "seconds": 72.494,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 10.2
+        },
+        {
+          "number": 59,
+          "start_at": 10385.693,
+          "after_disconnect": true,
+          "backlog_start_objects": 68,
+          "backlog_start_mb": 98.6,
+          "sync_start_s": 2.172,
+          "cleared_s": null,
+          "seconds": 53.999,
+          "backlog_end_objects": 45,
+          "backlog_end_mb": 81.0
+        },
+        {
+          "number": 60,
+          "start_at": 10569.031,
+          "after_disconnect": true,
+          "backlog_start_objects": 103,
+          "backlog_start_mb": 157.9,
+          "sync_start_s": 11.201,
+          "cleared_s": 13.312,
+          "seconds": 63.359,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 1.4
+        },
+        {
+          "number": 61,
+          "start_at": 10732.585,
+          "after_disconnect": true,
+          "backlog_start_objects": 50,
+          "backlog_start_mb": 64.4,
+          "sync_start_s": 8.393,
+          "cleared_s": null,
+          "seconds": 67.981,
+          "backlog_end_objects": 11,
+          "backlog_end_mb": 13.7
+        }
+      ],
+      "netem": {
+        "name": "lan",
+        "arguments": null,
+        "verified": true,
+        "round_trip_ms": {
+          "A": 0.353,
+          "B": 0.312
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-29T03:29:33",
+          "raw_used_percent": 55.57,
+          "raw_used_gib": 17.78,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-29T03:29:37",
+          "raw_used_percent": 39.55,
+          "raw_used_gib": 12.65,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalkit"
+version = "0.1.0"
+description = "Framework für die Evaluation"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "requests-toolbelt>=1.0",
+    "boto3>=1.34",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+dev = ["pylint>=3.3"]
+
+[tool.setuptools]
+packages = ["evalkit"]
+
+[tool.setuptools.package-data]
+evalkit = ["scripts/*.sh"]
+
+[tool.pylint.main]
+py-version = "3.11"
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.design]
+# Dataclasses wie Zone, Context, Outage bilden die Konfiguration bzw. den Zustand eines Laufs
+# 1:1 ab; mehr als 7 Felder sind dort gewollt.
+max-attributes = 12
+max-args = 6
+max-positional-arguments = 5
+# Klassen wie Uploader bündeln Konfiguration für eine einzige Aufgabe
+min-public-methods = 1

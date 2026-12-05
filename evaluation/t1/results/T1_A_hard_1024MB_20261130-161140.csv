@@ -1,0 +1,151 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-A-hard,1,2026-11-30,lan,1024,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.158 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-hard,1,2026-11-30,lan,1024,5,rpo_fenster_objekte,72,objekte,ja,von 272 vor dem Ausfall bestätigten in Zone A
+T1-A-hard,1,2026-11-30,lan,1024,5,rpo_fenster_mb,7.2,MB,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,bulk_fehler,0,objekte,ja,von 8; 
+T1-A-hard,1,2026-11-30,lan,1024,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 60.103 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t1-meta-20261130-161140-01-a"""
+T1-A-hard,1,2026-11-30,lan,1024,5,uploads_nicht_gesendet,99,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-hard,1,2026-11-30,lan,1024,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-A-hard,1,2026-11-30,lan,1024,5,fehlerrate_ausfall,0.0,%,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,lese_fehlerrate_ausfall,11.11,%,ja,n=18
+T1-A-hard,1,2026-11-30,lan,1024,5,failover_anteil,98.84,%,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,upload_dauer_median_grundlast,0.055,s,ja,n=302
+T1-A-hard,1,2026-11-30,lan,1024,5,upload_dauer_median_ausfall,6.272,s,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,upload_dauer_p95_ausfall,10.889,s,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,upload_wartezeit_p95_ausfall,23.177,s,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,upload_wartezeit_max_ausfall,24.314,s,ja,n=518
+T1-A-hard,1,2026-11-30,lan,1024,5,erste_schreibung_nach_ausfall,0.13,s,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,schreib_unterbrechung,11.12,s,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,ausfall_dauer,129.782,s,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,daten_ausfall_mb,1070.6,MB,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,boot_dauer,38.93,s,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,rto_objekte,27.617,s,ja,746 Objekte
+T1-A-hard,1,2026-11-30,lan,1024,5,rto_sync,43.576,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-hard,1,2026-11-30,lan,1024,5,rto_gesamt,82.506,s,ja,VM-Start bis Abgleich
+T1-A-hard,1,2026-11-30,lan,1024,5,rpo_verloren,0,objekte,ja,
+T1-A-hard,1,2026-11-30,lan,1024,5,hash_fehler,0,objekte,ja,746 geprüft
+T1-A-hard,1,2026-11-30,lan,1024,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-hard,1,2026-11-30,lan,1024,5,souveraenitaet_verstoesse,52,objekte,ja,von 82 (metadata_manifests); davon per Failover geschrieben: 52
+T1-A-hard,1,2026-11-30,lan,1024,5,bucket_nach_rueckkehr,1,bool,ja,"vorhanden in Zone A, B"
+T1-A-hard,1,2026-11-30,lan,1024,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,1,2026-11-30,lan,1024,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,2,2026-11-30,lan,1024,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.19 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-hard,2,2026-11-30,lan,1024,5,rpo_fenster_objekte,57,objekte,ja,von 272 vor dem Ausfall bestätigten in Zone A
+T1-A-hard,2,2026-11-30,lan,1024,5,rpo_fenster_mb,5.7,MB,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,bulk_fehler,0,objekte,ja,von 8; 
+T1-A-hard,2,2026-11-30,lan,1024,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 60.083 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t1-meta-20261130-161140-02-a"""
+T1-A-hard,2,2026-11-30,lan,1024,5,uploads_nicht_gesendet,72,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-hard,2,2026-11-30,lan,1024,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-A-hard,2,2026-11-30,lan,1024,5,fehlerrate_ausfall,0.0,%,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,lese_fehlerrate_ausfall,16.67,%,ja,n=18
+T1-A-hard,2,2026-11-30,lan,1024,5,failover_anteil,99.08,%,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,upload_dauer_median_grundlast,0.047,s,ja,n=302
+T1-A-hard,2,2026-11-30,lan,1024,5,upload_dauer_median_ausfall,6.333,s,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,upload_dauer_p95_ausfall,10.875,s,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,upload_wartezeit_p95_ausfall,17.66,s,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,upload_wartezeit_max_ausfall,18.578,s,ja,n=545
+T1-A-hard,2,2026-11-30,lan,1024,5,erste_schreibung_nach_ausfall,0.136,s,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,schreib_unterbrechung,10.721,s,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,ausfall_dauer,123.997,s,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,daten_ausfall_mb,1073.1,MB,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,boot_dauer,42.591,s,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,rto_objekte,12.856,s,ja,771 Objekte
+T1-A-hard,2,2026-11-30,lan,1024,5,rto_sync,22.029,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-hard,2,2026-11-30,lan,1024,5,rto_gesamt,64.62,s,ja,VM-Start bis Abgleich
+T1-A-hard,2,2026-11-30,lan,1024,5,rpo_verloren,0,objekte,ja,
+T1-A-hard,2,2026-11-30,lan,1024,5,hash_fehler,0,objekte,ja,771 geprüft
+T1-A-hard,2,2026-11-30,lan,1024,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-hard,2,2026-11-30,lan,1024,5,souveraenitaet_verstoesse,54,objekte,ja,von 84 (metadata_manifests); davon per Failover geschrieben: 54
+T1-A-hard,2,2026-11-30,lan,1024,5,bucket_nach_rueckkehr,1,bool,ja,"vorhanden in Zone A, B"
+T1-A-hard,2,2026-11-30,lan,1024,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,2,2026-11-30,lan,1024,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,3,2026-11-30,lan,1024,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.176 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-hard,3,2026-11-30,lan,1024,5,rpo_fenster_objekte,73,objekte,ja,von 272 vor dem Ausfall bestätigten in Zone A
+T1-A-hard,3,2026-11-30,lan,1024,5,rpo_fenster_mb,7.3,MB,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,bulk_fehler,0,objekte,ja,von 8; 
+T1-A-hard,3,2026-11-30,lan,1024,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 60.116 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t1-meta-20261130-161140-03-a"""
+T1-A-hard,3,2026-11-30,lan,1024,5,uploads_nicht_gesendet,75,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-hard,3,2026-11-30,lan,1024,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-A-hard,3,2026-11-30,lan,1024,5,fehlerrate_ausfall,0.0,%,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,lese_fehlerrate_ausfall,33.33,%,ja,n=18
+T1-A-hard,3,2026-11-30,lan,1024,5,failover_anteil,99.08,%,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,upload_dauer_median_grundlast,0.055,s,ja,n=302
+T1-A-hard,3,2026-11-30,lan,1024,5,upload_dauer_median_ausfall,6.294,s,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,upload_dauer_p95_ausfall,10.903,s,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,upload_wartezeit_p95_ausfall,20.677,s,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,upload_wartezeit_max_ausfall,21.798,s,ja,n=542
+T1-A-hard,3,2026-11-30,lan,1024,5,erste_schreibung_nach_ausfall,0.179,s,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,schreib_unterbrechung,10.882,s,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,ausfall_dauer,129.766,s,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,daten_ausfall_mb,1072.8,MB,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,boot_dauer,44.078,s,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,rto_objekte,10.197,s,ja,768 Objekte
+T1-A-hard,3,2026-11-30,lan,1024,5,rto_sync,26.208,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-hard,3,2026-11-30,lan,1024,5,rto_gesamt,70.285,s,ja,VM-Start bis Abgleich
+T1-A-hard,3,2026-11-30,lan,1024,5,rpo_verloren,0,objekte,ja,
+T1-A-hard,3,2026-11-30,lan,1024,5,hash_fehler,0,objekte,ja,768 geprüft
+T1-A-hard,3,2026-11-30,lan,1024,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-hard,3,2026-11-30,lan,1024,5,souveraenitaet_verstoesse,54,objekte,ja,von 84 (metadata_manifests); davon per Failover geschrieben: 54
+T1-A-hard,3,2026-11-30,lan,1024,5,bucket_nach_rueckkehr,0,bool,ja,in keiner Zone vorhanden
+T1-A-hard,3,2026-11-30,lan,1024,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,3,2026-11-30,lan,1024,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,4,2026-11-30,lan,1024,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.133 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-hard,4,2026-11-30,lan,1024,5,rpo_fenster_objekte,60,objekte,ja,von 271 vor dem Ausfall bestätigten in Zone A
+T1-A-hard,4,2026-11-30,lan,1024,5,rpo_fenster_mb,6.0,MB,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,bulk_fehler,0,objekte,ja,von 8; 
+T1-A-hard,4,2026-11-30,lan,1024,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 60.099 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t1-meta-20261130-161140-04-a"""
+T1-A-hard,4,2026-11-30,lan,1024,5,uploads_nicht_gesendet,105,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-hard,4,2026-11-30,lan,1024,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-A-hard,4,2026-11-30,lan,1024,5,fehlerrate_ausfall,0.0,%,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,lese_fehlerrate_ausfall,29.41,%,ja,n=17
+T1-A-hard,4,2026-11-30,lan,1024,5,failover_anteil,98.83,%,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,upload_dauer_median_grundlast,0.056,s,ja,n=301
+T1-A-hard,4,2026-11-30,lan,1024,5,upload_dauer_median_ausfall,6.319,s,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,upload_dauer_p95_ausfall,10.935,s,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,upload_wartezeit_p95_ausfall,24.266,s,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,upload_wartezeit_max_ausfall,25.335,s,ja,n=513
+T1-A-hard,4,2026-11-30,lan,1024,5,erste_schreibung_nach_ausfall,0.217,s,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,schreib_unterbrechung,10.819,s,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,ausfall_dauer,124.044,s,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,daten_ausfall_mb,1070.1,MB,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,boot_dauer,43.891,s,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,rto_objekte,27.44,s,ja,741 Objekte
+T1-A-hard,4,2026-11-30,lan,1024,5,rto_sync,78.96,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-hard,4,2026-11-30,lan,1024,5,rto_gesamt,122.85,s,ja,VM-Start bis Abgleich
+T1-A-hard,4,2026-11-30,lan,1024,5,rpo_verloren,0,objekte,ja,
+T1-A-hard,4,2026-11-30,lan,1024,5,hash_fehler,0,objekte,ja,741 geprüft
+T1-A-hard,4,2026-11-30,lan,1024,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-hard,4,2026-11-30,lan,1024,5,souveraenitaet_verstoesse,51,objekte,ja,von 81 (metadata_manifests); davon per Failover geschrieben: 51
+T1-A-hard,4,2026-11-30,lan,1024,5,bucket_nach_rueckkehr,1,bool,ja,"vorhanden in Zone A, B"
+T1-A-hard,4,2026-11-30,lan,1024,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,4,2026-11-30,lan,1024,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,5,2026-11-30,lan,1024,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.171 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-hard,5,2026-11-30,lan,1024,5,rpo_fenster_objekte,70,objekte,ja,von 272 vor dem Ausfall bestätigten in Zone A
+T1-A-hard,5,2026-11-30,lan,1024,5,rpo_fenster_mb,7.0,MB,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,bulk_fehler,0,objekte,ja,von 8; 
+T1-A-hard,5,2026-11-30,lan,1024,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 60.102 s ReadTimeoutError: Read timeout on endpoint URL: ""http://192.168.178.170:80/t1-meta-20261130-161140-05-a"""
+T1-A-hard,5,2026-11-30,lan,1024,5,uploads_nicht_gesendet,86,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-hard,5,2026-11-30,lan,1024,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-A-hard,5,2026-11-30,lan,1024,5,fehlerrate_ausfall,0.0,%,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,lese_fehlerrate_ausfall,27.78,%,ja,n=18
+T1-A-hard,5,2026-11-30,lan,1024,5,failover_anteil,99.06,%,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,upload_dauer_median_grundlast,0.057,s,ja,n=302
+T1-A-hard,5,2026-11-30,lan,1024,5,upload_dauer_median_ausfall,6.266,s,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,upload_dauer_p95_ausfall,10.926,s,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,upload_wartezeit_p95_ausfall,20.279,s,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,upload_wartezeit_max_ausfall,21.322,s,ja,n=531
+T1-A-hard,5,2026-11-30,lan,1024,5,erste_schreibung_nach_ausfall,0.169,s,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,schreib_unterbrechung,11.218,s,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,ausfall_dauer,125.0,s,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,daten_ausfall_mb,1071.8,MB,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,boot_dauer,43.538,s,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,rto_objekte,74.053,s,ja,758 Objekte
+T1-A-hard,5,2026-11-30,lan,1024,5,rto_sync,76.092,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-hard,5,2026-11-30,lan,1024,5,rto_gesamt,119.629,s,ja,VM-Start bis Abgleich
+T1-A-hard,5,2026-11-30,lan,1024,5,rpo_verloren,0,objekte,ja,
+T1-A-hard,5,2026-11-30,lan,1024,5,hash_fehler,0,objekte,ja,758 geprüft
+T1-A-hard,5,2026-11-30,lan,1024,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-hard,5,2026-11-30,lan,1024,5,souveraenitaet_verstoesse,53,objekte,ja,von 83 (metadata_manifests); davon per Failover geschrieben: 53
+T1-A-hard,5,2026-11-30,lan,1024,5,bucket_nach_rueckkehr,1,bool,ja,"vorhanden in Zone A, B"
+T1-A-hard,5,2026-11-30,lan,1024,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-hard,5,2026-11-30,lan,1024,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

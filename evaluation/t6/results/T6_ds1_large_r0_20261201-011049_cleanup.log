@@ -1,0 +1,56 @@
+RÄUME AUF: Präfix 't6_' in beiden Zonen (Objekte, Multipart, GC)
+
+=== Zone A (root@ceph1, RGW http://192.168.178.166:80) ===
+  Rohbelegung vorher: 6.9 % (2.2 GiB belegt)
+  keine Testobjekte und keine offenen Multipart-Uploads gefunden
+  GC-Warteschlange: 0 Einträge
+  Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+  GC-Warteschlange danach: 0 Einträge
+  Rohbelegung nachher: 6.9 % (2.2 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+ERGEBNIS objekte=0 multipart=0 fehler=0
+quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+
+Warte 30 s, damit Löschungen nach Zone B replizieren ...
+
+=== Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+  Rohbelegung vorher: 6.0 % (1.9 GiB belegt)
+  keine Testobjekte und keine offenen Multipart-Uploads gefunden
+  GC-Warteschlange: 0 Einträge
+  Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+  GC-Warteschlange danach: 0 Einträge
+  Rohbelegung nachher: 6.0 % (1.9 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+ERGEBNIS objekte=0 multipart=0 fehler=0
+quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+
+Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+RÄUME AUF: Präfix 't6_' in beiden Zonen (Objekte, Multipart, GC)
+
+=== Zone A (root@ceph1, RGW http://192.168.178.166:80) ===
+  Rohbelegung vorher: 11.8 % (3.8 GiB belegt)
+  raw-primary: 16 Testobjekte
+    t6_ds1_large_r0_e6875d574c45806a_4_0_1796084227349
+    t6_ds1_large_r0_89bffdb610ba3ce8_1_0_1796084227017
+    t6_ds1_large_r0_174916393bd2f502_6_0_1796084227050
+    t6_ds1_large_r0_6c45203c3be37e4e_5_2_1796083960844
+    t6_ds1_large_r0_1218a6c8bea892f9_7_0_1796084540419
+    ... und 11 weitere
+  GC-Warteschlange: 16 Einträge
+  Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+  GC-Warteschlange danach: 0 Einträge
+  Rohbelegung nachher: 11.8 % (3.8 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+ERGEBNIS objekte=16 multipart=0 fehler=0
+quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+
+Warte 30 s, damit Löschungen nach Zone B replizieren ...
+
+=== Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+  Rohbelegung vorher: 10.7 % (3.4 GiB belegt)
+  keine Testobjekte und keine offenen Multipart-Uploads gefunden
+  GC-Warteschlange: 16 Einträge
+  Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+  GC-Warteschlange danach: 0 Einträge
+  Rohbelegung nachher: 10.7 % (3.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+ERGEBNIS objekte=0 multipart=0 fehler=0
+quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+
+Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.

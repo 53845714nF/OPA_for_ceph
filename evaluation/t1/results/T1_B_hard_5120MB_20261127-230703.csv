@@ -1,0 +1,126 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-B-hard,1,2026-11-27,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.155 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,1,2026-11-27,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,1,2026-11-27,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,bulk_fehler,0,objekte,ja,von 40; 
+T1-B-hard,1,2026-11-27,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.113 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,1,2026-11-27,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-B-hard,1,2026-11-27,lan,5120,5,fehlerrate_ausfall,0.0,%,ja,n=3569
+T1-B-hard,1,2026-11-27,lan,5120,5,lese_fehlerrate_ausfall,0.0,%,ja,n=610
+T1-B-hard,1,2026-11-27,lan,5120,5,failover_anteil,0.0,%,ja,n=3569
+T1-B-hard,1,2026-11-27,lan,5120,5,upload_dauer_median_grundlast,0.1,s,ja,n=301
+T1-B-hard,1,2026-11-27,lan,5120,5,upload_dauer_median_ausfall,0.288,s,ja,n=3569
+T1-B-hard,1,2026-11-27,lan,5120,5,upload_dauer_p95_ausfall,0.575,s,ja,n=3569
+T1-B-hard,1,2026-11-27,lan,5120,5,erste_schreibung_nach_ausfall,0.196,s,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,schreib_unterbrechung,1.839,s,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,ausfall_dauer,710.239,s,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,daten_ausfall_mb,5441.1,MB,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,boot_dauer,48.712,s,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,rto_objekte,58.072,s,ja,3523 Objekte
+T1-B-hard,1,2026-11-27,lan,5120,5,rto_sync,67.268,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,1,2026-11-27,lan,5120,5,rto_gesamt,115.979,s,ja,VM-Start bis Abgleich
+T1-B-hard,1,2026-11-27,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,1,2026-11-27,lan,5120,5,hash_fehler,0,objekte,ja,3523 geprüft
+T1-B-hard,1,2026-11-27,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 387 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,1,2026-11-27,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,1,2026-11-27,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,2,2026-11-27,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.147 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,2,2026-11-27,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,2,2026-11-27,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,bulk_fehler,0,objekte,ja,von 40; 
+T1-B-hard,2,2026-11-28,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.174 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,2,2026-11-28,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-B-hard,2,2026-11-28,lan,5120,5,fehlerrate_ausfall,0.0,%,ja,n=3403
+T1-B-hard,2,2026-11-28,lan,5120,5,lese_fehlerrate_ausfall,0.0,%,ja,n=587
+T1-B-hard,2,2026-11-28,lan,5120,5,failover_anteil,0.0,%,ja,n=3403
+T1-B-hard,2,2026-11-28,lan,5120,5,upload_dauer_median_grundlast,0.103,s,ja,n=301
+T1-B-hard,2,2026-11-28,lan,5120,5,upload_dauer_median_ausfall,0.271,s,ja,n=3403
+T1-B-hard,2,2026-11-28,lan,5120,5,upload_dauer_p95_ausfall,0.512,s,ja,n=3403
+T1-B-hard,2,2026-11-28,lan,5120,5,erste_schreibung_nach_ausfall,0.28,s,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,schreib_unterbrechung,1.781,s,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,ausfall_dauer,677.075,s,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,daten_ausfall_mb,5426.2,MB,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,boot_dauer,44.523,s,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,rto_objekte,57.786,s,ja,3374 Objekte
+T1-B-hard,2,2026-11-28,lan,5120,5,rto_sync,66.843,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,2,2026-11-28,lan,5120,5,rto_gesamt,111.366,s,ja,VM-Start bis Abgleich
+T1-B-hard,2,2026-11-28,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,2,2026-11-28,lan,5120,5,hash_fehler,0,objekte,ja,3374 geprüft
+T1-B-hard,2,2026-11-28,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 370 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,2,2026-11-28,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,2,2026-11-28,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,3,2026-11-28,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.122 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,3,2026-11-28,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,3,2026-11-28,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,bulk_fehler,0,objekte,ja,von 40; 
+T1-B-hard,3,2026-11-28,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.098 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,3,2026-11-28,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-B-hard,3,2026-11-28,lan,5120,5,fehlerrate_ausfall,0.0,%,ja,n=3518
+T1-B-hard,3,2026-11-28,lan,5120,5,lese_fehlerrate_ausfall,0.0,%,ja,n=605
+T1-B-hard,3,2026-11-28,lan,5120,5,failover_anteil,0.0,%,ja,n=3518
+T1-B-hard,3,2026-11-28,lan,5120,5,upload_dauer_median_grundlast,0.108,s,ja,n=301
+T1-B-hard,3,2026-11-28,lan,5120,5,upload_dauer_median_ausfall,0.283,s,ja,n=3518
+T1-B-hard,3,2026-11-28,lan,5120,5,upload_dauer_p95_ausfall,0.552,s,ja,n=3518
+T1-B-hard,3,2026-11-28,lan,5120,5,erste_schreibung_nach_ausfall,0.11,s,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,schreib_unterbrechung,1.747,s,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,ausfall_dauer,699.984,s,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,daten_ausfall_mb,5436.7,MB,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,boot_dauer,44.436,s,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,rto_objekte,44.345,s,ja,3478 Objekte
+T1-B-hard,3,2026-11-28,lan,5120,5,rto_sync,71.346,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,3,2026-11-28,lan,5120,5,rto_gesamt,115.782,s,ja,VM-Start bis Abgleich
+T1-B-hard,3,2026-11-28,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,3,2026-11-28,lan,5120,5,hash_fehler,2,objekte,ja,3478 geprüft: A:t1_20261127-230703_03_load_01606.bin; A:t1_20261127-230703_03_load_03387.bin
+T1-B-hard,3,2026-11-28,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 381 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,3,2026-11-28,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,3,2026-11-28,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,4,2026-11-28,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.236 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,4,2026-11-28,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,4,2026-11-28,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,bulk_fehler,30,objekte,ja,"von 40; {""detail"":""S3 Upload failed across all available zones: zone-a: Connect timeout "
+T1-B-hard,4,2026-11-28,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.128 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,4,2026-11-28,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-B-hard,4,2026-11-28,lan,5120,5,fehlerrate_ausfall,19.21,%,ja,n=2707
+T1-B-hard,4,2026-11-28,lan,5120,5,lese_fehlerrate_ausfall,8.02,%,ja,n=187
+T1-B-hard,4,2026-11-28,lan,5120,5,failover_anteil,0.0,%,ja,n=2187
+T1-B-hard,4,2026-11-28,lan,5120,5,upload_dauer_median_grundlast,0.103,s,ja,n=302
+T1-B-hard,4,2026-11-28,lan,5120,5,upload_dauer_median_ausfall,0.284,s,ja,n=2187
+T1-B-hard,4,2026-11-28,lan,5120,5,upload_dauer_p95_ausfall,0.794,s,ja,n=2187
+T1-B-hard,4,2026-11-28,lan,5120,5,erste_schreibung_nach_ausfall,0.183,s,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,schreib_unterbrechung,352.213,s,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,ausfall_dauer,551.746,s,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,daten_ausfall_mb,1476.8,MB,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,boot_dauer,44.298,s,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,rto_objekte,22.505,s,ja,2250 Objekte
+T1-B-hard,4,2026-11-28,lan,5120,5,rto_sync,45.573,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,4,2026-11-28,lan,5120,5,rto_gesamt,89.87,s,ja,VM-Start bis Abgleich
+T1-B-hard,4,2026-11-28,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,4,2026-11-28,lan,5120,5,hash_fehler,0,objekte,ja,2250 geprüft
+T1-B-hard,4,2026-11-28,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 249 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,4,2026-11-28,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,4,2026-11-28,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,5,2026-11-28,lan,5120,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.122 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,5,2026-11-28,lan,5120,5,rpo_fenster_objekte,0,objekte,ja,von 0 vor dem Ausfall bestätigten in Zone B
+T1-B-hard,5,2026-11-28,lan,5120,5,rpo_fenster_mb,0,MB,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,bulk_fehler,0,objekte,ja,von 40; 
+T1-B-hard,5,2026-11-28,lan,5120,5,bucket_anlegen_ausfall,1,bool,ja,"Zone A, 0.146 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-hard,5,2026-11-28,lan,5120,5,fehlerrate_grundlast,0.0,%,ja,n=301
+T1-B-hard,5,2026-11-28,lan,5120,5,fehlerrate_ausfall,0.0,%,ja,n=3649
+T1-B-hard,5,2026-11-28,lan,5120,5,lese_fehlerrate_ausfall,0.0,%,ja,n=640
+T1-B-hard,5,2026-11-28,lan,5120,5,failover_anteil,0.0,%,ja,n=3649
+T1-B-hard,5,2026-11-28,lan,5120,5,upload_dauer_median_grundlast,0.113,s,ja,n=301
+T1-B-hard,5,2026-11-28,lan,5120,5,upload_dauer_median_ausfall,0.259,s,ja,n=3649
+T1-B-hard,5,2026-11-28,lan,5120,5,upload_dauer_p95_ausfall,0.535,s,ja,n=3649
+T1-B-hard,5,2026-11-28,lan,5120,5,erste_schreibung_nach_ausfall,0.102,s,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,schreib_unterbrechung,1.879,s,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,ausfall_dauer,726.341,s,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,daten_ausfall_mb,5448.4,MB,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,boot_dauer,38.555,s,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,rto_objekte,45.992,s,ja,3595 Objekte
+T1-B-hard,5,2026-11-28,lan,5120,5,rto_sync,64.239,s,ja,Abfrage alle 5 s + cephadm shell
+T1-B-hard,5,2026-11-28,lan,5120,5,rto_gesamt,102.793,s,ja,VM-Start bis Abgleich
+T1-B-hard,5,2026-11-28,lan,5120,5,rpo_verloren,0,objekte,ja,
+T1-B-hard,5,2026-11-28,lan,5120,5,hash_fehler,0,objekte,ja,3595 geprüft
+T1-B-hard,5,2026-11-28,lan,5120,5,souveraenitaet_verstoesse,0,objekte,ja,von 395 (metadata_manifests); davon per Failover geschrieben: 0
+T1-B-hard,5,2026-11-28,lan,5120,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-B-hard,5,2026-11-28,lan,5120,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

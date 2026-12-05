@@ -1,0 +1,311 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T3,20,2026-11-26,lan,10,1,upload_dauer,0.452,s,ja,
+T3,20,2026-11-26,lan,10,1,replikationslatenz,16.795,s,ja,Poll-Intervall 100 ms
+T3,20,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,20,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,4,2026-11-26,lan,100,1,upload_dauer,2.024,s,ja,
+T3,4,2026-11-26,lan,100,1,replikationslatenz,14.627,s,ja,Poll-Intervall 100 ms
+T3,4,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,4,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,24,2026-11-26,lan,1,1,upload_dauer,0.091,s,ja,
+T3,24,2026-11-26,lan,1,1,replikationslatenz,14.079,s,ja,Poll-Intervall 100 ms
+T3,24,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,24,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,21,2026-11-26,lan,10,1,upload_dauer,0.414,s,ja,
+T3,21,2026-11-26,lan,10,1,replikationslatenz,15.193,s,ja,Poll-Intervall 100 ms
+T3,21,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,21,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,1,2026-11-26,lan,10,1,upload_dauer,0.429,s,ja,
+T3,1,2026-11-26,lan,10,1,replikationslatenz,15.570,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,26,2026-11-26,lan,10,1,upload_dauer,0.472,s,ja,
+T3,26,2026-11-26,lan,10,1,replikationslatenz,15.515,s,ja,Poll-Intervall 100 ms
+T3,26,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,26,2026-11-26,lan,10,1,behind_shards_max,2,shards,ja,
+T3,9,2026-11-26,lan,1,1,upload_dauer,0.088,s,ja,
+T3,9,2026-11-26,lan,1,1,replikationslatenz,15.092,s,ja,Poll-Intervall 100 ms
+T3,9,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,9,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,17,2026-11-26,lan,10,1,upload_dauer,0.423,s,ja,
+T3,17,2026-11-26,lan,10,1,replikationslatenz,17.315,s,ja,Poll-Intervall 100 ms
+T3,17,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,17,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,28,2026-11-26,lan,10,1,upload_dauer,0.451,s,ja,
+T3,28,2026-11-26,lan,10,1,replikationslatenz,13.932,s,ja,Poll-Intervall 100 ms
+T3,28,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,28,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,10,2026-11-26,lan,10,1,upload_dauer,0.411,s,ja,
+T3,10,2026-11-26,lan,10,1,replikationslatenz,15.631,s,ja,Poll-Intervall 100 ms
+T3,10,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,10,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,16,2026-11-26,lan,1,1,upload_dauer,0.093,s,ja,
+T3,16,2026-11-26,lan,1,1,replikationslatenz,15.827,s,ja,Poll-Intervall 100 ms
+T3,16,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,16,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,3,2026-11-26,lan,1024,1,upload_dauer,16.659,s,ja,
+T3,3,2026-11-26,lan,1024,1,replikationslatenz,22.073,s,ja,Poll-Intervall 100 ms
+T3,3,2026-11-26,lan,1024,1,hash_ok,1,bool,ja,
+T3,3,2026-11-26,lan,1024,1,behind_shards_max,1,shards,ja,
+T3,30,2026-11-26,lan,10,1,upload_dauer,0.450,s,ja,
+T3,30,2026-11-26,lan,10,1,replikationslatenz,14.014,s,ja,Poll-Intervall 100 ms
+T3,30,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,30,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,9,2026-11-26,lan,10,1,upload_dauer,0.417,s,ja,
+T3,9,2026-11-26,lan,10,1,replikationslatenz,14.230,s,ja,Poll-Intervall 100 ms
+T3,9,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,9,2026-11-26,lan,10,1,behind_shards_max,2,shards,ja,
+T3,13,2026-11-26,lan,10,1,upload_dauer,0.407,s,ja,
+T3,13,2026-11-26,lan,10,1,replikationslatenz,15.477,s,ja,Poll-Intervall 100 ms
+T3,13,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,13,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,3,2026-11-26,lan,100,1,upload_dauer,1.875,s,ja,
+T3,3,2026-11-26,lan,100,1,replikationslatenz,14.328,s,ja,Poll-Intervall 100 ms
+T3,3,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,3,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,26,2026-11-26,lan,1,1,upload_dauer,0.082,s,ja,
+T3,26,2026-11-26,lan,1,1,replikationslatenz,15.503,s,ja,Poll-Intervall 100 ms
+T3,26,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,26,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,27,2026-11-26,lan,10,1,upload_dauer,0.403,s,ja,
+T3,27,2026-11-26,lan,10,1,replikationslatenz,15.076,s,ja,Poll-Intervall 100 ms
+T3,27,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,27,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3-neg,2,2026-11-26,lan,1,1,upload_dauer,0.081,s,ja,
+T3-neg,2,2026-11-26,lan,1,1,nicht_repliziert,1,bool,ja,nicht in Zone B nach 120 s; in Zone A: True
+T3,2,2026-11-26,lan,1,1,upload_dauer,0.077,s,ja,
+T3,2,2026-11-26,lan,1,1,replikationslatenz,13.058,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,1,2026-11-26,lan,1024,1,upload_dauer,16.951,s,ja,
+T3,1,2026-11-26,lan,1024,1,replikationslatenz,20.022,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,lan,1024,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,lan,1024,1,behind_shards_max,1,shards,ja,
+T3,24,2026-11-26,lan,10,1,upload_dauer,0.414,s,ja,
+T3,24,2026-11-26,lan,10,1,replikationslatenz,19.300,s,ja,Poll-Intervall 100 ms
+T3,24,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,24,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,19,2026-11-26,lan,1,1,upload_dauer,0.087,s,ja,
+T3,19,2026-11-26,lan,1,1,replikationslatenz,15.715,s,ja,Poll-Intervall 100 ms
+T3,19,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,19,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,8,2026-11-26,lan,100,1,upload_dauer,1.868,s,ja,
+T3,8,2026-11-26,lan,100,1,replikationslatenz,14.471,s,ja,Poll-Intervall 100 ms
+T3,8,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,8,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,20,2026-11-26,lan,1,1,upload_dauer,0.083,s,ja,
+T3,20,2026-11-26,lan,1,1,replikationslatenz,15.842,s,ja,Poll-Intervall 100 ms
+T3,20,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,20,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,21,2026-11-26,lan,1,1,upload_dauer,0.088,s,ja,
+T3,21,2026-11-26,lan,1,1,replikationslatenz,14.351,s,ja,Poll-Intervall 100 ms
+T3,21,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,21,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,14,2026-11-26,lan,10,1,upload_dauer,0.419,s,ja,
+T3,14,2026-11-26,lan,10,1,replikationslatenz,14.975,s,ja,Poll-Intervall 100 ms
+T3,14,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,14,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,18,2026-11-26,lan,10,1,upload_dauer,0.425,s,ja,
+T3,18,2026-11-26,lan,10,1,replikationslatenz,15.306,s,ja,Poll-Intervall 100 ms
+T3,18,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,18,2026-11-26,lan,10,1,behind_shards_max,2,shards,ja,
+T3,4,2026-11-26,lan,10,1,upload_dauer,0.415,s,ja,
+T3,4,2026-11-26,lan,10,1,replikationslatenz,17.408,s,ja,Poll-Intervall 100 ms
+T3,4,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,4,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,2,2026-11-26,lan,100,1,upload_dauer,3.135,s,ja,
+T3,2,2026-11-26,lan,100,1,replikationslatenz,15.779,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,3,2026-11-26,lan,10,1,upload_dauer,0.437,s,ja,
+T3,3,2026-11-26,lan,10,1,replikationslatenz,9.321,s,ja,Poll-Intervall 100 ms
+T3,3,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,3,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,8,2026-11-26,lan,1,1,upload_dauer,0.084,s,ja,
+T3,8,2026-11-26,lan,1,1,replikationslatenz,15.959,s,ja,Poll-Intervall 100 ms
+T3,8,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,8,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,6,2026-11-26,lan,100,1,upload_dauer,1.870,s,ja,
+T3,6,2026-11-26,lan,100,1,replikationslatenz,10.922,s,ja,Poll-Intervall 100 ms
+T3,6,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,6,2026-11-26,lan,100,1,behind_shards_max,0,shards,ja,
+T3,3,2026-11-26,lan,1,1,upload_dauer,0.109,s,ja,
+T3,3,2026-11-26,lan,1,1,replikationslatenz,14.138,s,ja,Poll-Intervall 100 ms
+T3,3,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,3,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,17,2026-11-26,lan,1,1,upload_dauer,0.087,s,ja,
+T3,17,2026-11-26,lan,1,1,replikationslatenz,15.431,s,ja,Poll-Intervall 100 ms
+T3,17,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,17,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,7,2026-11-26,lan,10,1,upload_dauer,0.412,s,ja,
+T3,7,2026-11-26,lan,10,1,replikationslatenz,17.139,s,ja,Poll-Intervall 100 ms
+T3,7,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,7,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,23,2026-11-26,lan,1,1,upload_dauer,0.087,s,ja,
+T3,23,2026-11-26,lan,1,1,replikationslatenz,13.762,s,ja,Poll-Intervall 100 ms
+T3,23,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,23,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,11,2026-11-26,lan,10,1,upload_dauer,0.418,s,ja,
+T3,11,2026-11-26,lan,10,1,replikationslatenz,16.826,s,ja,Poll-Intervall 100 ms
+T3,11,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,11,2026-11-26,lan,10,1,behind_shards_max,2,shards,ja,
+T3,25,2026-11-26,lan,1,1,upload_dauer,0.082,s,ja,
+T3,25,2026-11-26,lan,1,1,replikationslatenz,15.352,s,ja,Poll-Intervall 100 ms
+T3,25,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,25,2026-11-26,lan,1,1,behind_shards_max,2,shards,ja,
+T3,6,2026-11-26,lan,1,1,upload_dauer,0.096,s,ja,
+T3,6,2026-11-26,lan,1,1,replikationslatenz,16.529,s,ja,Poll-Intervall 100 ms
+T3,6,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,6,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,7,2026-11-26,lan,1,1,upload_dauer,0.110,s,ja,
+T3,7,2026-11-26,lan,1,1,replikationslatenz,15.764,s,ja,Poll-Intervall 100 ms
+T3,7,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,7,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,1,2026-11-26,lan,100,1,upload_dauer,1.896,s,ja,
+T3,1,2026-11-26,lan,100,1,replikationslatenz,13.879,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,4,2026-11-26,lan,1024,1,upload_dauer,16.231,s,ja,
+T3,4,2026-11-26,lan,1024,1,replikationslatenz,22.662,s,ja,Poll-Intervall 100 ms
+T3,4,2026-11-26,lan,1024,1,hash_ok,1,bool,ja,
+T3,4,2026-11-26,lan,1024,1,behind_shards_max,1,shards,ja,
+T3,10,2026-11-26,lan,1,1,upload_dauer,0.087,s,ja,
+T3,10,2026-11-26,lan,1,1,replikationslatenz,16.687,s,ja,Poll-Intervall 100 ms
+T3,10,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,10,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,23,2026-11-26,lan,10,1,upload_dauer,0.438,s,ja,
+T3,23,2026-11-26,lan,10,1,replikationslatenz,12.887,s,ja,Poll-Intervall 100 ms
+T3,23,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,23,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,22,2026-11-26,lan,1,1,upload_dauer,0.623,s,ja,
+T3,22,2026-11-26,lan,1,1,replikationslatenz,11.474,s,ja,Poll-Intervall 100 ms
+T3,22,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,22,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,7,2026-11-26,lan,100,1,upload_dauer,2.088,s,ja,
+T3,7,2026-11-26,lan,100,1,replikationslatenz,17.694,s,ja,Poll-Intervall 100 ms
+T3,7,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,7,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,29,2026-11-26,lan,10,1,upload_dauer,0.507,s,ja,
+T3,29,2026-11-26,lan,10,1,replikationslatenz,18.274,s,ja,Poll-Intervall 100 ms
+T3,29,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,29,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,11,2026-11-26,lan,1,1,upload_dauer,0.102,s,ja,
+T3,11,2026-11-26,lan,1,1,replikationslatenz,15.059,s,ja,Poll-Intervall 100 ms
+T3,11,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,11,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,19,2026-11-26,lan,10,1,upload_dauer,0.449,s,ja,
+T3,19,2026-11-26,lan,10,1,replikationslatenz,14.462,s,ja,Poll-Intervall 100 ms
+T3,19,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,19,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,1,2026-11-26,lan,1,1,upload_dauer,0.095,s,ja,
+T3,1,2026-11-26,lan,1,1,replikationslatenz,15.430,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,22,2026-11-26,lan,10,1,upload_dauer,0.443,s,ja,
+T3,22,2026-11-26,lan,10,1,replikationslatenz,17.867,s,ja,Poll-Intervall 100 ms
+T3,22,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,22,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,5,2026-11-26,lan,1024,1,upload_dauer,17.532,s,ja,
+T3,5,2026-11-26,lan,1024,1,replikationslatenz,24.529,s,ja,Poll-Intervall 100 ms
+T3,5,2026-11-26,lan,1024,1,hash_ok,1,bool,ja,
+T3,5,2026-11-26,lan,1024,1,behind_shards_max,1,shards,ja,
+T3,8,2026-11-26,lan,10,1,upload_dauer,0.425,s,ja,
+T3,8,2026-11-26,lan,10,1,replikationslatenz,33.725,s,ja,Poll-Intervall 100 ms
+T3,8,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,8,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3-neg,1,2026-11-26,lan,1,1,upload_dauer,0.112,s,ja,
+T3-neg,1,2026-11-26,lan,1,1,nicht_repliziert,1,bool,ja,nicht in Zone B nach 120 s; in Zone A: True
+T3-neg,5,2026-11-26,lan,1,1,upload_dauer,0.080,s,ja,
+T3-neg,5,2026-11-26,lan,1,1,nicht_repliziert,1,bool,ja,nicht in Zone B nach 120 s; in Zone A: True
+T3,27,2026-11-26,lan,1,1,upload_dauer,0.094,s,ja,
+T3,27,2026-11-26,lan,1,1,replikationslatenz,4.763,s,ja,Poll-Intervall 100 ms
+T3,27,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,27,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,5,2026-11-26,lan,10,1,upload_dauer,0.487,s,ja,
+T3,5,2026-11-26,lan,10,1,replikationslatenz,15.270,s,ja,Poll-Intervall 100 ms
+T3,5,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,5,2026-11-26,lan,10,1,behind_shards_max,2,shards,ja,
+T3,15,2026-11-26,lan,10,1,upload_dauer,0.799,s,ja,
+T3,15,2026-11-26,lan,10,1,replikationslatenz,16.193,s,ja,Poll-Intervall 100 ms
+T3,15,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,15,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,12,2026-11-26,lan,10,1,upload_dauer,0.441,s,ja,
+T3,12,2026-11-26,lan,10,1,replikationslatenz,16.614,s,ja,Poll-Intervall 100 ms
+T3,12,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,12,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,16,2026-11-26,lan,10,1,upload_dauer,0.429,s,ja,
+T3,16,2026-11-26,lan,10,1,replikationslatenz,14.694,s,ja,Poll-Intervall 100 ms
+T3,16,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,16,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,13,2026-11-26,lan,1,1,upload_dauer,0.173,s,ja,
+T3,13,2026-11-26,lan,1,1,replikationslatenz,15.019,s,ja,Poll-Intervall 100 ms
+T3,13,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,13,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3-neg,3,2026-11-26,lan,1,1,upload_dauer,0.090,s,ja,
+T3-neg,3,2026-11-26,lan,1,1,nicht_repliziert,1,bool,ja,nicht in Zone B nach 120 s; in Zone A: True
+T3,9,2026-11-26,lan,100,1,upload_dauer,2.273,s,ja,
+T3,9,2026-11-26,lan,100,1,replikationslatenz,10.391,s,ja,Poll-Intervall 100 ms
+T3,9,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,9,2026-11-26,lan,100,1,behind_shards_max,0,shards,ja,
+T3,5,2026-11-26,lan,100,1,upload_dauer,2.082,s,ja,
+T3,5,2026-11-26,lan,100,1,replikationslatenz,12.249,s,ja,Poll-Intervall 100 ms
+T3,5,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,5,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,30,2026-11-26,lan,1,1,upload_dauer,0.106,s,ja,
+T3,30,2026-11-26,lan,1,1,replikationslatenz,13.545,s,ja,Poll-Intervall 100 ms
+T3,30,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,30,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,28,2026-11-26,lan,1,1,upload_dauer,0.086,s,ja,
+T3,28,2026-11-26,lan,1,1,replikationslatenz,15.728,s,ja,Poll-Intervall 100 ms
+T3,28,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,28,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,2,2026-11-26,lan,1024,1,upload_dauer,16.882,s,ja,
+T3,2,2026-11-26,lan,1024,1,replikationslatenz,22.641,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,lan,1024,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,lan,1024,1,behind_shards_max,1,shards,ja,
+T3-neg,4,2026-11-26,lan,1,1,upload_dauer,0.121,s,ja,
+T3-neg,4,2026-11-26,lan,1,1,nicht_repliziert,1,bool,ja,nicht in Zone B nach 120 s; in Zone A: True
+T3,5,2026-11-26,lan,1,1,upload_dauer,0.099,s,ja,
+T3,5,2026-11-26,lan,1,1,replikationslatenz,13.436,s,ja,Poll-Intervall 100 ms
+T3,5,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,5,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,25,2026-11-26,lan,10,1,upload_dauer,0.430,s,ja,
+T3,25,2026-11-26,lan,10,1,replikationslatenz,17.439,s,ja,Poll-Intervall 100 ms
+T3,25,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,25,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,12,2026-11-26,lan,1,1,upload_dauer,0.102,s,ja,
+T3,12,2026-11-26,lan,1,1,replikationslatenz,14.900,s,ja,Poll-Intervall 100 ms
+T3,12,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,12,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,10,2026-11-26,lan,100,1,upload_dauer,1.977,s,ja,
+T3,10,2026-11-26,lan,100,1,replikationslatenz,13.646,s,ja,Poll-Intervall 100 ms
+T3,10,2026-11-26,lan,100,1,hash_ok,1,bool,ja,
+T3,10,2026-11-26,lan,100,1,behind_shards_max,1,shards,ja,
+T3,14,2026-11-26,lan,1,1,upload_dauer,0.105,s,ja,
+T3,14,2026-11-26,lan,1,1,replikationslatenz,14.185,s,ja,Poll-Intervall 100 ms
+T3,14,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,14,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,18,2026-11-26,lan,1,1,upload_dauer,0.094,s,ja,
+T3,18,2026-11-26,lan,1,1,replikationslatenz,16.280,s,ja,Poll-Intervall 100 ms
+T3,18,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,18,2026-11-26,lan,1,1,behind_shards_max,2,shards,ja,
+T3,29,2026-11-26,lan,1,1,upload_dauer,0.090,s,ja,
+T3,29,2026-11-26,lan,1,1,replikationslatenz,15.226,s,ja,Poll-Intervall 100 ms
+T3,29,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,29,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,2,2026-11-26,lan,10,1,upload_dauer,0.446,s,ja,
+T3,2,2026-11-26,lan,10,1,replikationslatenz,16.720,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,6,2026-11-26,lan,10,1,upload_dauer,0.427,s,ja,
+T3,6,2026-11-26,lan,10,1,replikationslatenz,15.447,s,ja,Poll-Intervall 100 ms
+T3,6,2026-11-26,lan,10,1,hash_ok,1,bool,ja,
+T3,6,2026-11-26,lan,10,1,behind_shards_max,1,shards,ja,
+T3,4,2026-11-26,lan,1,1,upload_dauer,0.114,s,ja,
+T3,4,2026-11-26,lan,1,1,replikationslatenz,14.690,s,ja,Poll-Intervall 100 ms
+T3,4,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,4,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,
+T3,15,2026-11-26,lan,1,1,upload_dauer,0.105,s,ja,
+T3,15,2026-11-26,lan,1,1,replikationslatenz,16.161,s,ja,Poll-Intervall 100 ms
+T3,15,2026-11-26,lan,1,1,hash_ok,1,bool,ja,
+T3,15,2026-11-26,lan,1,1,behind_shards_max,1,shards,ja,

@@ -1,0 +1,26 @@
+% erzeugt von t3_plot.py
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Profil & Größe & $n$ & Upload & \multicolumn{2}{c}{Replikation} \\
+ & [MB] & & [Mbit/s] & Median [Mbit/s] & Min--Max [Mbit/s] \\
+\midrule
+LAN & 1 & 30 & -- & -- & -- \\
+ & 10 & 30 & 196 & -- & -- \\
+ & 100 & 10 & 419 & -- & -- \\
+ & 1024 & 5 & 509 & -- & -- \\
+\midrule
+WAN & 1 & 30 & -- & -- & -- \\
+ & 10 & 30 & 190 & -- & -- \\
+ & 100 & 10 & 405 & -- & -- \\
+ & 1024 & 5 & 508 & 130 & 95--130 \\
+\midrule
+Schlecht & 1 & 30 & -- & -- & -- \\
+ & 10 & 4 & 185 & -- & 0{,}05--0{,}63 \\
+\bottomrule
+\end{tabular}
+\caption{T3 -- Effektiver Durchsatz. Upload: Größe/Uploaddauer (ab 10\,MB). Replikation: Größe/(Latenz $-$ Sockel) mit Sockel = 15{,}2\,s (Median LAN, kleinste Größe), nur angegeben, wenn die Median-Latenz mindestens das 3-Fache des Sockels beträgt; sonst dominiert die Sync-Wartezeit und ein Durchsatz ist nicht sinnvoll bestimmbar. Median erst ab $n \geq 5$. 1\,MB = $2^{20}$\,Byte, 1\,Mbit = $10^6$\,Bit.}
+\label{tab:t3-durchsatz}
+\end{table}

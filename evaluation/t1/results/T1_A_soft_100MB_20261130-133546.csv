@@ -1,0 +1,31 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-A-soft,1,2026-11-30,lan,100,5,bucket_anlegen_grundlast,1,bool,ja,"Zone B, 0.118 s angelegt trotz Antwort 500: Internal Server Error"
+T1-A-soft,1,2026-11-30,lan,100,5,rpo_fenster_objekte,61,objekte,ja,von 272 vor dem Ausfall bestätigten in Zone A
+T1-A-soft,1,2026-11-30,lan,100,5,rpo_fenster_mb,6.1,MB,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,bulk_fehler,0,objekte,ja,von 1; 
+T1-A-soft,1,2026-11-30,lan,100,5,bucket_anlegen_ausfall,0,bool,ja,"Zone B, 33.129 s UnknownError: None"
+T1-A-soft,1,2026-11-30,lan,100,5,uploads_nicht_gesendet,38,anfragen,ja,beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+T1-A-soft,1,2026-11-30,lan,100,5,fehlerrate_grundlast,0.0,%,ja,n=302
+T1-A-soft,1,2026-11-30,lan,100,5,fehlerrate_ausfall,0.0,%,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,lese_fehlerrate_ausfall,8.0,%,ja,n=25
+T1-A-soft,1,2026-11-30,lan,100,5,failover_anteil,98.38,%,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,upload_dauer_median_grundlast,0.054,s,ja,n=302
+T1-A-soft,1,2026-11-30,lan,100,5,upload_dauer_median_ausfall,6.256,s,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,upload_dauer_p95_ausfall,10.741,s,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,upload_wartezeit_p95_ausfall,11.74,s,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,upload_wartezeit_max_ausfall,12.91,s,ja,n=618
+T1-A-soft,1,2026-11-30,lan,100,5,erste_schreibung_nach_ausfall,0.135,s,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,schreib_unterbrechung,5.284,s,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,ausfall_dauer,129.091,s,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,daten_ausfall_mb,155.6,MB,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,boot_dauer,47.756,s,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,rto_objekte,45.917,s,ja,829 Objekte
+T1-A-soft,1,2026-11-30,lan,100,5,rto_sync,62.116,s,ja,Abfrage alle 5 s + cephadm shell
+T1-A-soft,1,2026-11-30,lan,100,5,rto_gesamt,109.872,s,ja,VM-Start bis Abgleich
+T1-A-soft,1,2026-11-30,lan,100,5,rpo_verloren,0,objekte,ja,
+T1-A-soft,1,2026-11-30,lan,100,5,hash_fehler,0,objekte,ja,829 geprüft
+T1-A-soft,1,2026-11-30,lan,100,5,hash_lesefehler,0,objekte,ja,nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+T1-A-soft,1,2026-11-30,lan,100,5,souveraenitaet_verstoesse,61,objekte,ja,von 92 (metadata_manifests); davon per Failover geschrieben: 61
+T1-A-soft,1,2026-11-30,lan,100,5,bucket_nach_rueckkehr,0,bool,ja,in keiner Zone vorhanden
+T1-A-soft,1,2026-11-30,lan,100,5,sync_fehler_a,0,eintraege,ja,Liste gesamt +0; 
+T1-A-soft,1,2026-11-30,lan,100,5,sync_fehler_b,0,eintraege,ja,Liste gesamt +0; 

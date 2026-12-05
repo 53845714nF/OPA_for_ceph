@@ -1,0 +1,350 @@
+{
+  "test_id": "T2",
+  "seed": 4125051236,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "decision_service_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "proxmox_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "interface": "ens18",
+        "master": true,
+        "ssh_target": "root@ceph1",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "interface": "ens18",
+        "master": false,
+        "ssh_target": "root@ceph2",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "arguments": {
+    "summarize": null,
+    "runs": 1,
+    "profile": "lan",
+    "seed": null,
+    "yes": false,
+    "testbed": null,
+    "output_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t2/results",
+    "log_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t2/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used_percent": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "partition_seconds": 120.0,
+    "baseline_seconds": 30,
+    "conflicts": 4,
+    "conflict_gap": 2.0,
+    "conflict_mb": 0.1,
+    "rate": 2,
+    "load_mb": 0.1,
+    "load_workers": 16,
+    "negative_every": 10,
+    "category": "raw_primary",
+    "negative_category": "metadata_manifests",
+    "author_a": "T2-Messskript",
+    "author_b": "Ali",
+    "upload_timeout": 900,
+    "connect_timeout": 120,
+    "convergence_timeout": 3600,
+    "convergence_interval": 5,
+    "conflict_timeout": 900,
+    "verify": "all"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261128-131349_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-28T13:14:33",
+          "raw_used_percent": 18.0,
+          "raw_used_gib": 5.76,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-28T13:14:37",
+          "raw_used_percent": 16.31,
+          "raw_used_gib": 5.22,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "partitioned_at": 32.794,
+        "healed_at": 153.2,
+        "objects_at": 242.045,
+        "synced_at": 265.338
+      },
+      "conflicts": [
+        {
+          "key": "t2_20261128-131349_01_conflict_00001.bin",
+          "order": [
+            "A",
+            "B"
+          ],
+          "written": {
+            "A": "ec99942f9261174c943c639458139412cfc35c80178d63ad532f1ad703028b14",
+            "B": "1611276df0e4499d39083d3694c3f708037527c087e9f1099429caaea81f324d"
+          },
+          "latest": {
+            "A": "1611276df0e4499d39083d3694c3f708037527c087e9f1099429caaea81f324d",
+            "B": "1611276df0e4499d39083d3694c3f708037527c087e9f1099429caaea81f324d"
+          },
+          "winner": "B",
+          "versions": {
+            "A": [
+              {
+                "version_id": "dV0dS2MRLg2.XEkd87lTf-5YXQ0LB5X",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:15:41.062000+00:00",
+                "size": 104857,
+                "sha256": "1611276df0e4499d39083d3694c3f708037527c087e9f1099429caaea81f324d"
+              },
+              {
+                "version_id": "ti6BJu7l.pV-YHYbEOVe8-eIrHyKJGi",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:15:38.992000+00:00",
+                "size": 104857,
+                "sha256": "ec99942f9261174c943c639458139412cfc35c80178d63ad532f1ad703028b14"
+              }
+            ],
+            "B": [
+              {
+                "version_id": "dV0dS2MRLg2.XEkd87lTf-5YXQ0LB5X",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:15:41.062000+00:00",
+                "size": 104857,
+                "sha256": "1611276df0e4499d39083d3694c3f708037527c087e9f1099429caaea81f324d"
+              },
+              {
+                "version_id": "ti6BJu7l.pV-YHYbEOVe8-eIrHyKJGi",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:15:38.992000+00:00",
+                "size": 104857,
+                "sha256": "ec99942f9261174c943c639458139412cfc35c80178d63ad532f1ad703028b14"
+              }
+            ]
+          }
+        },
+        {
+          "key": "t2_20261128-131349_01_conflict_00002.bin",
+          "order": [
+            "B",
+            "A"
+          ],
+          "written": {
+            "B": "ab3f5e321b4ed794559a22ff69de799cb03d23d29ccaf2889a188aa832ddc5a6",
+            "A": "497f6e24c9b5744635ee2680aff9fc86ada9cc62f54e38e7419d2f69d56ca0f5"
+          },
+          "latest": {
+            "A": "497f6e24c9b5744635ee2680aff9fc86ada9cc62f54e38e7419d2f69d56ca0f5",
+            "B": "497f6e24c9b5744635ee2680aff9fc86ada9cc62f54e38e7419d2f69d56ca0f5"
+          },
+          "winner": "A",
+          "versions": {
+            "A": [
+              {
+                "version_id": "HhS3nSqUrEh78I5Ut-1XjYj1IyLKCSc",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:05.929000+00:00",
+                "size": 104857,
+                "sha256": "497f6e24c9b5744635ee2680aff9fc86ada9cc62f54e38e7419d2f69d56ca0f5"
+              },
+              {
+                "version_id": "RwEhGv9ZDyyJNO6Tupi438DfEGBULBP",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:03.861000+00:00",
+                "size": 104857,
+                "sha256": "ab3f5e321b4ed794559a22ff69de799cb03d23d29ccaf2889a188aa832ddc5a6"
+              }
+            ],
+            "B": [
+              {
+                "version_id": "HhS3nSqUrEh78I5Ut-1XjYj1IyLKCSc",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:05.929000+00:00",
+                "size": 104857,
+                "sha256": "497f6e24c9b5744635ee2680aff9fc86ada9cc62f54e38e7419d2f69d56ca0f5"
+              },
+              {
+                "version_id": "RwEhGv9ZDyyJNO6Tupi438DfEGBULBP",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:03.861000+00:00",
+                "size": 104857,
+                "sha256": "ab3f5e321b4ed794559a22ff69de799cb03d23d29ccaf2889a188aa832ddc5a6"
+              }
+            ]
+          }
+        },
+        {
+          "key": "t2_20261128-131349_01_conflict_00003.bin",
+          "order": [
+            "A",
+            "B"
+          ],
+          "written": {
+            "A": "a483d7a0fd7d15e602c2717675c1f689d09045a752a1122f33449b4c0f4f0b2d",
+            "B": "03ad3841641c7876259232a8ec3d3c45868f4440a21d89cd46e090a4ac56bf04"
+          },
+          "latest": {
+            "A": "a483d7a0fd7d15e602c2717675c1f689d09045a752a1122f33449b4c0f4f0b2d",
+            "B": "a483d7a0fd7d15e602c2717675c1f689d09045a752a1122f33449b4c0f4f0b2d"
+          },
+          "winner": "A",
+          "versions": {
+            "A": [
+              {
+                "version_id": "zJvQhF2feGTU3DmatH15TDkr.dUCfJL",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:30.780000+00:00",
+                "size": 104857,
+                "sha256": "03ad3841641c7876259232a8ec3d3c45868f4440a21d89cd46e090a4ac56bf04"
+              },
+              {
+                "version_id": "tRcNWZBV2e9eA1xiLW2QHanO-DDY6Va",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:28.743000+00:00",
+                "size": 104857,
+                "sha256": "a483d7a0fd7d15e602c2717675c1f689d09045a752a1122f33449b4c0f4f0b2d"
+              }
+            ],
+            "B": [
+              {
+                "version_id": "zJvQhF2feGTU3DmatH15TDkr.dUCfJL",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:30.780000+00:00",
+                "size": 104857,
+                "sha256": "03ad3841641c7876259232a8ec3d3c45868f4440a21d89cd46e090a4ac56bf04"
+              },
+              {
+                "version_id": "tRcNWZBV2e9eA1xiLW2QHanO-DDY6Va",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:28.743000+00:00",
+                "size": 104857,
+                "sha256": "a483d7a0fd7d15e602c2717675c1f689d09045a752a1122f33449b4c0f4f0b2d"
+              }
+            ]
+          }
+        },
+        {
+          "key": "t2_20261128-131349_01_conflict_00004.bin",
+          "order": [
+            "B",
+            "A"
+          ],
+          "written": {
+            "B": "5efb1dce33cb1eb68d5b87eeaf279ef2801d62004c3a1c3cdb6cc1479cd0e881",
+            "A": "2210e39f77e5c11a8fd0d2d445047be7e9de9282c2052c0a9310556a398f7e13"
+          },
+          "latest": {
+            "A": "5efb1dce33cb1eb68d5b87eeaf279ef2801d62004c3a1c3cdb6cc1479cd0e881",
+            "B": "5efb1dce33cb1eb68d5b87eeaf279ef2801d62004c3a1c3cdb6cc1479cd0e881"
+          },
+          "winner": "B",
+          "versions": {
+            "A": [
+              {
+                "version_id": "XG1udGIUXA8.6o2rrK4z2w7LfcefH7f",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:55.654000+00:00",
+                "size": 104857,
+                "sha256": "2210e39f77e5c11a8fd0d2d445047be7e9de9282c2052c0a9310556a398f7e13"
+              },
+              {
+                "version_id": "Gqb1W8dSp1fU7.C5dC5Cy4Xb62-zbct",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:53.585000+00:00",
+                "size": 104857,
+                "sha256": "5efb1dce33cb1eb68d5b87eeaf279ef2801d62004c3a1c3cdb6cc1479cd0e881"
+              }
+            ],
+            "B": [
+              {
+                "version_id": "XG1udGIUXA8.6o2rrK4z2w7LfcefH7f",
+                "is_latest": false,
+                "last_modified": "2026-11-28T12:16:55.654000+00:00",
+                "size": 104857,
+                "sha256": "2210e39f77e5c11a8fd0d2d445047be7e9de9282c2052c0a9310556a398f7e13"
+              },
+              {
+                "version_id": "Gqb1W8dSp1fU7.C5dC5Cy4Xb62-zbct",
+                "is_latest": true,
+                "last_modified": "2026-11-28T12:16:53.585000+00:00",
+                "size": 104857,
+                "sha256": "5efb1dce33cb1eb68d5b87eeaf279ef2801d62004c3a1c3cdb6cc1479cd0e881"
+              }
+            ]
+          }
+        }
+      ],
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-28T13:19:10",
+          "raw_used_percent": 18.27,
+          "raw_used_gib": 5.85,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-28T13:19:13",
+          "raw_used_percent": 16.59,
+          "raw_used_gib": 5.31,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    }
+  ]
+}

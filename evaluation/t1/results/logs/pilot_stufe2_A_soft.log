@@ -1,0 +1,106 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/.venv, got /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/../t1/.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/.venv, got /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/../t1/.venv
+[13:35:46] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[13:35:46] T1: 1 Lauf/Läufe, Seed 2779515901; Ergebnisse: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/T1_A_soft_100MB_20261130-133546.csv
+[13:35:46] ===== Lauf 1/1 =====
+[13:35:46] Räume Testobjekte auf (Präfix t1_) ...
+[13:40:33]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[13:40:33]   |   Rohbelegung vorher: 16.8 % (5.4 GiB belegt)
+[13:40:33]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[13:40:33]   |   GC-Warteschlange: 40 Einträge
+[13:40:33]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[13:40:33]   |   GC-Warteschlange danach: 0 Einträge
+[13:40:33]   |   Rohbelegung nachher: 16.8 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[13:40:33]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[13:40:33]   | 
+[13:40:33]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[13:40:33]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[13:40:33]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[13:40:33] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[13:40:45] Zone A (before): 3.8 % belegt (1.2/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[13:40:49] Zone B (before): 1.6 % belegt (0.5/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[13:40:53] Aufwärm-Upload raw_primary: HTTP 200
+[13:40:53] Aufwärm-Upload metadata_manifests: HTTP 200
+[13:40:53] Grundlast 5/s für 60 s ...
+[13:41:53] AUSFALL Zone A (soft) ...
+[13:42:04]   Zone A nicht mehr erreichbar nach 11.3 s
+[13:42:05] Schreibe 100 MB als 1 Objekt(e) während des Ausfalls ...
+[13:42:18]   warte noch 106 s (Mindestdauer des Ausfalls) ...
+[13:44:14] Starte Zone A wieder ...
+[13:45:01]   RGW Zone A antwortet nach 47.8 s, warte auf Abgleich ...
+[13:45:06]   fehlend A/B: 513/20, Sync (ok/behind): 7/3
+[13:45:14]   fehlend A/B: 0/19, Sync (ok/behind): 7/3
+[13:45:21]   fehlend A/B: 0/19, Sync (ok/behind): 7/3
+[13:45:28]   fehlend A/B: 0/19, Sync (ok/behind): ok/11
+[13:45:35]   fehlend A/B: 0/19, Sync (ok/behind): ok/11
+[13:45:42]   fehlend A/B: 0/19, Sync (ok/behind): ok/11
+[13:45:47]   alle 829 Objekte in allen Zonen nach 45.9 s
+[13:45:49]   fehlend A/B: 0/0, Sync (ok/behind): 3/ok
+[13:45:56]   fehlend A/B: 0/0, Sync (ok/behind): 3/ok
+[13:46:03] Prüfe SHA-256 von 829 Objekten in allen Zonen ...
+[13:46:14] Zone A (after): 1.8 % belegt (0.6/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[13:46:17] Zone B (after): 2.4 % belegt (0.8/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[13:46:17]   bucket_anlegen_grundlast         1 bool  Zone B, 0.118 s angelegt trotz Antwort 500: Internal Server Error
+[13:46:17]   rpo_fenster_objekte              61 objekte  von 272 vor dem Ausfall bestätigten in Zone A
+[13:46:17]   rpo_fenster_mb                   6.1 MB  
+[13:46:17]   bulk_fehler                      0 objekte  von 1; 
+[13:46:17]   bucket_anlegen_ausfall           0 bool  Zone B, 33.129 s UnknownError: None
+[13:46:17]   uploads_nicht_gesendet           38 anfragen  beim Stopp der Last noch in der Warteschlange (alle Worker belegt)
+[13:46:17]   fehlerrate_grundlast             0.0 %  n=302
+[13:46:17]   fehlerrate_ausfall               0.0 %  n=618
+[13:46:17]   lese_fehlerrate_ausfall          8.0 %  n=25
+[13:46:17]   failover_anteil                  98.38 %  n=618
+[13:46:17]   upload_dauer_median_grundlast    0.054 s  n=302
+[13:46:17]   upload_dauer_median_ausfall      6.256 s  n=618
+[13:46:17]   upload_dauer_p95_ausfall         10.741 s  n=618
+[13:46:17]   upload_wartezeit_p95_ausfall     11.74 s  n=618
+[13:46:17]   upload_wartezeit_max_ausfall     12.91 s  n=618
+[13:46:17]   erste_schreibung_nach_ausfall    0.135 s  
+[13:46:17]   schreib_unterbrechung            5.284 s  
+[13:46:17]   ausfall_dauer                    129.091 s  
+[13:46:17]   daten_ausfall_mb                 155.6 MB  
+[13:46:17]   boot_dauer                       47.756 s  
+[13:46:17]   rto_objekte                      45.917 s  829 Objekte
+[13:46:17]   rto_sync                         62.116 s  Abfrage alle 5 s + cephadm shell
+[13:46:17]   rto_gesamt                       109.872 s  VM-Start bis Abgleich
+[13:46:17]   rpo_verloren                     0 objekte  
+[13:46:17]   hash_fehler                      0 objekte  829 geprüft
+[13:46:17]   hash_lesefehler                  0 objekte  nach 3 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen
+[13:46:17]   souveraenitaet_verstoesse        61 objekte  von 92 (metadata_manifests); davon per Failover geschrieben: 61
+[13:46:17]   bucket_nach_rueckkehr            0 bool  in keiner Zone vorhanden
+[13:46:17]   sync_fehler_a                    0 eintraege  Liste gesamt +0; 
+[13:46:17]   sync_fehler_b                    0 eintraege  Liste gesamt +0; 
+[13:46:17] Fertig: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t1/results/T1_A_soft_100MB_20261130-133546.csv
+Szenario           MB  Messgröße                          n    Median       p95       Min       Max
+T1-A-soft         100  ausfall_dauer                      1    129.09         -    129.09    129.09
+T1-A-soft         100  boot_dauer                         1     47.76         -     47.76     47.76
+T1-A-soft         100  bucket_anlegen_ausfall             1      0.00         -      0.00      0.00
+T1-A-soft         100  bucket_anlegen_grundlast           1      1.00         -      1.00      1.00
+T1-A-soft         100  bucket_nach_rueckkehr              1      0.00         -      0.00      0.00
+T1-A-soft         100  bulk_fehler                        1      0.00         -      0.00      0.00
+T1-A-soft         100  daten_ausfall_mb                   1    155.60         -    155.60    155.60
+T1-A-soft         100  erste_schreibung_nach_ausfall      1      0.14         -      0.14      0.14
+T1-A-soft         100  failover_anteil                    1     98.38         -     98.38     98.38
+T1-A-soft         100  fehlerrate_ausfall                 1      0.00         -      0.00      0.00
+T1-A-soft         100  fehlerrate_grundlast               1      0.00         -      0.00      0.00
+T1-A-soft         100  hash_fehler                        1      0.00         -      0.00      0.00
+T1-A-soft         100  hash_lesefehler                    1      0.00         -      0.00      0.00
+T1-A-soft         100  lese_fehlerrate_ausfall            1      8.00         -      8.00      8.00
+T1-A-soft         100  rpo_fenster_mb                     1      6.10         -      6.10      6.10
+T1-A-soft         100  rpo_fenster_objekte                1     61.00         -     61.00     61.00
+T1-A-soft         100  rpo_verloren                       1      0.00         -      0.00      0.00
+T1-A-soft         100  rto_gesamt                         1    109.87         -    109.87    109.87
+T1-A-soft         100  rto_objekte                        1     45.92         -     45.92     45.92
+T1-A-soft         100  rto_sync                           1     62.12         -     62.12     62.12
+T1-A-soft         100  schreib_unterbrechung              1      5.28         -      5.28      5.28
+T1-A-soft         100  souveraenitaet_verstoesse          1     61.00         -     61.00     61.00
+T1-A-soft         100  sync_fehler_a                      1      0.00         -      0.00      0.00
+T1-A-soft         100  sync_fehler_b                      1      0.00         -      0.00      0.00
+T1-A-soft         100  upload_dauer_median_ausfall        1      6.26         -      6.26      6.26
+T1-A-soft         100  upload_dauer_median_grundlast      1      0.05         -      0.05      0.05
+T1-A-soft         100  upload_dauer_p95_ausfall           1     10.74         -     10.74     10.74
+T1-A-soft         100  upload_wartezeit_max_ausfall       1     12.91         -     12.91     12.91
+T1-A-soft         100  upload_wartezeit_p95_ausfall       1     11.74         -     11.74     11.74
+T1-A-soft         100  uploads_nicht_gesendet             1     38.00         -     38.00     38.00
+
+Hinweis: p95 erst ab 20 Werten, darunter ist er praktisch das Maximum.

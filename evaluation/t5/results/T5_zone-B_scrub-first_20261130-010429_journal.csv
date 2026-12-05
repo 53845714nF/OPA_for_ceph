@@ -1,0 +1,6 @@
+run,sequence,kind,phase,category,author,bucket,key,size_mb,sha256,started_at,ended_at,duration,wall_clock_start,http_status,ok,uploaded_zone,failover,error
+1,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261130-010429_01_fixity_00001.bin,1,20f865f28c38a177f452d0a25ceecdce649c0b291d1826453e5e6c2d20d6eca9,0.011,0.097,0.086,2026-11-30T01:05:17.947,200,1,zone-a,0,
+2,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261130-010429_02_fixity_00001.bin,1,85d97a7bc7609aea3603ffe7490b7dc32ff9e92ce5f0820dc6ff9475e50ebd9b,0.008,0.093,0.085,2026-11-30T01:12:08.005,200,1,zone-a,0,
+3,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261130-010429_03_fixity_00001.bin,1,ead69b4d2bf2fe68bb26a92300f343f195f899041e24bd031110788b8e22f4b5,0.004,0.086,0.082,2026-11-30T01:19:36.226,200,1,zone-a,0,
+4,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261130-010429_04_fixity_00001.bin,1,a9214e1bd0f5753ec1c9cefa88b651123da75c98577f6b4efa1dd3bbc0f2ffcb,0.008,0.087,0.079,2026-11-30T01:26:38.476,200,1,zone-a,0,
+5,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261130-010429_05_fixity_00001.bin,1,794201830187207e85c99fd5ad9c6542eb92e08e7e0bbc3f88076c2ca21d1724,0.008,2.82,2.812,2026-11-30T01:33:48.231,200,1,zone-a,0,

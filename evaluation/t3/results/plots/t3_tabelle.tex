@@ -1,0 +1,26 @@
+% erzeugt von t3_plot.py aus: T3_lan_20261126-123018.csv, T3_schlecht_20261126-144759.csv, T3_wan_100ms_20261126-105518.csv
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+Profil & Größe & $n$ & Fehl & Median & p95 & Min & Max & Upload \\
+ & [MB] & & & [s] & [s] & [s] & [s] & [s] \\
+\midrule
+LAN & 1 & 30 & 0 & 15{,}2 & 16{,}4 & 4{,}8 & 16{,}7 & 0{,}1 \\
+ & 10 & 30 & 0 & 15{,}5 & 18{,}8 & 9{,}3 & 33{,}7 & 0{,}4 \\
+ & 100 & 10 & 0 & 14{,}1 & -- & 10{,}4 & 17{,}7 & 2{,}0 \\
+ & 1024 & 5 & 0 & 22{,}6 & -- & 20{,}0 & 24{,}5 & 16{,}9 \\
+\midrule
+WAN & 1 & 30 & 0 & 16{,}2 & 19{,}4 & 7{,}5 & 35{,}0 & 0{,}1 \\
+ & 10 & 30 & 0 & 16{,}4 & 20{,}5 & 9{,}9 & 24{,}3 & 0{,}4 \\
+ & 100 & 10 & 0 & 21{,}2 & -- & 18{,}7 & 46{,}0 & 2{,}1 \\
+ & 1024 & 5 & 0 & 81{,}3 & -- & 81{,}1 & 106 & 16{,}9 \\
+\midrule
+Schlecht & 1 & 30 & 0 & 23{,}3 & 42{,}7 & 15{,}1 & 45{,}5 & 0{,}1 \\
+ & 10 & 4 & 0 & 852 & -- & 148 & 1798 & 0{,}5 \\
+\bottomrule
+\end{tabular}
+\caption{T3 -- Replikationslatenz je Netzprofil und Dateigröße. p95 nur ab $n \geq 20$ angegeben. Upload: Median der Uploaddauer über den Decision Service. Negativkontrolle (nicht replizierte Klasse, nicht in Zone~B angekommen): LAN: 5/5; Schlecht: 5/5; WAN: 5/5.}
+\label{tab:t3-replikationslatenz}
+\end{table}

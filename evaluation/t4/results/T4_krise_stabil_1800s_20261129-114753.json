@@ -1,0 +1,531 @@
+{
+  "test_id": "T4",
+  "seed": 42,
+  "testbed": {
+    "source": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/testbed.toml",
+    "decision_service_url": "http://localhost:8000",
+    "primary_zone": "A",
+    "proxmox_ssh": "ssh -o BatchMode=yes root@pve2",
+    "zones": {
+      "A": {
+        "key": "A",
+        "name": "zone-a",
+        "host": "ceph1",
+        "ip": "192.168.178.166",
+        "rgw": "http://192.168.178.166:80",
+        "vmid": 10008,
+        "interface": "ens18",
+        "master": true,
+        "ssh_target": "root@ceph1",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph1 cephadm shell --"
+      },
+      "B": {
+        "key": "B",
+        "name": "zone-b",
+        "host": "ceph2",
+        "ip": "192.168.178.170",
+        "rgw": "http://192.168.178.170:80",
+        "vmid": 10009,
+        "interface": "ens18",
+        "master": false,
+        "ssh_target": "root@ceph2",
+        "ceph_command": "ssh -o BatchMode=yes root@ceph2 cephadm shell --"
+      }
+    }
+  },
+  "arguments": {
+    "summarize": null,
+    "runs": 1,
+    "profile": "krise",
+    "seed": 42,
+    "yes": true,
+    "testbed": null,
+    "output_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t4/results",
+    "log_directory": "/home/rar/Projekte/Studium/Master_Arbeit/evaluation/t4/results/logs",
+    "no_cleanup": false,
+    "sync_idle_timeout": 1800,
+    "max_raw_used_percent": 50,
+    "max_gc_entries": 0,
+    "gc_before": true,
+    "ignore_ceph_check": false,
+    "no_ceph_check": false,
+    "duration_seconds": 1800.0,
+    "on_seconds": 60,
+    "off_seconds": 0.0,
+    "jitter": 0.25,
+    "rate": 0.2,
+    "sizes": "0.1",
+    "load_workers": 16,
+    "negative_every": 10,
+    "category": "raw_primary",
+    "negative_category": "metadata_manifests",
+    "author": "T4-Messskript",
+    "upload_timeout": 900,
+    "connect_timeout": 120,
+    "convergence_timeout": 14400,
+    "convergence_interval": 10,
+    "phase_interval": 2,
+    "verify": "all"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "tag": "20261129-114753_01",
+      "ceph_before": [
+        {
+          "zone": "A",
+          "phase": "before",
+          "time": "2026-11-29T12:11:53",
+          "raw_used_percent": 19.52,
+          "raw_used_gib": 6.25,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ],
+          "problems": []
+        },
+        {
+          "zone": "B",
+          "phase": "before",
+          "time": "2026-11-29T12:11:57",
+          "raw_used_percent": 19.6,
+          "raw_used_gib": 6.27,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ],
+          "problems": []
+        }
+      ],
+      "timeline_seconds": {
+        "flapping_started_at": 15.338,
+        "flapping_ended_at": 1815.38,
+        "stable_at": 1815.432,
+        "objects_at": 1905.454,
+        "synced_at": 1980.875
+      },
+      "cycles": [],
+      "connected_phases": [
+        {
+          "number": 1,
+          "start_at": 15.339,
+          "after_disconnect": false,
+          "backlog_start_objects": 0,
+          "backlog_start_mb": 0,
+          "sync_start_s": null,
+          "cleared_s": null,
+          "seconds": 64.219,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 2,
+          "start_at": 79.557,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 14.191,
+          "cleared_s": 30.272,
+          "seconds": 45.779,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 3,
+          "start_at": 125.337,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 6.116,
+          "cleared_s": 18.197,
+          "seconds": 53.287,
+          "backlog_end_objects": 6,
+          "backlog_end_mb": 0.6
+        },
+        {
+          "number": 4,
+          "start_at": 178.624,
+          "after_disconnect": false,
+          "backlog_start_objects": 6,
+          "backlog_start_mb": 0.6,
+          "sync_start_s": 2.052,
+          "cleared_s": 32.201,
+          "seconds": 51.73,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 5,
+          "start_at": 230.354,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 4.065,
+          "cleared_s": 22.136,
+          "seconds": 67.139,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 6,
+          "start_at": 297.494,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 4.07,
+          "cleared_s": 36.22,
+          "seconds": 65.344,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 0.3
+        },
+        {
+          "number": 7,
+          "start_at": 362.838,
+          "after_disconnect": false,
+          "backlog_start_objects": 3,
+          "backlog_start_mb": 0.3,
+          "sync_start_s": 12.127,
+          "cleared_s": 18.157,
+          "seconds": 71.796,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 8,
+          "start_at": 434.634,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 4.049,
+          "cleared_s": 40.186,
+          "seconds": 47.639,
+          "backlog_end_objects": 6,
+          "backlog_end_mb": 0.6
+        },
+        {
+          "number": 9,
+          "start_at": 482.273,
+          "after_disconnect": false,
+          "backlog_start_objects": 6,
+          "backlog_start_mb": 0.6,
+          "sync_start_s": 6.125,
+          "cleared_s": 40.278,
+          "seconds": 57.696,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 10,
+          "start_at": 539.969,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 10.154,
+          "cleared_s": 42.317,
+          "seconds": 45.914,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 11,
+          "start_at": 585.883,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 4.047,
+          "cleared_s": 42.215,
+          "seconds": 51.588,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 12,
+          "start_at": 637.471,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 2.045,
+          "cleared_s": 26.176,
+          "seconds": 60.198,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 13,
+          "start_at": 697.67,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 6.121,
+          "cleared_s": null,
+          "seconds": 45.806,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 14,
+          "start_at": 743.476,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 14.21,
+          "cleared_s": null,
+          "seconds": 51.001,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 15,
+          "start_at": 794.476,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 2.055,
+          "cleared_s": 42.276,
+          "seconds": 64.543,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 16,
+          "start_at": 859.019,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 10.132,
+          "cleared_s": 30.222,
+          "seconds": 61.36,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 0.3
+        },
+        {
+          "number": 17,
+          "start_at": 920.38,
+          "after_disconnect": false,
+          "backlog_start_objects": 3,
+          "backlog_start_mb": 0.3,
+          "sync_start_s": 2.023,
+          "cleared_s": 38.162,
+          "seconds": 51.641,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 18,
+          "start_at": 972.02,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 6.118,
+          "cleared_s": 32.297,
+          "seconds": 62.722,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 19,
+          "start_at": 1034.743,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 4.059,
+          "cleared_s": 38.218,
+          "seconds": 69.298,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 20,
+          "start_at": 1104.041,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 6.09,
+          "cleared_s": 42.255,
+          "seconds": 45.224,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 21,
+          "start_at": 1149.265,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 8.128,
+          "cleared_s": 24.229,
+          "seconds": 69.218,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 22,
+          "start_at": 1218.483,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 4.095,
+          "cleared_s": 52.314,
+          "seconds": 65.965,
+          "backlog_end_objects": 7,
+          "backlog_end_mb": 0.7
+        },
+        {
+          "number": 23,
+          "start_at": 1284.448,
+          "after_disconnect": false,
+          "backlog_start_objects": 7,
+          "backlog_start_mb": 0.7,
+          "sync_start_s": 2.035,
+          "cleared_s": 28.203,
+          "seconds": 55.226,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 24,
+          "start_at": 1339.674,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 4.055,
+          "cleared_s": null,
+          "seconds": 49.703,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 25,
+          "start_at": 1389.377,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 4.083,
+          "cleared_s": 22.188,
+          "seconds": 73.765,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 26,
+          "start_at": 1463.142,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 2.055,
+          "cleared_s": 28.194,
+          "seconds": 55.136,
+          "backlog_end_objects": 4,
+          "backlog_end_mb": 0.4
+        },
+        {
+          "number": 27,
+          "start_at": 1518.279,
+          "after_disconnect": false,
+          "backlog_start_objects": 4,
+          "backlog_start_mb": 0.4,
+          "sync_start_s": 14.158,
+          "cleared_s": 22.198,
+          "seconds": 47.792,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 28,
+          "start_at": 1566.071,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 4.068,
+          "cleared_s": 34.209,
+          "seconds": 47.934,
+          "backlog_end_objects": 6,
+          "backlog_end_mb": 0.6
+        },
+        {
+          "number": 29,
+          "start_at": 1614.006,
+          "after_disconnect": false,
+          "backlog_start_objects": 6,
+          "backlog_start_mb": 0.6,
+          "sync_start_s": 4.107,
+          "cleared_s": 20.248,
+          "seconds": 70.44,
+          "backlog_end_objects": 6,
+          "backlog_end_mb": 0.6
+        },
+        {
+          "number": 30,
+          "start_at": 1684.446,
+          "after_disconnect": false,
+          "backlog_start_objects": 6,
+          "backlog_start_mb": 0.6,
+          "sync_start_s": 2.022,
+          "cleared_s": 32.213,
+          "seconds": 63.157,
+          "backlog_end_objects": 5,
+          "backlog_end_mb": 0.5
+        },
+        {
+          "number": 31,
+          "start_at": 1747.603,
+          "after_disconnect": false,
+          "backlog_start_objects": 5,
+          "backlog_start_mb": 0.5,
+          "sync_start_s": 4.08,
+          "cleared_s": 28.211,
+          "seconds": 67.777,
+          "backlog_end_objects": 3,
+          "backlog_end_mb": 0.3
+        }
+      ],
+      "netem": {
+        "name": "krise",
+        "arguments": "delay 500ms loss 10% rate 512kbit",
+        "verified": true,
+        "round_trip_ms": {
+          "A": 1003.529,
+          "B": 1006.844
+        }
+      },
+      "ceph_after": [
+        {
+          "zone": "A",
+          "phase": "after",
+          "time": "2026-11-29T12:45:05",
+          "raw_used_percent": 19.82,
+          "raw_used_gib": 6.34,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY",
+            "TOO_MANY_PGS"
+          ]
+        },
+        {
+          "zone": "B",
+          "phase": "after",
+          "time": "2026-11-29T12:45:08",
+          "raw_used_percent": 19.82,
+          "raw_used_gib": 6.34,
+          "raw_total_gib": 32.0,
+          "gc_entries": 0,
+          "gc_objects": 0,
+          "health": "HEALTH_WARN",
+          "health_checks": [
+            "POOL_NO_REDUNDANCY"
+          ]
+        }
+      ]
+    }
+  ]
+}

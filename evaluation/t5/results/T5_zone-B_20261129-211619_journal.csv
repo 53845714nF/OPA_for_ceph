@@ -1,0 +1,2 @@
+run,sequence,kind,phase,category,author,bucket,key,size_mb,sha256,started_at,ended_at,duration,wall_clock_start,http_status,ok,uploaded_zone,failover,error
+1,1,fixity,baseline,raw_primary,T5-Messskript,raw-primary,t5_20261129-211619_01_fixity_00001.bin,1,26b10951e8386cf318b134aa705403a60f0767ed7db055c458c6326a3b6f7e89,0.009,0.092,0.083,2026-11-29T21:17:07.170,200,1,zone-a,0,

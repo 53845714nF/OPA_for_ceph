@@ -1,0 +1,28 @@
+% erzeugt von t4_plot.py aus: T4_krise_60-120s_10800s_20261129-125536.csv, T4_krise_stabil_1800s_20261129-114753.csv, T4_lan_60-120s_10800s_20261129-002359.csv
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & LAN Flapping & Krise stabil & Krise Flapping \\
+Dauer der Störung [h] & 3{,}0 & 0{,}5 & 3{,}0 \\
+\midrule
+Zyklen (nachgewiesen) & 61 (61) & 0 (0) & 60 (31) \\
+Unterbrechung gesamt [min] & 118 & 0 & 116 \\
+Uploads bestätigt & 4861 & 325 & 196 \\
+Daten [MB] & 6804{,}1 & 32{,}5 & 59{,}2 \\
+Fehlerrate Upload [\%] & 0{,}0 & 0{,}0 & 0{,}0 \\
+Rückstand max. [Objekte] & 102 & 7 & 50 \\
+Rückstand bei Ende [Objekte] & 10 & 4 & 49 \\
+Sync-Anlauf Median [s] & 10{,}6 & 4{,}1 & 32{,}8 \\
+Phasen abgebaut & 24 von 61 & 27 von 31 & 0 von 60 \\
+Konvergenz Objekte [s] & 25{,}8 & 90{,}0 & -- \\
+Konvergenz Sync [s] & 51{,}8 & 165{,}4 & -- \\
+nicht repliziert / verloren & 0 / 0 & 0 / 0 & 37 / 0 \\
+Hash-Fehler / -Lesefehler & 0 / 0 & 0 / 0 & 0 / 11 \\
+Sync-Fehler A / B & 0 / 2 & 0 / 0 & 0 / 192 \\
+\bottomrule
+\end{tabular}
+\caption{T4 -- Intermittierende Verbindung zwischen Zone~A und Zone~B. Flapping: wiederholte Trennung (60\,s an, 120\,s aus, gestreut); Krisenleitung: netem \texttt{delay 500ms loss 10\% rate 512kbit}. Rückstand: bestätigt, aber noch nicht in Zone~B. Konvergenz ab Ende der Störung; „--“: nicht erreicht.}
+\label{tab:t4-kennzahlen}
+\end{table}

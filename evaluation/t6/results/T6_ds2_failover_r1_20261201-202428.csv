@@ -1,0 +1,12 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T6,1,2026-12-01,lan,1,5,latenz_median,0.093,s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,latenz_p95,0.107,s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,latenz_p99,0.692,s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,latenz_max,3.869,s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,fehlerrate,0,anteil,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,verworfene_iterationen,0,anzahl,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,anfragen,1201,anzahl,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,uploads_ok,1201,anzahl,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,dauer_stufe,240,s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,durchsatz_uploads,5.004,1/s,ja,ds2 Rate/s failover_rate5
+T6,1,2026-12-01,lan,1,5,durchsatz_mb,5.004,MB/s,ja,ds2 Rate/s failover_rate5

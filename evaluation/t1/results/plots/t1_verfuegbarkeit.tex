@@ -1,0 +1,17 @@
+% erzeugt von t1_plot.py aus: T1_B_hard_100MB_20261127-212349.csv, T1_B_hard_1024MB_20261127-220900.csv, T1_B_hard_5120MB_20261127-230703.csv, T1_B_hard_5120MB_20261128-122056.csv
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Datenmenge & \multicolumn{3}{c}{Fehler im Ausfall (max.) [\%]} & \multicolumn{2}{c}{Upload Median [s]} & Upload p95 & Schreiblücke \\
+ & Schreiben & Lesen & Failover & vorher & Ausfall & Ausfall [s] & [s] \\
+\midrule
+100 MB & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}10 & 0{,}11 & 0{,}24 & 0{,}51 \\
+1 GB & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}10 & 0{,}27 & 0{,}49 & 0{,}60 \\
+5 GB & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}10 & 0{,}27 & 0{,}54 & 1{,}78 \\
+\bottomrule
+\end{tabular}
+\caption{T1 -- Verfügbarkeit über den Decision Service, während Zone~B ausgefallen ist. Fehler und Failover: größter Wert über die Läufe; Uploaddauer und größte Lücke zwischen zwei erfolgreichen Uploads (Schreiblücke): Median über die Läufe.}
+\label{tab:t1-verfuegbarkeit}
+\end{table}

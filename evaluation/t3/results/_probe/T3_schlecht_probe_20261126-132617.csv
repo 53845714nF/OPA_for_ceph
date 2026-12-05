@@ -1,0 +1,21 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T3,1,2026-11-26,schlecht_probe,10,1,upload_dauer,0.441,s,ja,
+T3,1,2026-11-26,schlecht_probe,10,1,replikationslatenz,1753.694,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,schlecht_probe,10,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,schlecht_probe,10,1,behind_shards_max,1,shards,ja,
+T3,2,2026-11-26,schlecht_probe,1,1,upload_dauer,0.084,s,ja,
+T3,2,2026-11-26,schlecht_probe,1,1,replikationslatenz,26.929,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,schlecht_probe,1,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,schlecht_probe,1,1,behind_shards_max,1,shards,ja,
+T3,3,2026-11-26,schlecht_probe,1,1,upload_dauer,0.080,s,ja,
+T3,3,2026-11-26,schlecht_probe,1,1,replikationslatenz,25.083,s,ja,Poll-Intervall 100 ms
+T3,3,2026-11-26,schlecht_probe,1,1,hash_ok,1,bool,ja,
+T3,3,2026-11-26,schlecht_probe,1,1,behind_shards_max,1,shards,ja,
+T3,2,2026-11-26,schlecht_probe,10,1,upload_dauer,0.436,s,ja,
+T3,2,2026-11-26,schlecht_probe,10,1,replikationslatenz,1880.559,s,ja,Poll-Intervall 100 ms
+T3,2,2026-11-26,schlecht_probe,10,1,hash_ok,1,bool,ja,
+T3,2,2026-11-26,schlecht_probe,10,1,behind_shards_max,1,shards,ja,
+T3,1,2026-11-26,schlecht_probe,1,1,upload_dauer,0.091,s,ja,
+T3,1,2026-11-26,schlecht_probe,1,1,replikationslatenz,18.349,s,ja,Poll-Intervall 100 ms
+T3,1,2026-11-26,schlecht_probe,1,1,hash_ok,1,bool,ja,
+T3,1,2026-11-26,schlecht_probe,1,1,behind_shards_max,1,shards,ja,

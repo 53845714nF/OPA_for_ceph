@@ -1,0 +1,9 @@
+zeit_ms,ereignis,detail
+1796153068838,cleanup,vorher
+1796153108031,start,ds2 failover lauf 1
+1796153168037,stop,ceph-decision-service-1
+1796153228519,start_container,ceph-decision-service-1
+1796153376030,ende,last exit 0
+1796153376032,check,start
+1796153398459,check,ende
+1796153398459,cleanup,nachher

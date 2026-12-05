@@ -2,3 +2,4 @@ AGENTS.md
 .agents
 _workspace
 compose.yml
+compose_ha.yml

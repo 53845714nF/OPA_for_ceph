@@ -1,0 +1,7 @@
+zeit_ms,ereignis,detail
+1796120594102,cleanup,vorher
+1796120633014,start,R large lauf 0
+1796120669221,ende,last exit 0
+1796120669222,check,start
+1796120713722,check,ende
+1796120713723,cleanup,nachher

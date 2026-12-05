@@ -1,0 +1,18 @@
+% erzeugt von t2_plot.py aus: T2_300s_20261128-140134.csv
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Messgröße (ab Heilung) & $n$ & Median (Min--Max) [s] \\
+\midrule
+Sync-Anlauf B → A & 5 & 3{,}4 \footnotesize(1{,}9--4{,}6) \\
+Sync-Anlauf A → B & 5 & 5{,}6 \footnotesize(5{,}2--10{,}6) \\
+alle Objekte in beiden Zonen & 5 & 48{,}1 \footnotesize(41{,}2--49{,}3) \\
+Sync-Status „caught up“ & 5 & 58{,}4 \footnotesize(57{,}2--71{,}2) \\
+Konflikt-Versionen abgeglichen & 5 & 58{,}6 \footnotesize(57{,}4--71{,}5) \\
+\bottomrule
+\end{tabular}
+\caption{T2 -- Abgleich nach einer Partition von Zone~A und Zone~B. Sync-Anlauf: erstes während der Partition geschriebenes Objekt in der Gegenzone sichtbar (Stichprobe 20, Abfrage 1\,s). Konvergenz: alle Objekte, Sync-Status bzw. Konflikt-Versionen in beiden Zonen gleich.}
+\label{tab:t2-abgleich}
+\end{table}

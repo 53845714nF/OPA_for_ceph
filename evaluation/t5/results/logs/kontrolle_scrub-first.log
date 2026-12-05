@@ -1,0 +1,72 @@
+[23:26:01] Angemeldet als 'admin' (Rolle: admin), Token gültig noch 30.0 min
+[23:26:01] T5: 1 Lauf/Läufe, Seed 684147237; Ergebnisse: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results/T5_zone-B_scrub-first_20261129-232601.csv
+[23:26:01] ===== Lauf 1/1 =====
+[23:26:01] Räume Testobjekte auf (Präfix t5_) ...
+[23:26:40]   | === Zone B (root@ceph2, RGW http://192.168.178.170:80) ===
+[23:26:40]   |   Rohbelegung vorher: 16.9 % (5.4 GiB belegt)
+[23:26:40]   |   keine Testobjekte und keine offenen Multipart-Uploads gefunden
+[23:26:40]   |   GC-Warteschlange: 0 Einträge
+[23:26:40]   |   Arbeite GC ab (kann bei vielen GB einige Minuten dauern) ...
+[23:26:40]   |   GC-Warteschlange danach: 0 Einträge
+[23:26:40]   |   Rohbelegung nachher: 16.9 % (5.4 GiB belegt) (BlueStore gibt Platz verzögert frei, ggf. in ein paar Minuten erneut prüfen)
+[23:26:40]   | ERGEBNIS objekte=0 multipart=0 fehler=0
+[23:26:40]   | 
+[23:26:40]   | Fertig. Zur Kontrolle ohne --yes erneut ausführen, beide Zonen sollten leer sein.
+[23:26:40]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[23:26:40]   | quay.io/ceph/ceph@sha256:69cbef90eb58cf96e572e7497227a2bcb0ec9175bc2247809c0a37857db9b820
+[23:26:40] Warte, bis der Sync in allen Zonen abgeglichen ist ...
+[23:26:45] Zone A (before): 19.6 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[23:26:49] Zone B (before): 16.9 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[23:26:51]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[23:26:55]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[23:26:59]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[23:27:03]   fehlend A/B: 0/1, Sync (ok/behind): ok/1
+[23:27:05]   alle 1 Objekte in allen Zonen nach 16.3 s
+[23:27:08]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[23:27:12]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[23:27:16]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[23:27:20]   fehlend A/B: 0/0, Sync (ok/behind): 1/ok
+[23:27:28] Objekt bca1fb1f-2b39-4969-aed4-f50c228fe0aa.52581.3__:jaroLd5D8ClUPHoXXgjjhdLxtuMY84e_t5_20261129-232601_01_fixity_00001.bin liegt in PG 7.10 auf osd.0 (Zone B)
+[23:27:28] Verfälsche Byte 524288 auf osd.0 (OSD wird kurz gestoppt) ...
+[23:27:49] Deep Scrub von PG 7.10 angestoßen ...
+[23:28:02] Repair von PG 7.10 angestoßen ...
+[23:30:14]   Lesen (nach_reparatur): Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261129-232601_01_fixity_0000
+[23:30:15] Prüfe SHA-256 von 1 Objekten in allen Zonen ...
+[23:32:20] Räume auf: Testobjekte löschen, PG erneut scrubben ...
+[23:32:23]   PG 7.10: 1 unfound-Testobjekt(e) aufgegeben (ok)
+[23:33:20] Zone A (after): 19.7 % belegt (6.3/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[23:33:24] Zone B (after): 16.8 % belegt (5.4/32.0 GiB), GC-Einträge 0, HEALTH_WARN
+[23:33:24]   verfaelschung_wirksam            1 bool  Byte 524288, SHA vorher 3cbd7145923e = Upload: True
+[23:33:24]   erkannt                          0 bool  Scrub ohne Befund
+[23:33:24]   erkennung_dauer                  8.139 s  deep-scrub angestoßen -> Scrub abgeschlossen
+[23:33:24]   health_meldung                   0 bool  POOL_NO_REDUNDANCY
+[23:33:24]   unfound_nach_scrub               0 bool  nicht unfound
+[23:33:24]   repariert                        1 bool  nicht mehr inkonsistent
+[23:33:24]   reparatur_dauer                  8.127 s  
+[23:33:24]   unfound_nach_reparatur           0 bool  nicht unfound
+[23:33:24]   lesen_nach_reparatur             0 code  Lesefehler: ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-primary/t5_20261129-232601_01_fixity_0000
+[23:33:24]   unfound_nach_lesen               1 bool  PG 7.10: Objekt unfound, Zugriffe blockieren
+[23:33:24]   falsche_daten_ausgeliefert       0 lesevorgaenge  von 1 Lesevorgängen in Zone B
+[23:33:24]   hash_fehler                      0 objekte  1 geprüft
+[23:33:24]   hash_lesefehler                  1 objekte  nach 2 Versuchen nicht lesbar; 0 erst bei Wiederholung gelesen: B:t5_20261129-232601_01_fixity_00001.bin (ReadTimeoutError: Read timeout on endpoint URL: "http://192.168.178.170:80/raw-p)
+[23:33:24]   unfound_aufgeloest               1 bool  mark_unfound_lost delete für 1 Testobjekt(e)
+[23:33:24]   health_bereinigt                 1 bool  keine Scrub-Fehler mehr
+[23:33:24] Fertig: /home/rar/Projekte/Studium/Master_Arbeit/evaluation/t5/results/T5_zone-B_scrub-first_20261129-232601.csv
+Szenario           MB  Messgröße                          n    Median       p95       Min       Max
+T5                  1  erkannt                            1      0.00         -      0.00      0.00
+T5                  1  erkennung_dauer                    1      8.14         -      8.14      8.14
+T5                  1  falsche_daten_ausgeliefert         1      0.00         -      0.00      0.00
+T5                  1  hash_fehler                        1      0.00         -      0.00      0.00
+T5                  1  hash_lesefehler                    1      1.00         -      1.00      1.00
+T5                  1  health_bereinigt                   1      1.00         -      1.00      1.00
+T5                  1  health_meldung                     1      0.00         -      0.00      0.00
+T5                  1  lesen_nach_reparatur               1      0.00         -      0.00      0.00
+T5                  1  reparatur_dauer                    1      8.13         -      8.13      8.13
+T5                  1  repariert                          1      1.00         -      1.00      1.00
+T5                  1  unfound_aufgeloest                 1      1.00         -      1.00      1.00
+T5                  1  unfound_nach_lesen                 1      1.00         -      1.00      1.00
+T5                  1  unfound_nach_reparatur             1      0.00         -      0.00      0.00
+T5                  1  unfound_nach_scrub                 1      0.00         -      0.00      0.00
+T5                  1  verfaelschung_wirksam              1      1.00         -      1.00      1.00
+
+Hinweis: p95 erst ab 20 Werten, darunter ist er praktisch das Maximum.

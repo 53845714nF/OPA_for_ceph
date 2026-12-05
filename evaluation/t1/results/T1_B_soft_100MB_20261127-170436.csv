@@ -1,0 +1,3 @@
+test_id,lauf,datum,netzprofil,dateigroesse_mb,parallelitaet,messgroesse,wert,einheit,erfolg,bemerkung
+T1-B-soft,1,2026-11-27,lan,100,5,bucket_anlegen_grundlast,1,bool,ja,"Zone A, 0.147 s angelegt trotz Antwort 500: Internal Server Error"
+T1-B-soft,1,2026-11-27,lan,100,5,fehler,,,nein,AttributeError: 'Outage' object has no attribute 't_start'

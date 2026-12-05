@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "uploads_ok": {
+      "values": {
+        "count": 8945
+      }
+    }
+  },
+  "stages": {
+    "small_rate5": {
+      "ok": 600,
+      "requests": 600,
+      "dropped": 0
+    },
+    "small_rate10": {
+      "ok": 1200,
+      "requests": 1200,
+      "dropped": 0
+    },
+    "small_rate20": {
+      "ok": 2400,
+      "requests": 2400,
+      "dropped": 0
+    },
+    "small_rate40": {
+      "ok": 4745,
+      "requests": 4745,
+      "dropped": 55
+    }
+  }
+}
